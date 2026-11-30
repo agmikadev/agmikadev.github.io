@@ -3,7 +3,7 @@ import "./PlanetarySystem.css";
 import "./PlanetShapes.css";
 import { planets, type PlanetModel } from "../data/PlanetaryData";
 import { Dashboard } from "./Dashboard/Dashboard";
-import { BeltNetwork } from "./BeltNetwork/BeltNetwork";
+import { BeltNetwork, type BeltNetworkHandle } from "./BeltNetwork/BeltNetwork";
 import { ScreenAction } from "../../ui/ScreenAction";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
@@ -16,6 +16,7 @@ const CONFIG = {
 
 const PHYSICAL_PLANETS = planets.filter((planet) => planet.shape !== "belt");
 const BELT_PLANET = planets.find((planet) => planet.shape === "belt");
+const PLANET_IDS = PHYSICAL_PLANETS.map((planet) => planet.id);
 
 interface PlanetarySystemProps {
   selectedPlanet: PlanetModel | null;
@@ -51,11 +52,23 @@ export const PlanetarySystem: React.FC<PlanetarySystemProps> = ({
   const containerHeightRef = useRef<number>(0);
 
   const svgHitboxRef = useRef<SVGPathElement>(null);
-  const [pixelCoords, setPixelCoords] = useState<{ x: number; y: number }[]>([]);
+  const beltRef = useRef<BeltNetworkHandle>(null);
+  const positionRef = useRef<(() => void) | null>(null);
+  const prefersReducedMotionRef = useRef(prefersReducedMotion);
+  const selectedPlanetRef = useRef(selectedPlanet);
 
   const anglesRef = useRef<number[]>(
     physicalPlanets.map((_, i) => i * ((Math.PI * 2) / physicalPlanets.length)),
   );
+
+  // --- REF MIRRORS (read by the ResizeObserver, which has [] deps) ---
+  useEffect(() => {
+    prefersReducedMotionRef.current = prefersReducedMotion;
+  }, [prefersReducedMotion]);
+
+  useEffect(() => {
+    selectedPlanetRef.current = selectedPlanet;
+  }, [selectedPlanet]);
 
   // --- DIMENSION CACHE (ResizeObserver) ---
   useEffect(() => {
@@ -68,6 +81,9 @@ export const PlanetarySystem: React.FC<PlanetarySystemProps> = ({
         containerWidthRef.current = entry.contentRect.width;
         containerHeightRef.current = entry.contentRect.height;
       }
+      if (prefersReducedMotionRef.current && !selectedPlanetRef.current) {
+        positionRef.current?.();
+      }
     });
     observer.observe(container);
     return () => observer.disconnect();
@@ -75,12 +91,43 @@ export const PlanetarySystem: React.FC<PlanetarySystemProps> = ({
 
   // --- GAMELOOP ---
   useEffect(() => {
+    if (selectedPlanet) return;
     let frame = 0;
+
+    const positionPlanets = () => {
+      const w = containerWidthRef.current;
+      const h = containerHeightRef.current;
+
+      const points: { x: number; y: number }[] = [];
+      physicalPlanets.forEach((planet, i) => {
+        const angle = anglesRef.current[i];
+        const radius = planet.orbitSize * CONFIG.orbitScale;
+        const xPct = CONFIG.centerX + radius * Math.cos(angle);
+        const yPct = CONFIG.centerY + radius * Math.sin(angle);
+        const xPx = (w * xPct) / 100;
+        const yPx = (h * yPct) / 100;
+        points.push({ x: xPx, y: yPx });
+        const node = planetNodesRef.current[i];
+        if (node) {
+          node.style.transform = `translate3d(${xPx}px, ${yPx}px, 0) translate(-50%, -50%)`;
+          if (hoveredPlanetId !== planet.id) {
+            node.style.zIndex = Math.floor(yPct).toString();
+          }
+        }
+      });
+
+      const pathData = points
+        .map((p, i) => `${i === 0 ? "M" : "L"} ${p.x} ${p.y}`)
+        .join(" ");
+      const closedPath = `${pathData} Z`;
+      if (svgHitboxRef.current) svgHitboxRef.current.setAttribute("d", closedPath);
+
+      beltRef.current?.update(points);
+    };
+    positionRef.current = positionPlanets;
 
     const animate = () => {
       if (!containerRef.current) return;
-      const w = containerWidthRef.current;
-      const h = containerHeightRef.current;
 
       // Physics — reduced motion renders one static frame and stops.
       if (!prefersReducedMotion) {
@@ -93,40 +140,18 @@ export const PlanetarySystem: React.FC<PlanetarySystemProps> = ({
         });
       }
 
-      // Render positions
-      const pixelCoords: { x: number; y: number }[] = [];
-      physicalPlanets.forEach((planet, i) => {
-        const angle = anglesRef.current[i];
-        const radius = planet.orbitSize * CONFIG.orbitScale;
-        const xPct = CONFIG.centerX + radius * Math.cos(angle);
-        const yPct = CONFIG.centerY + radius * Math.sin(angle);
-        const xPx = (w * xPct) / 100;
-        const yPx = (h * yPct) / 100;
-        pixelCoords.push({ x: xPx, y: yPx });
-        const node = planetNodesRef.current[i];
-        if (node) {
-          node.style.transform = `translate3d(${xPx}px, ${yPx}px, 0) translate(-50%, -50%)`;
-          if (hoveredPlanetId !== planet.id) {
-            node.style.zIndex = Math.floor(yPct).toString();
-          }
-        }
-      });
-
-      const pathData = pixelCoords
-        .map((p, i) => `${i === 0 ? "M" : "L"} ${p.x} ${p.y}`)
-        .join(" ");
-      const closedPath = `${pathData} Z`;
-      if (svgHitboxRef.current) svgHitboxRef.current.setAttribute("d", closedPath);
-
-      setPixelCoords(pixelCoords);
+      positionPlanets();
       if (!prefersReducedMotion) {
         frame = requestAnimationFrame(animate);
       }
     };
 
     frame = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(frame);
-  }, [hoveredPlanetId, physicalPlanets, prefersReducedMotion]);
+    return () => {
+      cancelAnimationFrame(frame);
+      positionRef.current = null;
+    };
+  }, [hoveredPlanetId, physicalPlanets, prefersReducedMotion, selectedPlanet]);
 
   const closeDashboard = useCallback(() => {
     onSelectPlanet(null);
@@ -273,11 +298,8 @@ export const PlanetarySystem: React.FC<PlanetarySystemProps> = ({
             {beltPlanet && (
               <>
                 <BeltNetwork
-                  planetPositions={pixelCoords.map((p, i) => ({
-                    ...p,
-                    color: physicalPlanets[i].color,
-                    id: physicalPlanets[i].id,
-                  }))}
+                  ref={beltRef}
+                  planetIds={PLANET_IDS}
                   isHovered={isBeltActive}
                   beltColor={beltPlanet.color}
                 />

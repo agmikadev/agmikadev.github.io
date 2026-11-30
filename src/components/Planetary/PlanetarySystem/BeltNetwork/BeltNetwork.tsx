@@ -1,71 +1,100 @@
-import React from "react";
+import React, { useImperativeHandle, useRef } from "react";
 import "./BeltNetwork.css";
 
+export interface BeltNetworkHandle {
+  update(points: { x: number; y: number }[]): void;
+}
+
 interface BeltNetworkProps {
-  planetPositions: { x: number; y: number; color: string; id: string }[];
+  /** Stable list: defines the element count and their keys. */
+  planetIds: string[];
   isHovered: boolean;
   beltColor?: string;
 }
 
-export const BeltNetwork: React.FC<BeltNetworkProps> = ({
-  planetPositions,
-  isHovered,
-  beltColor = "#a9fc03",
-}) => {
-  if (planetPositions.length < 2) return null;
+export const BeltNetwork = React.forwardRef<BeltNetworkHandle, BeltNetworkProps>(
+  function BeltNetwork({ planetIds, isHovered, beltColor = "#a9fc03" }, ref) {
+    const lineRefs = useRef<(SVGLineElement | null)[]>([]);
+    const nodeRefs = useRef<(SVGCircleElement | null)[]>([]);
 
-  // Build individual line segments between adjacent planets (closing the loop)
-  const lines = planetPositions.map((planet, i) => {
-    const next = planetPositions[(i + 1) % planetPositions.length];
-    return {
-      key: `belt-line-${planet.id}-${next.id}`,
-      x1: planet.x,
-      y1: planet.y,
-      x2: next.x,
-      y2: next.y,
-    };
-  });
+    useImperativeHandle(
+      ref,
+      () => ({
+        update(points) {
+          const count = planetIds.length;
+          points.forEach((point, i) => {
+            const line = lineRefs.current[i];
+            const next = points[(i + 1) % count];
+            if (line && next) {
+              line.setAttribute("x1", String(point.x));
+              line.setAttribute("y1", String(point.y));
+              line.setAttribute("x2", String(next.x));
+              line.setAttribute("y2", String(next.y));
+            }
 
-  return (
-    <svg className="orbit__belt-svg" preserveAspectRatio="none">
-      <defs>
-        <filter id="belt-glow">
-          <feGaussianBlur stdDeviation="2" result="coloredBlur" />
-          <feMerge>
-            <feMergeNode in="coloredBlur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-      </defs>
+            const node = nodeRefs.current[i];
+            if (node) {
+              node.setAttribute("cx", String(point.x));
+              node.setAttribute("cy", String(point.y));
+            }
+          });
+        },
+      }),
+      [planetIds.length],
+    );
 
-      <g filter="url(#belt-glow)">
-        {lines.map((line) => (
-          <line
-            key={line.key}
-            className="orbit__belt-line"
-            x1={line.x1}
-            y1={line.y1}
-            x2={line.x2}
-            y2={line.y2}
-            stroke={beltColor}
-            strokeWidth={isHovered ? 2 : 1}
-            strokeOpacity={isHovered ? 0.8 : 0.4}
-            strokeDasharray="6, 4"
+    if (planetIds.length < 2) return null;
+
+    return (
+      <svg className="orbit__belt-svg" preserveAspectRatio="none">
+        <defs>
+          <filter id="belt-glow">
+            <feGaussianBlur stdDeviation="2" result="coloredBlur" />
+            <feMerge>
+              <feMergeNode in="coloredBlur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <g filter="url(#belt-glow)">
+          {planetIds.map((id, i) => {
+            const nextId = planetIds[(i + 1) % planetIds.length];
+            return (
+              <line
+                key={`belt-line-${id}-${nextId}`}
+                ref={(element) => {
+                  lineRefs.current[i] = element;
+                }}
+                className="orbit__belt-line"
+                x1={0}
+                y1={0}
+                x2={0}
+                y2={0}
+                stroke={beltColor}
+                strokeWidth={isHovered ? 2 : 1}
+                strokeOpacity={isHovered ? 0.8 : 0.4}
+                strokeDasharray="6, 4"
+              />
+            );
+          })}
+        </g>
+
+        {planetIds.map((id, i) => (
+          <circle
+            key={`belt-node-${id}`}
+            ref={(element) => {
+              nodeRefs.current[i] = element;
+            }}
+            className="orbit__belt-node"
+            cx={0}
+            cy={0}
+            r={isHovered ? 4 : 3}
+            fill={beltColor}
+            fillOpacity={isHovered ? 0.6 : 0.3}
           />
         ))}
-      </g>
-
-      {planetPositions.map((planet) => (
-        <circle
-          key={`belt-node-${planet.id}`}
-          className="orbit__belt-node"
-          cx={planet.x}
-          cy={planet.y}
-          r={isHovered ? 4 : 3}
-          fill={beltColor}
-          fillOpacity={isHovered ? 0.6 : 0.3}
-        />
-      ))}
-    </svg>
-  );
-};
+      </svg>
+    );
+  },
+);

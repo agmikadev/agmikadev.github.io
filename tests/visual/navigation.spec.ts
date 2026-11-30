@@ -61,4 +61,41 @@ test.describe("in-app history navigation", () => {
     await expect(page.locator(".planet-hud")).toBeVisible();
     await expect(page.locator(".salto")).toHaveCount(0);
   });
+
+  test("planets keep their positions after closing the HUD under reduced motion", async ({
+    page,
+  }) => {
+    await bootstrap(page);
+
+    const firstPlanet = page.locator(".orbit__planet").first();
+    await firstPlanet.focus();
+    await firstPlanet.press("Enter");
+    await expect(page.locator(".planet-hud")).toBeVisible();
+
+    await page.keyboard.press("Escape");
+    await expect(page.locator(".planet-hud")).toHaveCount(0);
+
+    await expect
+      .poll(() =>
+        page.$$eval(".orbit__planet", (elements) =>
+          elements.every((element) =>
+            (element as HTMLElement).style.transform.includes("translate3d"),
+          ),
+        ),
+      )
+      .toBe(true);
+
+    const centers = await page.$$eval(".orbit__planet", (elements) =>
+      elements.map((element) => {
+        const rect = element.getBoundingClientRect();
+        return Math.round(rect.x + rect.width / 2);
+      }),
+    );
+    expect(new Set(centers).size).toBeGreaterThan(1);
+
+    const hitboxPath = await page
+      .locator(".orbit__belt-hitbox")
+      .getAttribute("d");
+    expect(hitboxPath?.length ?? 0).toBeGreaterThan(0);
+  });
 });
