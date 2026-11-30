@@ -1,6 +1,9 @@
 interface Env {
   DB: D1Database;
   ALLOWED_ORIGINS?: string;
+  VISITS_LIMITER?: {
+    limit(options: { key: string }): Promise<{ success: boolean }>;
+  };
 }
 
 interface MissionRow {
@@ -157,23 +160,59 @@ async function listMissions(
   return (result.results ?? []).map(parseMission);
 }
 
+async function readVisitTotal(env: Env): Promise<number | null> {
+  const row = await env.DB.prepare(
+    "SELECT total FROM visit_counter WHERE id = 1",
+  ).first<{ total: number }>();
+  return row?.total ?? null;
+}
+
 async function handleVisits(request: Request, env: Env): Promise<Response> {
   const contentType = request.headers.get("Content-Type") ?? "";
   if (!contentType.includes("application/json")) {
     return json(request, env, { error: "Content-Type must be application/json" }, 415);
   }
 
-  const body = (await request.json().catch(() => null)) as
-    | { path?: unknown; referrer?: unknown; honeypot?: unknown }
-    | null;
+  if (Number(request.headers.get("Content-Length") ?? 0) > 2048) {
+    return json(request, env, { error: "Payload too large" }, 413);
+  }
 
-  if (!body || typeof body !== "object") {
+  const text = await request.text();
+  if (text.length > 2048) {
+    return json(request, env, { error: "Payload too large" }, 413);
+  }
+
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
     return json(request, env, { error: "Invalid JSON body" }, 400);
   }
+
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    return json(request, env, { error: "Invalid JSON body" }, 400);
+  }
+
+  const origin = request.headers.get("Origin");
+  if (!origin || !allowedOrigins(env).includes(origin)) {
+    return json(request, env, { error: "Origin not allowed" }, 403);
+  }
+
+  const body = parsed as { path?: unknown; referrer?: unknown; honeypot?: unknown };
 
   // Honeypot: silent success for bots that fill hidden fields.
   if (typeof body.honeypot === "string" && body.honeypot.trim() !== "") {
     return json(request, env, { total: null }, 202);
+  }
+
+  // Never store or log the IP: it only keys the in-memory rate limiter.
+  const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
+  if (env.VISITS_LIMITER) {
+    const { success } = await env.VISITS_LIMITER.limit({ key: ip });
+    if (!success) {
+      const total = await readVisitTotal(env);
+      return json(request, env, { total }, 429, { "Cache-Control": "no-store" });
+    }
   }
 
   const path =
@@ -187,24 +226,26 @@ async function handleVisits(request: Request, env: Env): Promise<Response> {
   const country = request.cf?.country ?? request.headers.get("CF-IPCountry") ?? null;
   const userAgent = request.headers.get("User-Agent")?.slice(0, 300) ?? null;
 
-  await env.DB.prepare(
-    "INSERT INTO visits (path, referrer, country, user_agent) VALUES (?, ?, ?, ?)",
-  )
-    .bind(path, referrer, country, userAgent)
-    .run();
+  const [, counter] = await env.DB.batch([
+    env.DB.prepare(
+      "INSERT INTO visits (path, referrer, country, user_agent) VALUES (?, ?, ?, ?)",
+    ).bind(path, referrer, country, userAgent),
+    env.DB.prepare(
+      "UPDATE visit_counter SET total = total + 1 WHERE id = 1 RETURNING total",
+    ),
+  ]);
 
-  const total = await env.DB.prepare("SELECT COUNT(*) AS total FROM visits").first<{
-    total: number;
-  }>();
+  const total =
+    (counter.results?.[0] as { total?: number } | undefined)?.total ?? null;
 
-  return json(request, env, { total: total?.total ?? null }, 201, {
+  return json(request, env, { total }, 201, {
     "Cache-Control": "no-store",
   });
 }
 
 async function handleStats(request: Request, env: Env): Promise<Response> {
   const [visits, missions] = await Promise.all([
-    env.DB.prepare("SELECT COUNT(*) AS total FROM visits").first<{ total: number }>(),
+    readVisitTotal(env),
     env.DB.prepare("SELECT COUNT(*) AS total FROM missions").first<{ total: number }>(),
   ]);
 
@@ -212,7 +253,7 @@ async function handleStats(request: Request, env: Env): Promise<Response> {
     request,
     env,
     {
-      visits: visits?.total ?? 0,
+      visits: visits ?? 0,
       missions: missions?.total ?? 0,
     },
     200,
@@ -273,7 +314,12 @@ export default {
 
       const missionMatch = url.pathname.match(/^\/v1\/missions\/([^/]+)$/);
       if (missionMatch && request.method === "GET") {
-        const id = decodeURIComponent(missionMatch[1]);
+        let id: string;
+        try {
+          id = decodeURIComponent(missionMatch[1]);
+        } catch {
+          return json(request, env, { error: "Invalid id" }, 400);
+        }
         const row = await env.DB.prepare("SELECT * FROM missions WHERE id = ?")
           .bind(id)
           .first<MissionRow>();

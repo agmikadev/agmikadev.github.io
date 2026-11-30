@@ -69,6 +69,14 @@ padrão: GitHub Pages (`agmikadev.github.io`) e Vite local.
 4. O GET tem cache de 60 s no navegador e 300 s na borda; mudanças aparecem em
    até ~5 minutos. Para ver na hora, use `?v=...` ou limpe o cache.
 
+## Deploying the visit counter change
+
+1. `npm --prefix worker run db:migrate:remote` (creates `visit_counter`, seeded from existing rows)
+2. `npm --prefix worker run deploy`
+
+Deploying the code before the migration leaves `/v1/visits` returning 500 until
+the migration runs. `GET /v1/stats` reads the same counter row.
+
 ## Segurança
 
 - Não há escrita pública de conteúdo: o D1 só é alterado por `seed.sql`.
