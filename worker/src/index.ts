@@ -141,15 +141,11 @@ export function parseMission(row: MissionRow) {
 async function listMissions(
   env: Env,
   planet: string | null,
-  belt: boolean,
 ): Promise<ReturnType<typeof parseMission>[]> {
   let query: string;
   const bindings: string[] = [];
 
-  if (belt) {
-    query =
-      "SELECT * FROM missions WHERE is_belt = 1 ORDER BY featured DESC, sort_order ASC";
-  } else if (planet) {
+  if (planet) {
     query = `SELECT DISTINCT m.*
              FROM missions m, json_each(m.planet_ids) AS j
              WHERE m.is_belt = 0 AND j.value = ?
@@ -309,7 +305,7 @@ export default {
       if (url.pathname === "/v1/missions" && request.method === "GET") {
         const planet = url.searchParams.get("planet");
         const belt = url.searchParams.get("belt") === "1";
-        const missions = await listMissions(env, planet, belt);
+        const missions = await listMissions(env, belt ? "ai-belt" : planet);
 
         return json(
           request,

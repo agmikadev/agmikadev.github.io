@@ -1,6 +1,6 @@
 import React from "react";
 import { type PlanetModel } from "../../../data/PlanetaryData";
-import { beltDataModel, type BeltTool } from "../../../data/BeltData";
+import { BELT_TOOLS, type BeltTool } from "../../../data/BeltData";
 import { Card } from "../../CardVariants";
 import { getSkillColor } from "@/lib/ui-constants";
 import { AlternativeTag } from "../shared/AlternativeTag";
@@ -37,7 +37,7 @@ export const AnalyticsTab: React.FC<AnalyticsTabProps> = ({ planet, variant = "p
   const isBelt = variant === "belt";
 
   if (isBelt) {
-  const groupedTools = beltDataModel.tools.reduce<Record<BeltTool["category"], BeltTool[]>>(
+  const groupedTools = BELT_TOOLS.reduce<Record<BeltTool["category"], BeltTool[]>>(
     (acc, tool) => {
     if (!acc[tool.category]) acc[tool.category] = [];
     acc[tool.category].push(tool);

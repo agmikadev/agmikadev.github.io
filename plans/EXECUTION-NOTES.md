@@ -77,3 +77,22 @@ updated as each plan finished.
     this family, so the browser was already synthesizing the 800 usage from
     the 700 face. Only the 400/700 imports are used; the six other planned
     imports are unchanged. Visual snapshots confirm identical rendering.
+
+## Plan 022 (unified AI belt)
+
+11. **Belt report → mission mapping** (all content moved verbatim; no existing
+    text was overwritten):
+
+    | Report id | Mission | Fields copied |
+    |---|---|---|
+    | `report-smartkitchen-design-to-code` | `smartkitchen-01` | whole `ai-belt` perspective (new) |
+    | `report-hellz-ocr` | `hellz-dashboard-01` | `aiWorkflow` (perspective already existed) |
+    | `report-portfolio-ai` | `portfolio-01` | `aiWorkflow` (perspective already existed) |
+    | `report-maxvidro-algorithm` | `maxvidro-01` | `aiWorkflow` (perspective already existed) |
+    | `report-portal-egressos` | `portal-egressos-01` | whole `ai-belt` perspective (new) |
+
+12. **Belt description text was not replaced.** The `beltDataModel` description
+    and area are byte-identical to the `planets` `ai-belt` entry, so removing
+    the duplicated model lost nothing. `beltDataModel` is gone; only
+    `BELT_TOOLS` remains, and the belt planet comes from `planets`.
+

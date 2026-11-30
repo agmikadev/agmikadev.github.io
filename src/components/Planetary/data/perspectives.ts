@@ -20,6 +20,31 @@ export const MISSION_PERSPECTIVES: Record<string, MissionPerspectives> = {
   // SmartKitchen
   // ---------------------------------------------------------------------------
   "smartkitchen-01": {
+    "ai-belt": {
+      role: "AI-Assisted Full Stack Developer",
+      summary:
+        "Sistema full-stack construído a partir de um design system atômico no Figma, com IA na leitura do design e uma API própria em Cloudflare Worker + D1.",
+      highlights: [
+        "Leitura do Figma via MCP/REST e extração de tokens para o código",
+        "Auditoria de fidelidade com renders comparativos tela a tela",
+        "Worker + D1 com contratos Zod compartilhados entre web e API",
+        "Fluxo de aprovação em 24h com cron de reversão automática",
+      ],
+      challenges:
+        "Traduzir um arquivo de design extenso em 9 áreas funcionais sem inventar layout, e ainda operar auth, permissões e banco serverless.",
+      impact:
+        "App em produção com dados reais no D1; o design system virou contrato entre Figma, frontend e API.",
+      aiWorkflow:
+        "IA usada para leitura do Figma, extração de tokens, auditoria de consistência e implementação assistida; a validação final foi feita com renders e testes.",
+      technologies: [
+        "Figma",
+        "Next.js",
+        "Cloudflare Workers",
+        "Cloudflare D1",
+        "Better Auth",
+        "Design Tokens",
+      ],
+    },
     aesthetica: {
       role: "Product Designer & Design Systems",
       summary:
@@ -169,6 +194,8 @@ export const MISSION_PERSPECTIVES: Record<string, MissionPerspectives> = {
         "Evitar alucinação de dados em um pipeline de OCR.",
       impact:
         "Pipeline de visão confiável o suficiente para rankings.",
+      aiWorkflow:
+        "OCR + pré-processamento + validação humana; o pipeline foi iterado com amostras reais e testes automatizados de extração.",
       technologies: ["Tesseract.js", "Vitest"],
     },
   },
@@ -394,6 +421,8 @@ export const MISSION_PERSPECTIVES: Record<string, MissionPerspectives> = {
         "Usar IA sem perder controle de qualidade.",
       impact:
         "Desenvolvimento mais rápido com validação humana.",
+      aiWorkflow:
+        "IA utilizada para identificação de gargalos de renderização, sugestão de instanciamento para o cinturão, otimização de memória e refinamento de shaders GLSL via prompt engineering iterativo.",
       technologies: ["Prompt Engineering", "OpenCode", "Cursor", "Figma"],
     },
   },
@@ -402,6 +431,33 @@ export const MISSION_PERSPECTIVES: Record<string, MissionPerspectives> = {
   // Portal dos Egressos
   // ---------------------------------------------------------------------------
   "portal-egressos-01": {
+    "ai-belt": {
+      role: "AI-Assisted Full Stack Developer",
+      summary:
+        "Portal profissional multi-página com showcase de projetos e artigos técnicos, construído com stack full-stack e assistência de IA para arquitetura e qualidade.",
+      highlights: [
+        "Arquitetura full-stack Vue.js + Node.js + PostgreSQL com separação clara de responsabilidades",
+        "Sistema multi-página com páginas dedicadas para cada egresso e artigo",
+        "IA para análise de arquitetura e sugestão de separação entre estrutura, estilização e comportamento",
+        "Otimização de queries PostgreSQL com análise de padrões de acesso",
+        "Detecção automatizada de inconsistências de responsive design antes do deploy",
+      ],
+      challenges:
+        "Organizar um volume grande de conteúdo acadêmico em navegação intuitiva, mantendo performance e separação de responsabilidades entre frontend, backend e banco de dados.",
+      impact:
+        "Portal funcional servindo como vitrine digital do programa de pós-graduação, com páginas dedicadas a projetos e publicações de cada egresso.",
+      aiWorkflow:
+        "IA utilizada para análise de arquitetura — sugerindo separação entre estrutura, estilização e comportamento. Otimização de queries PostgreSQL e validação automatizada de inconsistências de responsive design antes do deploy.",
+      technologies: [
+        "Vue.js",
+        "Node.js",
+        "Express.js",
+        "Sequelize",
+        "PostgreSQL",
+        "Vite",
+        "REST API",
+      ],
+    },
     interactron: {
       role: "Frontend Engineer",
       summary:
@@ -567,6 +623,8 @@ export const MISSION_PERSPECTIVES: Record<string, MissionPerspectives> = {
         "Validar resultados combinatórios sem perder confiança no algoritmo.",
       impact:
         "Decisões de corte mais informadas e menos desperdício.",
+      aiWorkflow:
+        "Modelos preditivos utilizados para estimar desperdício antes do corte, IA assistindo na seleção de heurísticas de bin packing e validação de resultados combinatórios em tempo real.",
       technologies: ["Predictive Analytics", "Machine Learning", "Prompt Engineering"],
     },
   },

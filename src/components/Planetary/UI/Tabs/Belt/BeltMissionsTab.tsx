@@ -1,14 +1,15 @@
 import React from "react";
-import { useBeltMissions } from "../../../data/hooks";
+import { useMissions } from "../../../data/hooks";
 import { ProjectCollection } from "@/components/Projects";
 import { NO_MISSIONS_ERROR } from "@/lib/ui-constants";
 
 export const BeltMissionsTab: React.FC = () => {
-  const reports = useBeltMissions();
+  const missions = useMissions("ai-belt");
 
   return (
     <ProjectCollection
-      missions={reports}
+      missions={missions}
+      perspectivePlanetId="ai-belt"
       emptyMessage={NO_MISSIONS_ERROR}
     />
   );

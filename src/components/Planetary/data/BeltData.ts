@@ -1,7 +1,6 @@
-// BeltData.ts — S.O.N.D.A. NETWORK: AI/Agentic tools, proficiency metrics, and mission reports
-// Separate from planet data; consumed by Phase 3 (BeltHUD)
-
-import type { MissionPerspectives } from "./perspectives";
+// BeltData.ts — AI/agentic tools and proficiency metrics for the AI belt.
+// The belt planet itself lives in PlanetaryData.ts; belt projects are ordinary
+// missions tagged with the "ai-belt" planet id.
 
 // ---------------------------------------------------------------------------
 // Types
@@ -24,55 +23,11 @@ export interface BeltTool {
   relatedTechnologies: string[]; // alternative/similar tools
 }
 
-export interface BeltMissionReport {
-  id: string;
-  title: string;
-  year: string;
-  role: string;
-  summary: string;
-  highlights: string[];
-  challenges: string;
-  impact: string;
-  aiWorkflow?: string;
-  technologies: string[];
-  external_links?: { label: string; url: string }[];
-  imageUrl?: string;
-  featured?: boolean;
-  perspectives?: MissionPerspectives;
-  /** One number-led line shown above the summary, e.g. "Used by 160 players". */
-  impactMetric?: string;
-  /** Key decisions: what was chosen, why, and what it cost. */
-  decisions?: { decision: string; why: string; tradeoff: string }[];
-  /** Left-to-right request/data flow, e.g. ["Next.js", "Hono Worker", "D1"]. */
-  architecture?: string[];
-  /** Deep links to code worth reading (a file, a migration, a test). */
-  codeLinks?: { label: string; url: string }[];
-  tier?: "flagship" | "selected" | "archive";
-}
-
-export interface BeltDataModel {
-  name: string;
-  codename: string;
-  area: string;
-  description: string;
-  color: string;
-  tools: BeltTool[];
-  missionReports: BeltMissionReport[];
-}
-
 // ---------------------------------------------------------------------------
 // Static Data
 // ---------------------------------------------------------------------------
 
-export const beltDataModel: BeltDataModel = {
-  name: "IA & AGENTIC",
-  codename: "LLMB",
-  area: "IA & AGENTIC",
-  description:
-    "IA aplicada ao ciclo de desenvolvimento: LLMs, agentes, RAG, MCP, OCR e design-to-code. Uma camada que acelera e conecta design, front-end, back-end, dados e infra.",
-  color: "#a9fc03",
-
-  tools: [
+export const BELT_TOOLS: BeltTool[] = [
     {
       id: "llm-integration",
       name: "LLM Integration",
@@ -255,164 +210,4 @@ export const beltDataModel: BeltDataModel = {
         "Automated Testing",
       ],
     },
-  ],
-
-  missionReports: [
-    {
-      id: "report-smartkitchen-design-to-code",
-      title: "SmartKitchen — Design-to-Code com D1",
-      year: "2026",
-      role: "AI-Assisted Full Stack Developer",
-      summary:
-        "Sistema full-stack construído a partir de um design system atômico no Figma, com IA na leitura do design e uma API própria em Cloudflare Worker + D1.",
-      highlights: [
-        "Leitura do Figma via MCP/REST e extração de tokens para o código",
-        "Auditoria de fidelidade com renders comparativos tela a tela",
-        "Worker + D1 com contratos Zod compartilhados entre web e API",
-        "Fluxo de aprovação em 24h com cron de reversão automática",
-      ],
-      challenges:
-        "Traduzir um arquivo de design extenso em 9 áreas funcionais sem inventar layout, e ainda operar auth, permissões e banco serverless.",
-      impact:
-        "App em produção com dados reais no D1; o design system virou contrato entre Figma, frontend e API.",
-      aiWorkflow:
-        "IA usada para leitura do Figma, extração de tokens, auditoria de consistência e implementação assistida; a validação final foi feita com renders e testes.",
-      technologies: [
-        "Figma",
-        "Next.js",
-        "Cloudflare Workers",
-        "Cloudflare D1",
-        "Better Auth",
-        "Design Tokens",
-      ],
-      external_links: [
-        { label: "Live Demo", url: "https://smartkitchen-ui.vercel.app" },
-      ],
-      imageUrl: "/projects/smartkitchen.webp",
-      featured: true,
-    },
-    {
-      id: "report-hellz-ocr",
-      title: "Hellz — OCR Pipeline para GvG",
-      year: "2026",
-      role: "AI-Assisted Full Stack Developer",
-      summary:
-        "Pipeline que transforma screenshots de batalha em dados estruturados, com OCR no cliente e validação humana obrigatória antes de gravar no Postgres.",
-      highlights: [
-        "Tesseract.js com regiões, whitelist de dígitos e pré-processamento",
-        "Correção manual obrigatória para evitar dados silenciosamente errados",
-        "Harness com amostras reais para medir regressões de OCR",
-        "Rankings e OVR calculados no Postgres, com autorização em RLS",
-      ],
-      challenges:
-        "Lidar com screenshots inconsistentes e campos truncados sem deixar o OCR inventar dados ou a UI virar fonte de verdade.",
-      impact:
-        "Dados confiáveis o suficiente para rankings de guilda e escalação de guerra, com trilha de auditoria.",
-      aiWorkflow:
-        "OCR + pré-processamento + validação humana; o pipeline foi iterado com amostras reais e testes automatizados de extração.",
-      technologies: [
-        "Tesseract.js",
-        "React",
-        "Supabase",
-        "PostgreSQL",
-      ],
-      external_links: [
-        { label: "Live Demo", url: "https://hellzguild.vercel.app" },
-        {
-          label: "GitHub",
-          url: "https://github.com/angelomikaa/HellzDashboard",
-        },
-      ],
-      imageUrl: "/projects/hellz.webp",
-      featured: true,
-    },
-    {
-      id: "report-portfolio-ai",
-      title: "Portfolio 3D — Otimização com IA",
-      year: "2026",
-      role: "AI-Driven Developer",
-      summary:
-        "Portfolio 3D que usa o sistema solar como índice de projetos, com HUD de missões, métricas e conteúdo servido por Cloudflare D1.",
-      highlights: [
-        "Geometrias Three.js otimizadas com sugestões de IA para redução de draw calls e instanciamento de partículas",
-        "Sistema de cinturão de asteroides com centenas de instâncias via InstancedMesh",
-        "Mission Log com projetos filtráveis, imagens e links diretos",
-        "Conteúdo em Cloudflare Worker + D1 com fallback estático",
-        "Prompt engineering aplicado para refinar shaders GLSL e reduzir complexidade de renderização",
-      ],
-      challenges:
-        "Alcançar 60fps estável em hardware intermediário com múltiplos planetas, cinturão de asteroides e HUDs complexos — tudo rodando como SPA estática sem servidor.",
-      impact:
-        "Portfolio deployado no GitHub Pages com performance estável a 60fps, bundle otimizado via Rolldown-Vite e conteúdo atualizável sem novo deploy do frontend.",
-      aiWorkflow:
-        "IA utilizada para identificação de gargalos de renderização, sugestão de instanciamento para o cinturão, otimização de memória e refinamento de shaders GLSL via prompt engineering iterativo.",
-      technologies: [
-        "Three.js",
-        "Vite",
-        "Cloudflare D1",
-        "Prompt Engineering",
-        "OpenCode",
-        "Cursor",
-      ],
-      imageUrl: "/projects/portfolio.webp",
-    },
-    {
-      id: "report-maxvidro-algorithm",
-      title: "MaxVidro — Otimização Algorítmica de Corte",
-      year: "2024",
-      role: "AI Solutions Developer",
-      summary:
-        "Sistema de otimização de corte de chapas de vidro para a indústria vidreira, minimizando desperdício com algoritmos combinatórios assistidos por IA.",
-      highlights: [
-        "Implementação de algoritmos de bin packing / cutting stock problem para minimização de desperdício",
-        "Análise preditiva para estimar desperdício antes do corte real, reduzindo custos de material",
-        "Geração automatizada de arquivos técnicos com medidas e tipos de vidro",
-        "IA assistindo na seleção de heurísticas e validação de resultados combinatórios",
-        "Interface para diferentes configurações de chapas com layouts de corte otimizados",
-      ],
-      challenges:
-        "Resolver o cutting stock problem para múltiplas configurações de chapas, gerando layouts de corte eficientes que minimizem desperdício e produzam arquivos técnicos precisos para produção.",
-      impact:
-        "Sistema funcional que gera arquivos técnicos detalhados com medidas e tipos de vidro, reduzindo significativamente o desperdício de material na indústria vidreira.",
-      aiWorkflow:
-        "Modelos preditivos utilizados para estimar desperdício antes do corte, IA assistindo na seleção de heurísticas de bin packing e validação de resultados combinatórios em tempo real.",
-      technologies: [
-        "Python",
-        "Combinatorial Optimization",
-        "Predictive Analytics",
-        "Machine Learning",
-        "Algorithm Design",
-      ],
-    },
-    {
-      id: "report-portal-egressos",
-      title: "Portal Egressos — Performance & Arquitetura",
-      year: "2024",
-      role: "AI-Assisted Full Stack Developer",
-      summary:
-        "Portal profissional multi-página com showcase de projetos e artigos técnicos, construído com stack full-stack e assistência de IA para arquitetura e qualidade.",
-      highlights: [
-        "Arquitetura full-stack Vue.js + Node.js + PostgreSQL com separação clara de responsabilidades",
-        "Sistema multi-página com páginas dedicadas para cada egresso e artigo",
-        "IA para análise de arquitetura e sugestão de separação entre estrutura, estilização e comportamento",
-        "Otimização de queries PostgreSQL com análise de padrões de acesso",
-        "Detecção automatizada de inconsistências de responsive design antes do deploy",
-      ],
-      challenges:
-        "Organizar um volume grande de conteúdo acadêmico em navegação intuitiva, mantendo performance e separação de responsabilidades entre frontend, backend e banco de dados.",
-      impact:
-        "Portal funcional servindo como vitrine digital do programa de pós-graduação, com páginas dedicadas a projetos e publicações de cada egresso.",
-      aiWorkflow:
-        "IA utilizada para análise de arquitetura — sugerindo separação entre estrutura, estilização e comportamento. Otimização de queries PostgreSQL e validação automatizada de inconsistências de responsive design antes do deploy.",
-      technologies: [
-        "Vue.js",
-        "Node.js",
-        "Express.js",
-        "Sequelize",
-        "PostgreSQL",
-        "Vite",
-        "REST API",
-      ],
-    },
-  ],
-};
+];

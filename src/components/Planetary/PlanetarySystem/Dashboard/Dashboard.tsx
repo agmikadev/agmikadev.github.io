@@ -4,7 +4,7 @@ import { Card } from "../../UI/CardVariants";
 import { StarBurst } from "../../UI/Symbols";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import type { PlanetModel } from "../../data";
-import { beltDataModel } from "../../data/BeltData";
+import { BELT_TOOLS } from "../../data/BeltData";
 import { ScreenAction } from "../../../ui/ScreenAction";
 import { ProjectViewToggle, useProjectView } from "../../../Projects";
 import { ErrorBoundary } from "../../../ErrorBoundary";
@@ -17,8 +17,7 @@ const Planet3D = React.lazy(() =>
 );
 
 interface DashboardProps {
-  planet?: PlanetModel;
-  mode: "planet" | "belt";
+  planet: PlanetModel;
   isFetched: boolean;
   onBack?: () => void;
 }
@@ -33,36 +32,19 @@ const BACK_ICON = (
   </svg>
 );
 
-export const Dashboard: React.FC<DashboardProps> = ({ planet, mode, isFetched, onBack }) => {
+export const Dashboard: React.FC<DashboardProps> = ({ planet, isFetched, onBack }) => {
   const [activeTab, setActiveTab] = useState("missions");
   const { view } = useProjectView();
-  const isBelt = mode === "belt";
-  const themeColor = isBelt ? beltDataModel.color : planet?.color;
-  const planetArea = isBelt ? beltDataModel.area : planet?.area;
-  const planetCodename = isBelt ? beltDataModel.codename : planet?.name;
-  const planetType = isBelt ? beltDataModel.area : planet?.type;
-  const planetDescription = isBelt ? beltDataModel.description : planet?.description;
+  const isBelt = planet.shape === "belt";
+  const themeColor = planet.color;
+  const planetArea = planet.area;
+  const planetCodename = planet.name;
+  const planetType = isBelt ? planet.area : planet.type;
+  const planetDescription = planet.description;
 
-  const beltPlanet: PlanetModel = isBelt
-    ? {
-        id: "ai-belt",
-        name: beltDataModel.codename,
-        area: beltDataModel.area,
-        type: beltDataModel.area,
-        description: beltDataModel.description,
-        tools: [],
-        shape: "belt",
-        color: beltDataModel.color,
-        size: 0,
-        orbitSize: 0,
-        speed: 0,
-        stats: [],
-      }
-    : planet!;
-
-  const coreTools = isBelt ? beltDataModel.tools : planet?.tools ?? [];
-  const coreStats = isBelt ? 0 : planet?.stats.length ?? 0;
-  const coreHasAI = isBelt ? true : Boolean(planet?.hasAI);
+  const coreTools = isBelt ? BELT_TOOLS : planet.tools;
+  const coreStats = isBelt ? 0 : planet.stats.length;
+  const coreHasAI = isBelt ? true : Boolean(planet.hasAI);
 
   if (!planetArea || !themeColor) return null;
 
@@ -88,7 +70,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ planet, mode, isFetched, o
               <div className="planet-hud__planet">
                 <ErrorBoundary fallback={null}>
                   <React.Suspense fallback={null}>
-                    <Planet3D planet={beltPlanet} />
+                    <Planet3D planet={planet} />
                   </React.Suspense>
                 </ErrorBoundary>
               </div>
@@ -151,14 +133,14 @@ export const Dashboard: React.FC<DashboardProps> = ({ planet, mode, isFetched, o
                       {isBelt ? (
                         <MissionsTab variant="belt" />
                       ) : (
-                        <MissionsTab planet={planet!} />
+                        <MissionsTab planet={planet} />
                       )}
                     </TabsContent>
                     <TabsContent value="analytics">
                       {isBelt ? (
                         <AnalyticsTab variant="belt" />
                       ) : (
-                        <AnalyticsTab planet={planet!} />
+                        <AnalyticsTab planet={planet} />
                       )}
                     </TabsContent>
                   </div>

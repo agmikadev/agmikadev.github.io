@@ -6,7 +6,6 @@ import {
   techCategory,
 } from "./technologies";
 import { MISSION_ARCHIVE } from "./MissionData";
-import { beltDataModel } from "./BeltData";
 import { MISSION_PERSPECTIVES } from "./perspectives";
 
 describe("canonicalTech", () => {
@@ -44,7 +43,6 @@ describe("technology taxonomy integrity", () => {
     };
 
     MISSION_ARCHIVE.forEach((mission) => add(mission.technologies));
-    beltDataModel.missionReports.forEach((report) => add(report.technologies));
     Object.values(MISSION_PERSPECTIVES).forEach((perspectives) =>
       Object.values(perspectives).forEach((perspective) =>
         add(perspective?.technologies),

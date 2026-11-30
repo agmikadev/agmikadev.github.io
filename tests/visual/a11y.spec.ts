@@ -25,6 +25,17 @@ test.describe("keyboard navigation", () => {
     await expect(belt).toBeFocused();
   });
 
+  test("the AI belt lists the five AI-tagged missions", async ({ page }) => {
+    await bootstrap(page);
+
+    const belt = page.locator(".orbit__belt-hitbox");
+    await belt.focus();
+    await page.keyboard.press("Enter");
+
+    await expect(page.locator('.planet-hud[data-variant="belt"]')).toBeVisible();
+    await expect(page.locator(".planet-hud .project-card")).toHaveCount(5);
+  });
+
   test("a planet opens with Enter and Escape restores focus", async ({
     page,
   }) => {
@@ -238,7 +249,6 @@ test.describe("reduced motion", () => {
       expect(pageErrors).toEqual([]);
     });
   });
-
   test.describe("without reduce", () => {
     test.use({ reducedMotion: "no-preference" });
 

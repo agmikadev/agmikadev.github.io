@@ -39,7 +39,7 @@ const MISSIONS: MissionType[] = [
     role: "Desenvolvedor Full Stack",
     summary:
       "Sistema de estoque e perdas para cozinha industrial, construído a partir de um design system atômico no Figma, com auth real e API própria em Cloudflare Worker + D1.",
-    planetIds: ["aesthetica", "interactron", "nodeon", "infra-x"],
+    planetIds: ["aesthetica", "interactron", "nodeon", "infra-x", "ai-belt"],
     highlights: [
       "9 áreas funcionais, de dashboard e produtos a estoque, usuários e aprovações",
       "Auth real com Better Auth, 4 perfis hierárquicos e autorização no servidor",
@@ -259,7 +259,7 @@ const MISSIONS: MissionType[] = [
     role: "Desenvolvedor Full Stack",
     summary:
       "Portal profissional multi-página para showcase de projetos e artigos técnicos do programa de pós-graduação.",
-    planetIds: ["interactron", "nodeon", "infra-x"],
+    planetIds: ["interactron", "nodeon", "infra-x", "ai-belt"],
     highlights: [
       "Arquitetura full-stack Vue.js + Node.js + PostgreSQL com separação clara de responsabilidades",
       "Sistema multi-página com páginas dedicadas para cada egresso e artigo",

@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { planets } from "./PlanetaryData";
 import { MISSION_ARCHIVE, type MissionType } from "./MissionData";
-import { beltDataModel, type BeltMissionReport } from "./BeltData";
-import { loadBeltMissions, loadMissions, loadVisitCount, trackVisit } from "@/lib/portfolio-api";
+import { loadMissions, loadVisitCount, trackVisit } from "@/lib/portfolio-api";
 
 export function usePlanetData(planetId: string) {
   const planet = useMemo(
@@ -66,25 +65,6 @@ export function useAllMissions() {
   }, []);
 
   return { missions, isLoading };
-}
-
-export function useBeltMissions(): BeltMissionReport[] {
-  const [missions, setMissions] = useState<BeltMissionReport[]>(
-    beltDataModel.missionReports,
-  );
-
-  useEffect(() => {
-    let alive = true;
-    loadBeltMissions().then((remote) => {
-      if (alive && remote && remote.length > 0) setMissions(remote);
-    });
-
-    return () => {
-      alive = false;
-    };
-  }, []);
-
-  return missions;
 }
 
 export function useVisitCount(): number | null {

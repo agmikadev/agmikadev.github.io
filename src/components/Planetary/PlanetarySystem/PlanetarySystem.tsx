@@ -232,19 +232,12 @@ export const PlanetarySystem: React.FC<PlanetarySystemProps> = ({
         </div>
       )}
 
-      {selectedPlanet && selectedPlanet.shape === "belt" ? (
-      <Dashboard
-        mode="belt"
-        isFetched={isFetched}
-        onBack={closeDashboard}
-      />
-    ) : selectedPlanet ? (
-      <Dashboard
-        planet={selectedPlanet}
-        mode="planet"
-        isFetched={isFetched}
-        onBack={closeDashboard}
-      />
+      {selectedPlanet ? (
+        <Dashboard
+          planet={selectedPlanet}
+          isFetched={isFetched}
+          onBack={closeDashboard}
+        />
       ) : (
         <>
         {onOpenSalto && (

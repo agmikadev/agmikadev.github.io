@@ -3,7 +3,6 @@ import {
   MISSION_PERSPECTIVES,
   type MissionPerspective,
 } from "../src/components/Planetary/data/perspectives";
-import { beltDataModel } from "../src/components/Planetary/data/BeltData";
 import {
   TECH_CATEGORY_BY_NAME,
   canonicalTechList,
@@ -16,7 +15,6 @@ const add = (list?: string[]) => {
 };
 
 MISSION_ARCHIVE.forEach((mission) => add(mission.technologies));
-beltDataModel.missionReports.forEach((report) => add(report.technologies));
 Object.values(MISSION_PERSPECTIVES).forEach((perspectives) =>
   Object.values(perspectives).forEach((perspective: MissionPerspective | undefined) =>
     add(perspective?.technologies),

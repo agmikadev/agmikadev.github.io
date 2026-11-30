@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import type { PlanetTool } from "../../data/PlanetaryData";
 import { canonicalTech, canonicalTechList } from "../../data/technologies";
 import { MISSION_ARCHIVE } from "../../data/MissionData";
-import { beltDataModel } from "../../data/BeltData";
 import { useSaltoNavigation } from "../../../Salto/SaltoNavigationContext";
 import "./PlanetCore.css";
 
@@ -101,7 +100,7 @@ const CATEGORY_TO_BUCKET: Record<string, CoreBucketId> = {
 
 /** Techs that exist in the SALTO index, so a chip never opens an empty filter. */
 const LISTED_TECHNOLOGIES = new Set(
-  [...MISSION_ARCHIVE, ...beltDataModel.missionReports].flatMap((mission) =>
+  MISSION_ARCHIVE.flatMap((mission) =>
     canonicalTechList(mission.technologies),
   ),
 );

@@ -1,6 +1,5 @@
 import type { MissionType } from "@/components/Planetary/data/MissionData";
-import type { BeltMissionReport } from "@/components/Planetary/data/BeltData";
-import { normalizeBeltList, normalizeMissionList } from "@/lib/mission-guards";
+import { normalizeMissionList } from "@/lib/mission-guards";
 
 const DEFAULT_API_BASE =
   "https://star-system-portfolio-api.agmikadesign.workers.dev";
@@ -15,7 +14,7 @@ const REQUEST_TIMEOUT_MS = 3500;
  * Bump this when the D1 seed changes so the browser/edge cache is bypassed
  * immediately after a content update.
  */
-const DATA_VERSION = "2026-11-30-tiers";
+const DATA_VERSION = "2026-11-30-unified-belt";
 
 interface MissionsResponse {
   missions?: unknown;
@@ -32,8 +31,6 @@ interface StatsResponse {
 
 let missionsCache: MissionType[] | null = null;
 let missionsInflight: Promise<MissionType[] | null> | null = null;
-let beltMissionsCache: BeltMissionReport[] | null = null;
-let beltMissionsInflight: Promise<BeltMissionReport[] | null> | null = null;
 let visitRequest: Promise<number | null> | null = null;
 
 async function request<T>(path: string, init?: RequestInit): Promise<T | null> {
@@ -91,26 +88,6 @@ export async function loadMissions(
     });
 
   missionsInflight = pending;
-  return pending;
-}
-
-export async function loadBeltMissions(): Promise<BeltMissionReport[] | null> {
-  if (beltMissionsCache) return beltMissionsCache;
-  if (beltMissionsInflight) return beltMissionsInflight;
-
-  const pending = request<MissionsResponse>(
-    `/v1/missions?belt=1&v=${DATA_VERSION}`,
-  )
-    .then((data) => normalizeBeltList(data?.missions))
-    .then((list) => {
-      if (list) beltMissionsCache = list;
-      return list ?? beltMissionsCache;
-    })
-    .finally(() => {
-      if (beltMissionsInflight === pending) beltMissionsInflight = null;
-    });
-
-  beltMissionsInflight = pending;
   return pending;
 }
 
