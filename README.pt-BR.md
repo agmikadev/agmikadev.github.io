@@ -1,5 +1,7 @@
 # Star System Portfolio
 
+> English version: [README.md](README.md)
+
 Portfolio 3D de **Mikael Angelo**, desenvolvedor full stack. O sistema solar é
 um índice visual: cada planeta representa uma área real (Design, Front-end,
 Back-end, Dados & Algoritmos, Infra & Deploy) e o cinturão representa a camada
@@ -64,7 +66,12 @@ src/
 ├── styles/
 │   ├── tokens.css              # Primitivos, semânticos e layout/componente
 │   └── globals.css             # Base + ponte @theme do Tailwind
-└── worker/                     # Cloudflare Worker + migrações D1
+└── main.tsx                    # Ponto de entrada
+
+worker/                         # Cloudflare Worker + migrações D1
+scripts/generate-d1-seed.ts     # Gera seed.sql a partir dos dados TypeScript
+scripts/check-tokens.mjs        # Bloqueia dimensões cruas fora de tokens.css
+tests/visual/                   # Playwright: layout, a11y, CV, navegação e SALTO
 ```
 
 ### Tokens
@@ -121,10 +128,17 @@ visíveis.
 
 ## Rodando
 
+Requisitos: Node 22+ (veja `.nvmrc`), npm e, para os testes, o navegador do
+Playwright.
+
 ```bash
 npm install
+npx playwright install
 npm run dev
 ```
+
+Localmente o Playwright usa o Microsoft Edge instalado; no CI ele instala o
+Chromium.
 
 Build de produção:
 
@@ -141,7 +155,10 @@ Guardrails locais e no CI:
 npm run lint            # ESLint (TS/React)
 npm run lint:css        # Stylelint
 npm run check:tokens    # impede dimensões cruas fora de tokens.css
-npm run test:visual     # Playwright: layout + regressão visual do SALTO
+npm run check:techs     # exige categoria para toda tecnologia canônica
+npm run typecheck       # tsc -b (app, scripts, testes)
+npm test                # Vitest: lógica pura
+npm run test:visual     # Playwright: layout, a11y, CV, navegação e SALTO
 ```
 
 Os testes de layout rodam em 1440, 1280, 1024 e 768 e validam overflow,
@@ -159,9 +176,10 @@ Para atualizar os baselines depois de uma mudança visual intencional:
 npm run test:visual:update
 ```
 
-O CI (`.github/workflows/deploy.yml`) roda `lint`, `lint:css`, `check:tokens`
-e os testes de layout com Chromium antes do build. A comparação de pixels fica
-local porque os snapshots dependem do sistema operacional.
+O CI (`.github/workflows/ci.yml`, chamado pelo `deploy.yml`) roda lint, Stylelint,
+tokens, taxonomia de tecnologias, typecheck (app e Worker), checagem do seed e
+Vitest antes de rodar o Playwright contra o build de produção. A comparação de
+pixels fica local (`@pixel`) porque os snapshots dependem do sistema operacional.
 
 ## Conteúdo
 
