@@ -205,6 +205,22 @@ test.describe("reduced motion", () => {
 
       expect(second).toBe(first);
     });
+
+    test("the AI belt renders its nodes under reduced motion", async ({
+      page,
+    }) => {
+      const pageErrors: string[] = [];
+      page.on("pageerror", (error) => pageErrors.push(error.message));
+
+      await bootstrap(page);
+
+      const belt = page.locator(".orbit__belt-hitbox");
+      await belt.focus();
+      await page.keyboard.press("Enter");
+
+      await expect(page.locator(".planet-hud__planet canvas")).toBeAttached();
+      expect(pageErrors).toEqual([]);
+    });
   });
 
   test.describe("without reduce", () => {

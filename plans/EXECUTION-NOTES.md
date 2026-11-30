@@ -53,3 +53,13 @@ updated as each plan finished.
    importing the module executes it. Plan 017 requires the opposite ("the module
    must not write files on import — if it does, STOP"). This contradiction is
    unresolved at 016 and is handled when 017 is applied.
+
+## Plan 013 (AI-belt 3D)
+
+9. **`toDataURL` fallback used as the plan allows.** Step 4 asks to compare
+   `canvas.toDataURL()` length before/after; a WebGL canvas without
+   `preserveDrawingBuffer` reads back a blank buffer, so the plan's fallback was
+   applied: the test is a "canvas mounts without errors" smoke test and the
+   visual check was done with a Playwright element screenshot of the belt canvas
+   under reduced motion (nodes and halos are drawn at the icosahedron vertices,
+   not at the centre).

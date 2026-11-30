@@ -1,4 +1,4 @@
-import React, { useRef, useMemo } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useMemo } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { OrbitControls, Environment, Lightformer } from "@react-three/drei";
 import * as THREE from "three";
@@ -75,21 +75,47 @@ const NeuralMesh: React.FC<{ color: string; paused: boolean }> = ({ color, pause
     [uniqueVertices],
   );
 
+  // Node positions never change: write their matrices once so the network is
+  // visible in the first frame, including under reduced motion.
+  useLayoutEffect(() => {
+    const writeMatrices = (mesh: THREE.InstancedMesh | null) => {
+      if (!mesh) return;
+      for (let i = 0; i < uniqueVertices.length; i++) {
+        dummy.position.copy(uniqueVertices[i]);
+        dummy.scale.setScalar(1);
+        dummy.updateMatrix();
+        mesh.setMatrixAt(i, dummy.matrix);
+      }
+      mesh.instanceMatrix.needsUpdate = true;
+    };
+
+    writeMatrices(nodesRef.current);
+    writeMatrices(pulsesRef.current);
+  }, [uniqueVertices, dummy]);
+
+  useEffect(
+    () => () => {
+      nodeGeo.dispose();
+      pulseGeo.dispose();
+      icoGeo.dispose();
+    },
+    [nodeGeo, pulseGeo, icoGeo],
+  );
+
+  useEffect(
+    () => () => {
+      nodeMat.dispose();
+      pulseMat.dispose();
+    },
+    [nodeMat, pulseMat],
+  );
+
   useFrame((state) => {
     if (paused) return;
     const time = state.clock.getElapsedTime();
     if (groupRef.current) {
       groupRef.current.rotation.y += 0.003;
       groupRef.current.rotation.x = Math.sin(time * 0.3) * 0.15;
-    }
-    if (nodesRef.current) {
-      for (let i = 0; i < uniqueVertices.length; i++) {
-        const v = uniqueVertices[i];
-        dummy.position.copy(v);
-        dummy.updateMatrix();
-        nodesRef.current.setMatrixAt(i, dummy.matrix);
-      }
-      nodesRef.current.instanceMatrix.needsUpdate = true;
     }
     if (pulsesRef.current) {
       for (let i = 0; i < uniqueVertices.length; i++) {
@@ -121,14 +147,10 @@ const NeuralMesh: React.FC<{ color: string; paused: boolean }> = ({ color, pause
       </lineSegments>
 
       {/* Neural nodes */}
-      <instancedMesh ref={nodesRef} args={[nodeGeo, nodeMat, uniqueVertices.length]}>
-        <sphereGeometry args={[0.06, 8, 8]} />
-      </instancedMesh>
+      <instancedMesh ref={nodesRef} args={[nodeGeo, nodeMat, uniqueVertices.length]} />
 
       {/* Pulsing halos */}
-      <instancedMesh ref={pulsesRef} args={[pulseGeo, pulseMat, uniqueVertices.length]}>
-        <sphereGeometry args={[0.12, 8, 8]} />
-      </instancedMesh>
+      <instancedMesh ref={pulsesRef} args={[pulseGeo, pulseMat, uniqueVertices.length]} />
     </group>
   );
 };
@@ -154,6 +176,8 @@ const PlanetMesh: React.FC<{ planet: PlanetModel; paused: boolean }> = ({ planet
     roughness: 0,
     side: THREE.DoubleSide,
   }), []);
+
+  useEffect(() => () => scannerMaterial.dispose(), [scannerMaterial]);
 
   useFrame((_state, delta) => {
     if (paused) return;
