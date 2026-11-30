@@ -53,7 +53,7 @@ function allowedOrigins(env: Env): string[] {
     : DEFAULT_ALLOWED_ORIGINS;
 }
 
-function corsHeaders(request: Request, env: Env): Record<string, string> {
+export function corsHeaders(request: Request, env: Env): Record<string, string> {
   const origin = request.headers.get("Origin");
   if (!origin || !allowedOrigins(env).includes(origin)) {
     return { Vary: "Origin" };
@@ -86,7 +86,7 @@ function json(
   });
 }
 
-function parseJsonArray<T>(value: string | null): T[] {
+export function parseJsonArray<T>(value: string | null): T[] {
   if (!value) return [];
   try {
     const parsed: unknown = JSON.parse(value);
@@ -96,7 +96,7 @@ function parseJsonArray<T>(value: string | null): T[] {
   }
 }
 
-function parseJsonObject<T>(value: string | null): T | undefined {
+export function parseJsonObject<T>(value: string | null): T | undefined {
   if (!value) return undefined;
   try {
     const parsed: unknown = JSON.parse(value);
@@ -109,7 +109,7 @@ function parseJsonObject<T>(value: string | null): T | undefined {
   }
 }
 
-function parseMission(row: MissionRow) {
+export function parseMission(row: MissionRow) {
   return {
     id: row.id,
     title: row.title,

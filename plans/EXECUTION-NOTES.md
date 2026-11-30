@@ -48,11 +48,15 @@ updated as each plan finished.
 
 ## Plan 016 / 017 (seed generator)
 
-8. **`buildSeedSql` still writes when imported.** Plan 016 wraps the SQL in
-   `buildSeedSql()` but keeps the write/check block at module top level, so
-   importing the module executes it. Plan 017 requires the opposite ("the module
-   must not write files on import — if it does, STOP"). This contradiction is
-   unresolved at 016 and is handled when 017 is applied.
+8. **`buildSeedSql` still writes when imported (resolved for 017, Deviation).**
+   Plan 016 wraps the SQL in `buildSeedSql()` but keeps the write/check block at
+   module top level, so importing the module executes it. Plan 017 requires the
+   opposite ("the module must not write files on import — if it does, STOP").
+   Because 018 depends on 017, the generator was given a standard entry-point
+   guard (`import.meta.url === pathToFileURL(process.argv[1]).href`) so that
+   `npm run d1:seed:generate` / `d1:seed:check` behave exactly as before while
+   importing `buildSeedSql` from the unit test has no side effect. `sqlString`
+   is also exported, as plan 017 Step 5 allows.
 
 ## Plan 013 (AI-belt 3D)
 9. **`toDataURL` fallback used as the plan allows.** Step 4 asks to compare

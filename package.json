@@ -15,6 +15,8 @@
     "lint:css": "stylelint \"src/**/*.css\"",
     "check:tokens": "node scripts/check-tokens.mjs",
     "check:techs": "tsx scripts/check-techs.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "test:visual": "playwright test",
     "test:visual:update": "playwright test --update-snapshots",
     "test:visual:layout": "playwright test tests/visual/layout.spec.ts tests/visual/a11y.spec.ts tests/visual/cv.spec.ts",
@@ -62,7 +64,8 @@
     "tsx": "^4.23.15",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.46.4",
-    "vite": "npm:rolldown-vite@7.2.5"
+    "vite": "npm:rolldown-vite@7.2.5",
+    "vitest": "^5.1.2"
   },
   "overrides": {
     "vite": "npm:rolldown-vite@7.2.5"

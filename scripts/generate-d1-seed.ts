@@ -1,6 +1,6 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { MISSION_ARCHIVE } from "../src/components/Planetary/data/MissionData";
 import { beltDataModel } from "../src/components/Planetary/data/BeltData";
 import { canonicalTechList } from "../src/components/Planetary/data/technologies";
@@ -8,7 +8,7 @@ import { canonicalTechList } from "../src/components/Planetary/data/technologies
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const outputPath = resolve(__dirname, "../worker/seed.sql");
 
-function sqlString(value: string | null | undefined): string {
+export function sqlString(value: string | null | undefined): string {
   if (value == null) return "NULL";
   return `'${value.replace(/'/g, "''")}'`;
 }
@@ -80,26 +80,32 @@ ${beltRows.join("\n\n")}
 `;
 }
 
-const check = process.argv.includes("--check");
-const sql = buildSeedSql();
+const isEntryPoint =
+  process.argv[1] !== undefined &&
+  import.meta.url === pathToFileURL(process.argv[1]).href;
 
-if (check) {
-  const current = existsSync(outputPath) ? readFileSync(outputPath, "utf8") : "";
-  const norm = (value: string) => value.replace(/\r\n/g, "\n");
-  if (norm(current) !== norm(sql)) {
-    console.error(
-      "worker/seed.sql is out of date. Run: npm run d1:seed:generate (and bump DATA_VERSION in src/lib/portfolio-api.ts)",
+if (isEntryPoint) {
+  const check = process.argv.includes("--check");
+  const sql = buildSeedSql();
+
+  if (check) {
+    const current = existsSync(outputPath) ? readFileSync(outputPath, "utf8") : "";
+    const norm = (value: string) => value.replace(/\r\n/g, "\n");
+    if (norm(current) !== norm(sql)) {
+      console.error(
+        "worker/seed.sql is out of date. Run: npm run d1:seed:generate (and bump DATA_VERSION in src/lib/portfolio-api.ts)",
+      );
+      process.exit(1);
+    }
+    console.log("seed.sql is up to date");
+  } else {
+    mkdirSync(dirname(outputPath), { recursive: true });
+    writeFileSync(outputPath, sql, "utf8");
+
+    const planetCount = MISSION_ARCHIVE.length;
+    const beltCount = beltDataModel.missionReports.length;
+    console.log(
+      `Generated ${planetCount} planet missions + ${beltCount} belt reports -> ${outputPath}`,
     );
-    process.exit(1);
   }
-  console.log("seed.sql is up to date");
-} else {
-  mkdirSync(dirname(outputPath), { recursive: true });
-  writeFileSync(outputPath, sql, "utf8");
-
-  const planetCount = MISSION_ARCHIVE.length;
-  const beltCount = beltDataModel.missionReports.length;
-  console.log(
-    `Generated ${planetCount} planet missions + ${beltCount} belt reports -> ${outputPath}`,
-  );
 }
