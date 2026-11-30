@@ -134,7 +134,7 @@ test.describe("SALTO project disclosure", () => {
   });
 });
 
-test.describe("SALTO visual regression", () => {
+test.describe("SALTO visual regression @pixel", () => {
   test("1440x1000", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 1000 });
     await bootstrap(page);

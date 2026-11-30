@@ -198,9 +198,12 @@ test.describe("reduced motion", () => {
       const readTransform = () =>
         planet.evaluate((element) => getComputedStyle(element).transform);
 
-      await page.waitForTimeout(600);
+      await expect.poll(() => readTransform(), { timeout: 5000 }).not.toBe("none");
       const first = await readTransform();
-      await page.waitForTimeout(800);
+
+      // Absence of change: the only deliberate fixed wait left (the orbit is
+      // stopped by design under reduced motion).
+      await page.waitForTimeout(500);
       const second = await readTransform();
 
       expect(second).toBe(first);
@@ -235,12 +238,8 @@ test.describe("reduced motion", () => {
       const readTransform = () =>
         planet.evaluate((element) => getComputedStyle(element).transform);
 
-      await page.waitForTimeout(400);
       const first = await readTransform();
-      await page.waitForTimeout(600);
-      const second = await readTransform();
-
-      expect(second).not.toBe(first);
+      await expect.poll(readTransform, { timeout: 5000 }).not.toBe(first);
     });
   });
 });

@@ -20,6 +20,7 @@
     "test:visual": "playwright test",
     "test:visual:update": "playwright test --update-snapshots",
     "test:visual:layout": "playwright test tests/visual/layout.spec.ts tests/visual/a11y.spec.ts tests/visual/cv.spec.ts",
+    "test:e2e:ci": "playwright test --grep-invert @pixel",
     "preview": "vite preview",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist",
