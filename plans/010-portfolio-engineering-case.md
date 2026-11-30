@@ -10,12 +10,20 @@
 > Plans 007/009 add fields to `MissionData.ts` — expected. The `portfolio-01`
 > entry text should still match the excerpt below; if it was rewritten, STOP.
 
+> **Sequential-execution rule**: plans run in the order of `plans/README.md`.
+> Changes to in-scope files made by plans listed *before* this one are expected
+> and are not drift. Locate code by symbol/class names, not line numbers
+> (line numbers are hints from commit `23309ea`). STOP only when the code a step
+> targets is structurally different from the excerpt (renamed, removed, or
+> rewritten by something other than an earlier plan). Never run remote D1
+> migrations/seeds, Worker deploys, `git push` or PR creation.
+
 ## Status
 
 - **Priority**: P2
 - **Effort**: S
 - **Risk**: LOW (content only)
-- **Depends on**: 002, 004, 005, 006 (the claims below must be true first), 007 (fields), 009 (tier)
+- **Depends on**: 002, 004, 005, 006 (the claims below must be true first), 007 (fields), 009 (tier), 014 (makes "GitHub Actions" a categorized canonical tech), 022 (moves the AI report into `portfolio-01`'s `"ai-belt"` perspective — keep that perspective intact)
 - **Category**: direction (content)
 - **Planned at**: commit `23309ea`, 2026-11-30
 

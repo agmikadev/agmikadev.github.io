@@ -9,7 +9,16 @@
 > **Drift check (run first)**: `git diff --stat 23309ea..HEAD -- src/components/ConsoleShell.tsx src/components/Cv/CvPreview.tsx src/components/Onboarding/OnboardingOverlay.tsx src/components/Projects/ProjectCollection.tsx src/components/Planetary/PlanetarySystem/PlanetarySystem.tsx src/lib/`
 > If any in-scope file changed since this plan was written, compare the
 > "Current state" excerpts against the live code before proceeding; on a
-> mismatch, treat it as a STOP condition.
+> mismatch, treat it as a STOP condition. Changes under `src/lib/` from plan 004
+> (`mission-guards.ts`, `portfolio-api.ts`) are unrelated and expected if 004 ran first.
+
+> **Sequential-execution rule**: plans run in the order of `plans/README.md`.
+> Changes to in-scope files made by plans listed *before* this one are expected
+> and are not drift. Locate code by symbol/class names, not line numbers
+> (line numbers are hints from commit `23309ea`). STOP only when the code a step
+> targets is structurally different from the excerpt (renamed, removed, or
+> rewritten by something other than an earlier plan). Never run remote D1
+> migrations/seeds, Worker deploys, `git push` or PR creation.
 
 ## Status
 

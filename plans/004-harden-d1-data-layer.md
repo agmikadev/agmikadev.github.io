@@ -11,6 +11,14 @@
 > "Current state" excerpts against the live code before proceeding; on a
 > mismatch, treat it as a STOP condition.
 
+> **Sequential-execution rule**: plans run in the order of `plans/README.md`.
+> Changes to in-scope files made by plans listed *before* this one are expected
+> and are not drift. Locate code by symbol/class names, not line numbers
+> (line numbers are hints from commit `23309ea`). STOP only when the code a step
+> targets is structurally different from the excerpt (renamed, removed, or
+> rewritten by something other than an earlier plan). Never run remote D1
+> migrations/seeds, Worker deploys, `git push` or PR creation.
+
 ## Status
 
 - **Priority**: P1
@@ -27,7 +35,7 @@ Cloudflare Worker + D1 API (`src/lib/portfolio-api.ts`). Three problems:
 
 1. **No validation.** `asMissionList` checks `Array.isArray` and casts to
    `MissionType[]`. Many components iterate `mission.technologies` unguarded
-   (`SaltoScreen.tsx:68,88,103`, `selectCvProjects.ts:72`, `ProjectCard.tsx:30`)
+   (`SaltoScreen.tsx:68,88,103`, `selectCvProjects.ts:29`, `ProjectCard.tsx:30`)
    and `canonicalTechList` does `for..of` on it, and `SaltoScreen.tsx:110`
    calls `title.localeCompare`. One D1 row with a `null`/missing field
    white-screens SALTO, the HUD or the CV (there is no error boundary).
@@ -143,8 +151,9 @@ Rules:
 - `imageUrl`, `aiWorkflow` → string or `undefined`. `featured` → `value === true`.
 - `perspectives` → plain object or `undefined` (do not deep-validate here; the
   consumer `resolveMissionPerspective` in `perspectives.ts` already falls back per key).
-- Pass through any other unknown keys **only** if they are explicitly listed in
-  the type (do not spread raw objects).
+- Build the result as a fresh object literal containing only the keys of
+  `MissionType` (or `BeltMissionReport`). Never spread the raw object; unknown
+  keys such as the Worker's `isBelt` are dropped.
 - List functions: non-array → `null`; map + filter nulls; if the result is
   empty → `null` (so callers fall back to static content).
 
@@ -175,8 +184,9 @@ In `portfolio-api.ts`:
   }
   ```
   Same shape for `loadBeltMissions` (no `force` option).
-- `trackVisit`: if the request resolves to `null`, reset `visitRequest = null`
-  so a later call may retry. Keep "one successful POST per page load".
+- Leave `trackVisit` unchanged: `useVisitCount` (`hooks.ts:96-113`) sets the
+  `portfolio:visit-tracked` sessionStorage flag *before* posting, so a retry would
+  never be triggered anyway, and double-counting is worse than missing one visit.
 - Keep `request<T>()` and the timeout unchanged.
 
 **Verify**: typecheck + lint exit 0.
@@ -192,10 +202,23 @@ block the API, so they always see static content).
 
 ### Step 4: Add API-mocked tests
 
-Create `tests/visual/data.spec.ts`. Do **not** use `bootstrap()` (it aborts the
-API); instead copy its init-script part (dismiss onboarding via
-`localStorage.setItem("hasSeenOnboarding:v2","true")`) and route `API_PATTERN`
-(import from `./helpers`) yourself. Tests:
+Create `tests/visual/data.spec.ts`. Do **not** call `bootstrap()` (it aborts the
+API). Instead write a local `bootstrapWithApi(page, handler)` that copies
+**all** of `bootstrap()` from `tests/visual/helpers.ts` (init script that sets
+`hasSeenOnboarding:v2`, `page.goto("/")`, wait for `.console` visible and for the
+header text "Escolha uma área") **except** the `route.abort()` line, and that
+registers `page.route(API_PATTERN, handler)` **before** `page.goto`. Import
+`API_PATTERN` from `./helpers`.
+
+The API is cross-origin (dev server `127.0.0.1:4317` → `workers.dev`), so
+Chromium applies CORS to fulfilled responses. Every handler must:
+- answer `OPTIONS` requests with `route.fulfill({ status: 204, headers: CORS })`;
+- fulfil everything else with `route.fulfill({ json: ..., headers: CORS })`;
+where `const CORS = { "access-control-allow-origin": "*", "access-control-allow-headers": "content-type, accept", "access-control-allow-methods": "GET, POST, OPTIONS" }`.
+Belt requests (`/v1/missions?belt=1`) match the same path: fulfil them with
+`{ missions: [] }` and **exclude them from any request counter** (count only URLs
+containing `/v1/missions` and not `belt=1`). Fulfil `/v1/visits` with
+`{ total: 1 }` and `/v1/stats` with `{ visits: 1 }`. Tests:
 
 1. **Malformed rows are dropped**: fulfil `/v1/missions` with
    `{ missions: [ {id:"x", title:"Valid Remote", technologies:null, planetIds:["interactron"]}, {title:"no id"}, null ] }`
@@ -203,7 +226,7 @@ API); instead copy its init-script part (dismiss onboarding via
    Open SALTO (`page.locator(".orbit__salto").click()`), expect text
    "Valid Remote" visible and no page error (`page.on("pageerror")` collects
    errors; assert the array is empty).
-2. **Retry after failure**: first `/v1/missions` request → `route.abort()`,
+2. **Retry after failure**: first counted `/v1/missions` request → `route.abort()`,
    subsequent ones → a valid single-mission payload titled "Second Try".
    Load page, open SALTO → static content shown (e.g. "SmartKitchen"). Then
    open the CV (`getByRole("button", { name: "Baixar CV" })`, which calls
@@ -213,9 +236,8 @@ API); instead copy its init-script part (dismiss onboarding via
    "Good Remote"; all later requests → abort. Open SALTO → "Good Remote".
    Open and close the CV. Reopen SALTO → still "Good Remote".
 
-Use `page.route(API_PATTERN, handler)` with a counter to vary responses; use
-`route.fulfill({ json: ... })`. CORS is not an issue because Playwright
-fulfils inside the browser network stack.
+If a fulfilled payload never shows up in the UI, first check the CORS headers
+and the `OPTIONS` branch before suspecting the app code.
 
 **Verify**: `npx playwright test tests/visual/data.spec.ts` → 3 pass.
 

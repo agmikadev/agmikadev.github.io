@@ -7,8 +7,17 @@
 > in `plans/README.md`.
 >
 > **Drift check (run first)**: `git diff --stat 23309ea..HEAD -- src/components/SideStrip/ src/components/Onboarding/ src/components/ConsoleShell.tsx src/components/Salto/ src/components/Projects/ProjectCollection.tsx tests/visual/helpers.ts`
-> Plan 003 changes Escape handling in `ConsoleShell.tsx`, `OnboardingOverlay.tsx`
-> and `ProjectCollection.tsx` — expected. Other mismatches are a STOP condition.
+> Expected: plan 001 edits `SideStrip/SubComponents/AstronautHeader.tsx`; plan
+> 003 changes Escape handling and the SALTO focus effect in `ConsoleShell.tsx`,
+> `OnboardingOverlay.tsx` and `ProjectCollection.tsx`.
+
+> **Sequential-execution rule**: plans run in the order of `plans/README.md`.
+> Changes to in-scope files made by plans listed *before* this one are expected
+> and are not drift. Locate code by symbol/class names, not line numbers
+> (line numbers are hints from commit `23309ea`). STOP only when the code a step
+> targets is structurally different from the excerpt (renamed, removed, or
+> rewritten by something other than an earlier plan). Never run remote D1
+> migrations/seeds, Worker deploys, `git push` or PR creation.
 
 ## Status
 
@@ -110,16 +119,29 @@ Conventions: BEM per block (new block: `sidebar-brief__*`); CSS sizes only from
 ### Step 1: Open a case directly
 
 - `SaltoNavigationContext.ts`: `openSalto: (technology?: string, options?: { caseId?: string }) => void`.
-- `ConsoleShell.tsx`: add `caseId?: string` to `ConsoleHistoryState`; `openSalto(technology = 'all', options)`
-  stores `caseId` in a new `saltoCaseId` state and in the pushed history state;
-  `applyHistoryState` restores it (`state.caseId`). Pass `initialCaseId={saltoCaseId}` to `<SaltoScreen>`.
+- `ConsoleShell.tsx`: add `caseId?: string` to `ConsoleHistoryState` and a
+  `const [saltoCaseId, setSaltoCaseId] = useState<string | undefined>()`.
+  In `openSalto(technology = 'all', options?)` **always** call
+  `setSaltoCaseId(options?.caseId)` (so a later `openSalto(tech)` from a tech tag
+  never re-opens an old case), and include `caseId` in the pushed history state
+  only when it is defined. In `applyHistoryState`, inside the `state.screen === 'salto'`
+  branch, call `setSaltoCaseId(state.caseId)` (undefined when absent).
+  Pass `initialCaseId={saltoCaseId}` to `<SaltoScreen>`.
   Existing callers (`openSalto(tech)`) keep working because `options` is optional.
 - `SaltoScreen.tsx`: accept `initialCaseId?: string` and pass it to its `<ProjectCollection>`.
 - `ProjectCollection.tsx`: accept `initialCaseId?: string`; initialize
   `useState<ProjectData | null>(() => missions.find(m => m.id === initialCaseId) ?? null)`
-  and set `caseTriggerId.current = initialCaseId ?? null`. If missions arrive
-  later (loading → loaded) and no case is open yet, open it once (guard with a ref so
-  closing the case does not re-open it).
+  and set `caseTriggerId.current = initialCaseId ?? null`. `useAllMissions`
+  starts from the static archive, so the id is normally found on first render;
+  if D1 later replaces the list and the id is missing, the grid shows instead
+  (no error). Do not add effects to re-open cases.
+- Focus on close: when SALTO was opened from a sidebar case button, closing SALTO
+  should focus that button. Add `data-case-id={c.id}` to each sidebar button
+  (Step 2) and, in the SALTO focus-restore effect in `ConsoleShell.tsx`, if the
+  last `openSalto` call had a `caseId` and no planet is selected, focus
+  `.sidebar-brief__case[data-case-id="<id>"]` (use `CSS.escape`), else keep the
+  existing targets (`.planet-hud__back` / `.orbit__salto`). Store the id in a ref
+  set inside `openSalto`.
 
 **Verify**: typecheck + lint exit 0; `npm run test:visual` still passes (no visual change yet).
 
@@ -144,7 +166,7 @@ Markup:
   <ul className="sidebar-brief__cases">
     {FEATURED_CASES.map((c) => (
       <li key={c.id}>
-        <button type="button" className="sidebar-brief__case"
+        <button type="button" className="sidebar-brief__case" data-case-id={c.id}
           onClick={() => navigation?.openSalto("all", { caseId: c.id })}
           aria-label={`Abrir case ${c.label}`}>
           <span className="sidebar-brief__case-title">{c.label}</span>
@@ -165,7 +187,12 @@ in `ConsoleShell.tsx`; if it is not, see STOP conditions.
 In `SideStrip.tsx`, remove the `.data-cycler` block, its `activeTab`/`isHovered`
 state and `handleAnimationEnd`, and render `<SidebarBrief />` between
 `<AstronautHeader />` and `<FooterInfo />`. Remove the now-unused `.data-cycler`
-/ `.cycler-*` rules from `SideStrip.css` and add `.sidebar-brief*` rules using
+/ `.cycler-*` rules from `SideStrip.css` — including the now-orphaned
+`.content-pane p`, `.tags-container`, `.tag`, `.fade-in` and the mobile
+`.data-cycler` rule (verify each is unused with `grep -rn "<class>" src` first);
+keep the `--sidebar-cycler-*` tokens in `tokens.css` (removing tokens is out of
+scope). Note the cycler's `min-height` currently fixes the sidebar height, so its
+removal is the likely cause of any 768/1024 layout change. Then add `.sidebar-brief*` rules using
 only existing tokens (copy font/colour/spacing tokens from the removed
 `.cycler-*` and `.content-pane` rules; buttons reuse the border/hover treatment
 of `.resume-download-btn` in the same CSS file). The stack tags removed here are
@@ -179,6 +206,9 @@ In `OnboardingOverlay.tsx`:
 - Kicker: `MIKAEL ANGELO // FULL STACK`.
 - `<h2>`: the same pitch sentence as the sidebar (keep `id="onboarding-title"`).
 - Copy (one sentence): `Comece pelos projetos ou explore a órbita: cada planeta é uma área e o cinturão é a camada de IA.`
+- In `OnboardingOverlay.css`, the title was styled for a short name: set
+  `#onboarding-title` (or its class) to `font-size: var(--text-lg)` and remove any
+  `text-transform: uppercase` on it.
 - Actions: primary button `VER PROJETOS` → `navigation?.openSalto()` then `dismiss()`;
   secondary button `EXPLORAR ÓRBITA` → `dismiss()` (style it like a ghost button
   with existing tokens). Keep the close ✕ and the keyboard hint.
@@ -191,9 +221,13 @@ In `OnboardingOverlay.tsx`:
 - `tests/visual/salto.spec.ts`: new test — `bootstrap(page)`, click
   `getByRole("button", { name: "Abrir case Hellz" })` → `.salto` visible,
   `.project-case` visible containing "Hellz", `.project-case__back` focused.
-  Press Escape → case closes, SALTO remains (plan 003 behavior).
-  `page.evaluate(() => history.back())` from the case screen → back on the orbit.
-- `tests/visual/a11y.spec.ts`: new test — clear `hasSeenOnboarding:v2`, reload,
+  Press Escape → case closes, SALTO grid remains (plan 003 behavior).
+  Then `page.evaluate(() => history.back())` → `.salto` count 0 and `.orbit__salto` visible.
+- `tests/visual/salto.spec.ts`: second new test (focus) — `bootstrap(page)`, click
+  `Abrir case Hellz`, press Escape (case closes), press Escape again (SALTO closes)
+  → `.sidebar-brief__case[data-case-id="hellz-dashboard-01"]` is focused.
+- `tests/visual/a11y.spec.ts`: new test — `page.route(API_PATTERN, r => r.abort())`
+  like the existing onboarding test, `goto("/")`, clear `hasSeenOnboarding:v2`, reload,
   click `VER PROJETOS` → `.salto` visible and `.onboarding-overlay` count 0.
 
 **Verify**: `npx playwright test tests/visual/salto.spec.ts tests/visual/a11y.spec.ts` → new tests pass.
@@ -203,7 +237,7 @@ In `OnboardingOverlay.tsx`:
 Run `npm run test:visual`. Layout specs check 1440/1280/1024/768 for overflow;
 they must pass without changes. SALTO pixel snapshots include the sidebar and
 **will** change: run `npx playwright test tests/visual/salto.spec.ts --update-snapshots`,
-then inspect each updated PNG — only the sidebar block may differ.
+then inspect each updated PNG — only pixels inside `aside.console__sidebar` may differ.
 
 **Verify**: `npm run test:visual` → all pass.
 

@@ -8,6 +8,14 @@
 >
 > **Drift check (run first)**: `git diff --stat 23309ea..HEAD -- package.json package-lock.json`
 
+> **Sequential-execution rule**: plans run in the order of `plans/README.md`.
+> Changes to in-scope files made by plans listed *before* this one are expected
+> and are not drift. Locate code by symbol/class names, not line numbers
+> (line numbers are hints from commit `23309ea`). STOP only when the code a step
+> targets is structurally different from the excerpt (renamed, removed, or
+> rewritten by something other than an earlier plan). Never run remote D1
+> migrations/seeds, Worker deploys, `git push` or PR creation.
+
 ## Status
 
 - **Priority**: P3
