@@ -1,5 +1,6 @@
 import type { MissionType } from "@/components/Planetary/data/MissionData";
 import type { BeltMissionReport } from "@/components/Planetary/data/BeltData";
+import { normalizeBeltList, normalizeMissionList } from "@/lib/mission-guards";
 
 const DEFAULT_API_BASE =
   "https://star-system-portfolio-api.agmikadesign.workers.dev";
@@ -29,8 +30,10 @@ interface StatsResponse {
   visits?: number;
 }
 
-let missionsPromise: Promise<MissionType[] | null> | null = null;
-let beltMissionsPromise: Promise<BeltMissionReport[] | null> | null = null;
+let missionsCache: MissionType[] | null = null;
+let missionsInflight: Promise<MissionType[] | null> | null = null;
+let beltMissionsCache: BeltMissionReport[] | null = null;
+let beltMissionsInflight: Promise<BeltMissionReport[] | null> | null = null;
 let visitRequest: Promise<number | null> | null = null;
 
 async function request<T>(path: string, init?: RequestInit): Promise<T | null> {
@@ -58,12 +61,8 @@ async function request<T>(path: string, init?: RequestInit): Promise<T | null> {
   }
 }
 
-function asMissionList(value: unknown): MissionType[] | null {
-  return Array.isArray(value) ? (value as MissionType[]) : null;
-}
-
 interface LoadMissionsOptions {
-  /** Bypass the per-session promise cache (used by the CV generator). */
+  /** Bypass the per-session cache (used by the CV generator). */
   force?: boolean;
 }
 
@@ -74,24 +73,45 @@ interface LoadMissionsOptions {
 export async function loadMissions(
   options: LoadMissionsOptions = {},
 ): Promise<MissionType[] | null> {
-  if (options.force) missionsPromise = null;
+  if (!options.force && missionsCache) return missionsCache;
+  if (!options.force && missionsInflight) return missionsInflight;
 
-  if (!missionsPromise) {
-    const cacheBust = options.force ? `&t=${Date.now()}` : "";
-    missionsPromise = request<MissionsResponse>(
-      `/v1/missions?v=${DATA_VERSION}${cacheBust}`,
-    ).then((data) => asMissionList(data?.missions));
-  }
-  return missionsPromise;
+  const cacheBust = options.force ? `&t=${Date.now()}` : "";
+  const pending = request<MissionsResponse>(
+    `/v1/missions?v=${DATA_VERSION}${cacheBust}`,
+  )
+    .then((data) => normalizeMissionList(data?.missions))
+    .then((list) => {
+      if (list) missionsCache = list;
+      // A failed force-reload keeps the last good payload.
+      return list ?? missionsCache;
+    })
+    .finally(() => {
+      if (missionsInflight === pending) missionsInflight = null;
+    });
+
+  missionsInflight = pending;
+  return pending;
 }
 
 export async function loadBeltMissions(): Promise<BeltMissionReport[] | null> {
-  if (!beltMissionsPromise) {
-    beltMissionsPromise = request<MissionsResponse>(
-      `/v1/missions?belt=1&v=${DATA_VERSION}`,
-    ).then((data) => asMissionList(data?.missions) as BeltMissionReport[] | null);
-  }
-  return beltMissionsPromise;
+  if (beltMissionsCache) return beltMissionsCache;
+  if (beltMissionsInflight) return beltMissionsInflight;
+
+  const pending = request<MissionsResponse>(
+    `/v1/missions?belt=1&v=${DATA_VERSION}`,
+  )
+    .then((data) => normalizeBeltList(data?.missions))
+    .then((list) => {
+      if (list) beltMissionsCache = list;
+      return list ?? beltMissionsCache;
+    })
+    .finally(() => {
+      if (beltMissionsInflight === pending) beltMissionsInflight = null;
+    });
+
+  beltMissionsInflight = pending;
+  return pending;
 }
 
 /**

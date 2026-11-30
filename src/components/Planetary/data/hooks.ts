@@ -40,10 +40,9 @@ export function useMissions(planetId: string): MissionType[] {
   return useMemo(() => {
     if (!remoteMissions) return fallback;
 
-    const filtered = remoteMissions.filter((mission) =>
+    return remoteMissions.filter((mission) =>
       mission.planetIds?.includes(planetId),
     );
-    return filtered.length > 0 ? filtered : fallback;
   }, [fallback, planetId, remoteMissions]);
 }
 
