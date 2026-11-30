@@ -21,6 +21,7 @@
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist",
     "d1:seed:generate": "tsx scripts/generate-d1-seed.ts",
+    "d1:seed:check": "tsx scripts/generate-d1-seed.ts --check",
     "worker:dev": "npm --prefix worker run dev",
     "worker:deploy": "npm --prefix worker run deploy",
     "worker:typecheck": "npm --prefix worker run typecheck"
