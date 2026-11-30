@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { API_PATTERN, bootstrap, openSalto } from "./helpers";
+import { API_PATTERN, bootstrap, openPlanet, openSalto } from "./helpers";
 
 test.use({ reducedMotion: "no-preference" });
 
@@ -59,6 +59,70 @@ test.describe("keyboard navigation", () => {
     await page.keyboard.press("Escape");
     await expect(page.locator(".salto")).toHaveCount(0);
     await expect(trigger).toBeFocused();
+  });
+
+  test("Escape closes the CV before the project case behind it", async ({
+    page,
+  }) => {
+    await bootstrap(page);
+    await openSalto(page);
+
+    await page.locator(".project-card__expand").first().click();
+    await expect(page.locator(".project-case")).toBeVisible();
+
+    await page.getByRole("button", { name: "Baixar CV" }).click();
+    const dialog = page.getByRole("dialog", { name: /Currículo de/ });
+    await expect(dialog).toBeVisible();
+
+    await page.keyboard.press("Escape");
+    await expect(dialog).toHaveCount(0);
+    await expect(page.locator(".project-case")).toBeVisible();
+
+    await page.keyboard.press("Escape");
+    await expect(page.locator(".project-case")).toHaveCount(0);
+    await expect(page.locator(".salto")).toBeVisible();
+  });
+
+  test("Escape closes the CV without closing the planet HUD", async ({
+    page,
+  }) => {
+    await bootstrap(page);
+    await openPlanet(page, "FRONT-END");
+
+    await page.getByRole("button", { name: "Baixar CV" }).click();
+    const dialog = page.getByRole("dialog", { name: /Currículo de/ });
+    await expect(dialog).toBeVisible();
+
+    await page.keyboard.press("Escape");
+    await expect(dialog).toHaveCount(0);
+    await expect(page.locator(".planet-hud")).toBeVisible();
+  });
+
+  test("Escape in a non-empty search box keeps SALTO open", async ({
+    page,
+  }) => {
+    await bootstrap(page);
+    await openSalto(page);
+
+    const search = page.locator(".salto__search input");
+    await search.fill("react");
+    await page.keyboard.press("Escape");
+
+    await expect(page.locator(".salto")).toBeVisible();
+  });
+
+  test("SALTO opened from a HUD restores focus to the HUD back control", async ({
+    page,
+  }) => {
+    await bootstrap(page);
+    await openPlanet(page, "FRONT-END");
+
+    await page.locator(".planet-hud .project-card__tag--button").first().click();
+    await expect(page.locator(".salto")).toBeVisible();
+
+    await page.keyboard.press("Escape");
+    await expect(page.locator(".planet-hud")).toBeVisible();
+    await expect(page.locator(".planet-hud__back")).toBeFocused();
   });
 });
 

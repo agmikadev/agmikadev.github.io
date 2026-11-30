@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import type { MissionType } from "../Planetary/data/MissionData";
 import { cvProfile } from "./data/profile";
 import { CvDocument } from "./CvDocument";
+import { ESCAPE_LAYER, useEscapeLayer } from "@/lib/use-escape-layer";
 import "./CvPreview.css";
 
 interface CvPreviewProps {
@@ -15,6 +16,8 @@ export const CvPreview: React.FC<CvPreviewProps> = ({ missions, onClose }) => {
   const closeRef = useRef<HTMLButtonElement>(null);
   const [ready, setReady] = useState(false);
 
+  useEscapeLayer(true, ESCAPE_LAYER.dialog, onClose);
+
   useEffect(() => {
     const root = document.getElementById("root");
     const previousOverflow = document.body.style.overflow;
@@ -24,19 +27,12 @@ export const CvPreview: React.FC<CvPreviewProps> = ({ missions, onClose }) => {
     root?.setAttribute("inert", "");
     closeRef.current?.focus();
 
-    const handleKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
-    };
-
-    window.addEventListener("keydown", handleKey);
-
     return () => {
       document.body.style.overflow = previousOverflow;
       document.body.classList.remove("cv-printing");
       root?.removeAttribute("inert");
-      window.removeEventListener("keydown", handleKey);
     };
-  }, [onClose]);
+  }, []);
 
   useEffect(() => {
     if (ready) printRef.current?.focus();

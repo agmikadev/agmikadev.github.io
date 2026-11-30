@@ -10,6 +10,7 @@ import { SaltoNavigationContext } from './Salto/SaltoNavigationContext';
 import { ProjectViewProvider } from './Projects';
 import { planets } from './Planetary/data/PlanetaryData';
 import type { PlanetModel } from './Planetary/data';
+import { ESCAPE_LAYER, useEscapeLayer } from '@/lib/use-escape-layer';
 
 interface ConsoleShellProps {
   children?: ReactNode;
@@ -133,31 +134,24 @@ export const ConsoleShell: FC<ConsoleShellProps> = ({ children }) => {
     goBackInHistory();
   }, []);
 
-  useEffect(() => {
-    if (screen !== 'salto') return;
+  useEscapeLayer(screen === 'salto', ESCAPE_LAYER.screen, closeSalto);
 
-    const handleKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') closeSalto();
-    };
-
-    window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
-  }, [screen, closeSalto]);
-
-  // Restore focus to the SALTO trigger after the orbit remounts.
+  // Restore focus to the SALTO trigger after the orbit remounts. When SALTO was
+  // opened from inside a HUD, the HUD is the target the keyboard contract names.
   useEffect(() => {
     const wasSalto = previousScreenRef.current === 'salto';
     previousScreenRef.current = screen;
     if (!wasSalto || screen !== 'orbit') return;
 
+    const selector = selectedPlanet ? '.planet-hud__back' : '.orbit__salto';
     const frame = requestAnimationFrame(() => {
       document
-        .querySelector<HTMLElement>('.orbit__salto')
+        .querySelector<HTMLElement>(selector)
         ?.focus({ preventScroll: true });
     });
 
     return () => cancelAnimationFrame(frame);
-  }, [screen]);
+  }, [screen, selectedPlanet]);
 
   const navigation = useMemo(() => ({ openSalto }), [openSalto]);
 

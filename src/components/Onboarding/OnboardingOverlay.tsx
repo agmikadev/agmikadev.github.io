@@ -1,5 +1,6 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useState } from "react";
 import "./OnboardingOverlay.css";
+import { ESCAPE_LAYER, useEscapeLayer } from "@/lib/use-escape-layer";
 
 /**
  * Compact first-visit card. It introduces the two navigation modes without
@@ -23,16 +24,7 @@ export const OnboardingOverlay: React.FC = () => {
     setVisible(false);
   }, []);
 
-  useEffect(() => {
-    if (!visible) return;
-
-    const handleKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") dismiss();
-    };
-
-    window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
-  }, [dismiss, visible]);
+  useEscapeLayer(visible, ESCAPE_LAYER.onboarding, dismiss);
 
   if (!visible) return null;
 

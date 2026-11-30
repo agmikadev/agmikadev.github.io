@@ -1,9 +1,10 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useRef, useState } from "react";
 import { ProjectCard } from "./ProjectCard";
 import { ProjectCase } from "./ProjectCase";
 import { ProjectRow } from "./ProjectRow";
 import type { ProjectData } from "./types";
 import { useProjectView, type ProjectView } from "./ProjectViewContext";
+import { ESCAPE_LAYER, useEscapeLayer } from "@/lib/use-escape-layer";
 import "./ProjectCollection.css";
 
 interface ProjectCollectionProps {
@@ -72,20 +73,8 @@ export const ProjectCollection: React.FC<ProjectCollectionProps> = ({
     [onTechClick],
   );
 
-  // Escape closes the case first, before SALTO's global Escape handler.
-  useEffect(() => {
-    if (!activeCase) return;
-
-    const handleKey = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      event.preventDefault();
-      event.stopPropagation();
-      closeCase();
-    };
-
-    window.addEventListener("keydown", handleKey, true);
-    return () => window.removeEventListener("keydown", handleKey, true);
-  }, [activeCase, closeCase]);
+  // Escape closes the case first, before SALTO's global layer.
+  useEscapeLayer(Boolean(activeCase), ESCAPE_LAYER.case, closeCase);
 
   const mode = activeCase ? "case" : activeView;
   const rootClassName = `project-collection project-collection--${mode} ${className ?? ""}`.trim();

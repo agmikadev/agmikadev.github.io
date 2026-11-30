@@ -6,6 +6,7 @@ import { Dashboard } from "./Dashboard/Dashboard";
 import { BeltNetwork, type BeltNetworkHandle } from "./BeltNetwork/BeltNetwork";
 import { ScreenAction } from "../../ui/ScreenAction";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
+import { ESCAPE_LAYER, useEscapeLayer } from "@/lib/use-escape-layer";
 
 const CONFIG = {
   centerX: 50,
@@ -186,13 +187,7 @@ export const PlanetarySystem: React.FC<PlanetarySystemProps> = ({
   }, [selectedPlanet]);
 
   // --- KEYBOARD HANDLING (Escape to close HUD) ---
-  useEffect(() => {
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && selectedPlanet) closeDashboard();
-    };
-    window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
-  }, [selectedPlanet, closeDashboard]);
+  useEscapeLayer(selectedPlanet !== null, ESCAPE_LAYER.screen, closeDashboard);
 
   // Keyboard activation moves focus into the HUD; mouse activation does not.
   useEffect(() => {
