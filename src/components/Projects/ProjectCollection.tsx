@@ -11,6 +11,8 @@ interface ProjectCollectionProps {
   missions: ProjectData[];
   perspectivePlanetId?: string;
   onTechClick?: (technology: string) => void;
+  /** Opens this case on the first render (used by the sidebar featured cases). */
+  initialCaseId?: string;
   /** Overrides the shared preference (used by tests and embedded contexts). */
   view?: ProjectView;
   emptyMessage?: string;
@@ -27,6 +29,7 @@ export const ProjectCollection: React.FC<ProjectCollectionProps> = ({
   missions,
   perspectivePlanetId,
   onTechClick,
+  initialCaseId,
   view,
   emptyMessage,
   loading = false,
@@ -35,8 +38,10 @@ export const ProjectCollection: React.FC<ProjectCollectionProps> = ({
 }) => {
   const { view: preferredView } = useProjectView();
   const activeView = view ?? preferredView;
-  const [caseState, setCaseState] = useState<ProjectData | null>(null);
-  const caseTriggerId = useRef<string | null>(null);
+  const [caseState, setCaseState] = useState<ProjectData | null>(
+    () => missions.find((mission) => mission.id === initialCaseId) ?? null,
+  );
+  const caseTriggerId = useRef<string | null>(initialCaseId ?? null);
   const containerRef = useRef<HTMLDivElement>(null);
 
   // The open case follows the current result set: if a filter removes it, the

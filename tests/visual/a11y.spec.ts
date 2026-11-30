@@ -177,6 +177,19 @@ test.describe("onboarding keyboard dismissal", () => {
     await page.reload();
     await expect(page.locator(".onboarding-overlay")).toHaveCount(0);
   });
+
+  test("VER PROJETOS opens SALTO and dismisses the card", async ({ page }) => {
+    await page.route(API_PATTERN, (route) => route.abort());
+    await page.goto("/");
+    await page.evaluate(() => localStorage.removeItem("hasSeenOnboarding:v2"));
+    await page.reload();
+
+    await expect(page.locator(".onboarding-overlay")).toBeVisible();
+    await page.getByRole("button", { name: "VER PROJETOS" }).click();
+
+    await expect(page.locator(".salto")).toBeVisible();
+    await expect(page.locator(".onboarding-overlay")).toHaveCount(0);
+  });
 });
 
 test.describe("reduced motion", () => {

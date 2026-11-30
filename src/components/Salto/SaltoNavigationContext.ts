@@ -1,7 +1,7 @@
 import { createContext, useContext } from "react";
 
 export interface SaltoNavigation {
-  openSalto: (technology?: string) => void;
+  openSalto: (technology?: string, options?: { caseId?: string }) => void;
 }
 
 export const SaltoNavigationContext = createContext<SaltoNavigation | null>(

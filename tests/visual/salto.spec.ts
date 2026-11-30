@@ -76,6 +76,44 @@ test.describe("SALTO case view", () => {
     await expect(page.locator(".project-case")).toContainText("DECISÕES & TRADE-OFFS");
   });
 
+  test("opens a featured case directly from the sidebar", async ({ page }) => {
+    await bootstrap(page);
+
+    await page.getByRole("button", { name: "Abrir case Hellz" }).click();
+
+    await expect(page.locator(".salto")).toBeVisible();
+    const caseView = page.locator(".project-case");
+    await expect(caseView).toBeVisible();
+    await expect(caseView).toContainText("Hellz");
+    await expect(page.locator(".project-case__back")).toBeFocused();
+
+    await page.keyboard.press("Escape");
+    await expect(page.locator(".project-case")).toHaveCount(0);
+    await expect(page.locator(".salto")).toBeVisible();
+
+    await page.evaluate(() => history.back());
+    await expect(page.locator(".salto")).toHaveCount(0);
+    await expect(page.locator(".orbit__salto")).toBeVisible();
+  });
+
+  test("returns focus to the sidebar case after closing SALTO", async ({
+    page,
+  }) => {
+    await bootstrap(page);
+
+    await page.getByRole("button", { name: "Abrir case Hellz" }).click();
+    await expect(page.locator(".project-case")).toBeVisible();
+
+    await page.keyboard.press("Escape");
+    await expect(page.locator(".project-case")).toHaveCount(0);
+    await page.keyboard.press("Escape");
+    await expect(page.locator(".salto")).toHaveCount(0);
+
+    await expect(
+      page.locator('.sidebar-brief__case[data-case-id="hellz-dashboard-01"]'),
+    ).toBeFocused();
+  });
+
   test("caps the card grid at two columns on wide desktops", async ({ page }) => {
     await page.setViewportSize({ width: 2560, height: 1200 });
     await bootstrap(page);

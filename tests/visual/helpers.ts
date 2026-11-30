@@ -28,12 +28,9 @@ export async function bootstrap(page: Page): Promise<void> {
   );
 }
 
-/** Regions that change between runs: auto-rotating data cycler and visit counter. */
+/** Regions that change between runs: the visit counter. */
 export function dynamicMasks(page: Page): Locator[] {
-  return [
-    page.locator(".data-cycler"),
-    page.locator(".info-row").filter({ hasText: "VISITAS" }),
-  ];
+  return [page.locator(".info-row").filter({ hasText: "VISITAS" })];
 }
 
 export async function openSalto(page: Page): Promise<void> {

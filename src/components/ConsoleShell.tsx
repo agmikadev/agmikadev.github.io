@@ -25,6 +25,7 @@ interface ConsoleHistoryState {
   screen: Screen;
   planetId: string | null;
   tech?: string;
+  caseId?: string;
 }
 
 const readHistoryState = (): ConsoleHistoryState | null => {
@@ -52,8 +53,10 @@ export const ConsoleShell: FC<ConsoleShellProps> = ({ children }) => {
   const [selectedPlanet, setSelectedPlanet] = useState<PlanetModel | null>(null);
   const [isFetched, setIsFetched] = useState(false);
   const [saltoTech, setSaltoTech] = useState('all');
+  const [saltoCaseId, setSaltoCaseId] = useState<string | undefined>();
   const [saltoKey, setSaltoKey] = useState(0);
   const previousScreenRef = useRef<Screen>(screen);
+  const lastOpenCaseRef = useRef<string | null>(null);
 
   const applyHistoryState = useCallback((state: ConsoleHistoryState | null) => {
     if (!state) {
@@ -72,6 +75,7 @@ export const ConsoleShell: FC<ConsoleShellProps> = ({ children }) => {
 
     if (state.screen === 'salto') {
       setSaltoTech(state.tech ?? 'all');
+      setSaltoCaseId(state.caseId);
       setSaltoKey((key) => key + 1);
     }
   }, []);
@@ -118,16 +122,22 @@ export const ConsoleShell: FC<ConsoleShellProps> = ({ children }) => {
     setIsFetched(true);
   }, []);
 
-  const openSalto = useCallback((technology = 'all') => {
-    pushHistoryState({
-      screen: 'salto',
-      planetId: selectedPlanet?.id ?? null,
-      tech: technology,
-    });
-    setSaltoTech(technology);
-    setSaltoKey((key) => key + 1);
-    setScreen('salto');
-  }, [selectedPlanet]);
+  const openSalto = useCallback(
+    (technology = 'all', options?: { caseId?: string }) => {
+      lastOpenCaseRef.current = options?.caseId ?? null;
+      setSaltoCaseId(options?.caseId);
+      pushHistoryState({
+        screen: 'salto',
+        planetId: selectedPlanet?.id ?? null,
+        tech: technology,
+        ...(options?.caseId ? { caseId: options.caseId } : {}),
+      });
+      setSaltoTech(technology);
+      setSaltoKey((key) => key + 1);
+      setScreen('salto');
+    },
+    [selectedPlanet],
+  );
 
   const closeSalto = useCallback(() => {
     setScreen('orbit');
@@ -143,8 +153,13 @@ export const ConsoleShell: FC<ConsoleShellProps> = ({ children }) => {
     previousScreenRef.current = screen;
     if (!wasSalto || screen !== 'orbit') return;
 
-    const selector = selectedPlanet ? '.planet-hud__back' : '.orbit__salto';
     const frame = requestAnimationFrame(() => {
+      const caseId = lastOpenCaseRef.current;
+      const selector = selectedPlanet
+        ? '.planet-hud__back'
+        : caseId
+          ? `.sidebar-brief__case[data-case-id="${CSS.escape(caseId)}"]`
+          : '.orbit__salto';
       document
         .querySelector<HTMLElement>(selector)
         ?.focus({ preventScroll: true });
@@ -184,6 +199,7 @@ export const ConsoleShell: FC<ConsoleShellProps> = ({ children }) => {
                   <SaltoScreen
                     key={saltoKey}
                     initialTech={saltoTech}
+                    initialCaseId={saltoCaseId}
                     onBack={closeSalto}
                   />
                 ) : (

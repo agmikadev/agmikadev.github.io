@@ -16,6 +16,7 @@ import "./SaltoScreen.css";
 
 interface SaltoScreenProps {
   initialTech?: string;
+  initialCaseId?: string;
   onBack: () => void;
 }
 
@@ -33,6 +34,7 @@ const BACK_ICON = (
 
 export const SaltoScreen: React.FC<SaltoScreenProps> = ({
   initialTech = "all",
+  initialCaseId,
   onBack,
 }) => {
   const { missions, isLoading } = useAllMissions();
@@ -274,6 +276,7 @@ export const SaltoScreen: React.FC<SaltoScreenProps> = ({
                 missions={filteredMissions}
                 onTechClick={setActiveTech}
                 perspectivePlanetId={activeArea !== "all" ? activeArea : undefined}
+                initialCaseId={initialCaseId}
                 emptyMessage="Nenhum projeto encontrado para esses filtros."
               />
             </div>
