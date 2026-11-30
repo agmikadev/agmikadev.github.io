@@ -28,7 +28,7 @@ interface ScoredMission {
 const scoreMission = (mission: MissionType): ScoredMission => {
   const technologies = canonicalTechList(mission.technologies);
   const categories = new Set(technologies.map(techCategory));
-  const year = Number(mission.year) || 0;
+  const year = parseInt(mission.year, 10) || 0;
 
   return {
     mission,
@@ -100,7 +100,7 @@ export const selectCvProjects = (
   const broadIds = new Set(broad.map((scored) => scored.mission.id));
   const nichePool = pool.filter((scored) => !broadIds.has(scored.mission.id));
 
-  const manual = (selection.nicheIds ?? [])
+  const manual = [...new Set(selection.nicheIds ?? [])]
     .map((id) => nichePool.find((scored) => scored.mission.id === id))
     .filter((scored): scored is ScoredMission => Boolean(scored));
   const manualIds = new Set(manual.map((scored) => scored.mission.id));

@@ -14,6 +14,7 @@
     "lint": "eslint .",
     "lint:css": "stylelint \"src/**/*.css\"",
     "check:tokens": "node scripts/check-tokens.mjs",
+    "check:techs": "tsx scripts/check-techs.ts",
     "test:visual": "playwright test",
     "test:visual:update": "playwright test --update-snapshots",
     "test:visual:layout": "playwright test tests/visual/layout.spec.ts tests/visual/a11y.spec.ts tests/visual/cv.spec.ts",

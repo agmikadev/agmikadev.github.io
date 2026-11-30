@@ -31,7 +31,7 @@ export const TECH_CATEGORY_LABELS: Record<TechCategory, string> = {
  * Canonical technology names. Aliases from older mission data are folded into
  * these names so a recruiter can filter "React" once and see every project.
  */
-const TECH_CATEGORY_BY_NAME: Record<string, TechCategory> = {
+export const TECH_CATEGORY_BY_NAME: Record<string, TechCategory> = {
   React: "frontend",
   "Next.js": "frontend",
   "React Router": "frontend",
@@ -42,6 +42,7 @@ const TECH_CATEGORY_BY_NAME: Record<string, TechCategory> = {
   CSS: "frontend",
   "Tailwind CSS": "frontend",
   "Three.js": "frontend",
+  "React Hook Form": "frontend",
 
   "Node.js": "backend",
   "Express.js": "backend",
@@ -60,6 +61,7 @@ const TECH_CATEGORY_BY_NAME: Record<string, TechCategory> = {
   "Cloudflare Workers": "infra",
   Vercel: "infra",
   "GitHub Pages": "infra",
+  "GitHub Actions": "infra",
   Docker: "infra",
 
   Figma: "design",
@@ -105,6 +107,7 @@ const ALIASES: Record<string, string> = {
   tailwind: "Tailwind CSS",
   "tailwind css": "Tailwind CSS",
   "tailwind css 4": "Tailwind CSS",
+  "react hook form": "React Hook Form",
   "three.js": "Three.js",
   "three.js (r3f)": "Three.js",
   "react three fiber": "Three.js",
@@ -134,6 +137,7 @@ const ALIASES: Record<string, string> = {
   "drizzle orm": "Drizzle ORM",
   vercel: "Vercel",
   "github pages": "GitHub Pages",
+  "github actions": "GitHub Actions",
   docker: "Docker",
   vite: "Vite",
   "rolldown-vite": "Vite",
