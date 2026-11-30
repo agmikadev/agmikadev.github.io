@@ -107,6 +107,13 @@
   margin: 0;
 }
 
+.project-card__impact-metric {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  color: hsl(var(--primary) / 60%);
+  margin: 0;
+}
+
 /* --- HIGHLIGHTS --- */
 .project-card__section {
   display: flex;

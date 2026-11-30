@@ -45,6 +45,49 @@ function normalizeLinks(
   return links;
 }
 
+function normalizeDecisions(
+  value: unknown,
+): { decision: string; why: string; tradeoff: string }[] | undefined {
+  if (!Array.isArray(value)) return undefined;
+
+  const decisions: { decision: string; why: string; tradeoff: string }[] = [];
+  for (const item of value) {
+    if (!isRecord(item)) continue;
+    const { decision, why, tradeoff } = item;
+    if (
+      !isNonEmptyString(decision) ||
+      !isNonEmptyString(why) ||
+      !isNonEmptyString(tradeoff)
+    ) {
+      continue;
+    }
+    decisions.push({ decision, why, tradeoff });
+  }
+  return decisions.length > 0 ? decisions : undefined;
+}
+
+function normalizeArchitecture(value: unknown): string[] | undefined {
+  const nodes = stringArray(value);
+  return nodes.length >= 2 ? nodes : undefined;
+}
+
+function applyCaseExtras(
+  mission: MissionType | BeltMissionReport,
+  value: UnknownRecord,
+): void {
+  const impactMetric = stringOrUndefined(value.impactMetric);
+  if (impactMetric !== undefined) mission.impactMetric = impactMetric;
+
+  const decisions = normalizeDecisions(value.decisions);
+  if (decisions !== undefined) mission.decisions = decisions;
+
+  const architecture = normalizeArchitecture(value.architecture);
+  if (architecture !== undefined) mission.architecture = architecture;
+
+  const codeLinks = normalizeLinks(value.codeLinks, HTTP_PROTOCOLS);
+  if (codeLinks.length > 0) mission.codeLinks = codeLinks;
+}
+
 export function normalizeMission(value: unknown): MissionType | null {
   if (!isRecord(value)) return null;
 
@@ -77,6 +120,8 @@ export function normalizeMission(value: unknown): MissionType | null {
 
   const perspectives = objectOrUndefined(value.perspectives);
   if (perspectives !== undefined) mission.perspectives = perspectives;
+
+  applyCaseExtras(mission, value);
 
   return mission;
 }
@@ -114,6 +159,8 @@ export function normalizeBeltMission(
 
   const perspectives = objectOrUndefined(value.perspectives);
   if (perspectives !== undefined) mission.perspectives = perspectives;
+
+  applyCaseExtras(mission, value);
 
   return mission;
 }

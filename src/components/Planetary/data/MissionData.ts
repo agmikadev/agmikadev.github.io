@@ -19,6 +19,14 @@ export interface MissionType {
   imageUrl?: string;
   featured?: boolean;
   perspectives?: MissionPerspectives;
+  /** One number-led line shown above the summary, e.g. "Used by 160 players". */
+  impactMetric?: string;
+  /** Key decisions: what was chosen, why, and what it cost. */
+  decisions?: { decision: string; why: string; tradeoff: string }[];
+  /** Left-to-right request/data flow, e.g. ["Next.js", "Hono Worker", "D1"]. */
+  architecture?: string[];
+  /** Deep links to code worth reading (a file, a migration, a test). */
+  codeLinks?: { label: string; url: string }[];
 }
 
 const MISSIONS: MissionType[] = [
@@ -43,6 +51,21 @@ const MISSIONS: MissionType[] = [
       "App em produção na Vercel com dados reais no D1 e auth no Neon; todas as telas leem e escrevem no banco.",
     aiWorkflow:
       "Leitura do Figma via MCP/REST, extração de tokens, auditoria de design e implementação assistida por IA.",
+    impactMetric:
+      "9 áreas funcionais · 4 perfis de acesso · em produção com dados reais",
+    architecture: ["Next.js (Vercel)", "Better Auth", "Hono Worker + Zod", "Cloudflare D1"],
+    decisions: [
+      {
+        decision: "API própria em Cloudflare Worker + D1 com contratos Zod compartilhados",
+        why: "Um único contrato tipado entre front e back, validado nos dois lados.",
+        tradeoff: "Mais infraestrutura para manter do que um BaaS pronto.",
+      },
+      {
+        decision: "Aprovação em 24h para ações destrutivas, com cron de reversão",
+        why: "Erros de estoque custam caro em cozinha industrial; nada some sem revisão.",
+        tradeoff: "Estado pendente extra no modelo e um job agendado para operar.",
+      },
+    ],
     technologies: [
       "Next.js",
       "React",
@@ -84,6 +107,26 @@ const MISSIONS: MissionType[] = [
       "Painel em produção usado pela guilda, com dados append-only e rankings calculados no banco; cada jogador vê sua posição na própria classe.",
     aiWorkflow:
       "Pipeline de OCR com pré-processamento, whitelist de dígitos e validação humana antes de persistir; amostras reais usadas como harness de regressão.",
+    impactMetric:
+      "Em uso pela guilda: 160 jogadores ranqueados por classe e função",
+    architecture: ["PWA React + Tesseract.js", "Supabase Auth", "Postgres (RLS + RPCs)", "Vercel"],
+    decisions: [
+      {
+        decision: "Pontos, OVR e rankings calculados dentro do Postgres",
+        why: "O cliente não é confiável; o rank precisa ser igual para todos.",
+        tradeoff: "Lógica em SQL é mais difícil de testar — mitigado com harness de regressão.",
+      },
+      {
+        decision: "OCR com correção manual obrigatória antes de salvar",
+        why: "Screenshots variam muito; um número errado distorce o ranking inteiro.",
+        tradeoff: "Mais um passo para o jogador ao enviar dados.",
+      },
+      {
+        decision: "Dados append-only com auditoria para oficiais",
+        why: "Histórico completo para resolver disputas de ranking.",
+        tradeoff: "Consultas precisam selecionar o registro mais recente.",
+      },
+    ],
     technologies: [
       "React",
       "TypeScript",
@@ -125,6 +168,21 @@ const MISSIONS: MissionType[] = [
       "Fazer o score refletir o que a divisão procura sem esconder a matemática; cada mudança de peso precisa ser explicável e comparável.",
     impact:
       "v1.0 + v1.1 em produção, com 20 planos concluídos e o fluxo observação → score → decisão fechado.",
+    impactMetric:
+      "v1.0 + v1.1 em produção · fluxo observação → score → decisão completo",
+    architecture: ["React Router 7 (SSR)", "Zod + React Hook Form", "Turso / libSQL", "Vercel"],
+    decisions: [
+      {
+        decision: "Pesos do score na URL",
+        why: "Comparações reproduzíveis e compartilháveis entre scouts.",
+        tradeoff: "URLs longas e parâmetros que precisam de validação.",
+      },
+      {
+        decision: "Breakdown transparente do score por atributo",
+        why: "Cada mudança de peso precisa ser explicável para a comissão técnica.",
+        tradeoff: "Interface mais densa do que um número único.",
+      },
+    ],
     technologies: [
       "React Router",
       "React",
@@ -163,6 +221,16 @@ const MISSIONS: MissionType[] = [
       "Manter pureza de tokens em todos os componentes sem engessar a evolução do sistema; cada novo componente precisa nascer do token, não do pixel.",
     impact:
       "Design system navegável e publicado, usado como referência viva de consistência visual e arquitetura de tokens.",
+    impactMetric:
+      "766 linhas de tokens · nenhum valor hardcoded nos componentes",
+    architecture: ["Tokens CSS + TS", "Primitives", "Atoms", "Organisms", "Docs interativas"],
+    decisions: [
+      {
+        decision: "Componentes consomem exclusivamente tokens",
+        why: "Trocar um token atualiza o sistema inteiro, incluindo tema claro/escuro.",
+        tradeoff: "Todo componente novo exige criar ou reutilizar um token antes do pixel.",
+      },
+    ],
     technologies: [
       "React",
       "TypeScript",

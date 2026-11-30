@@ -1,0 +1,1 @@
+ALTER TABLE missions ADD COLUMN extras TEXT NOT NULL DEFAULT '{}';

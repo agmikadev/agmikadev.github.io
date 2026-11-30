@@ -20,6 +20,7 @@ interface MissionRow {
   technologies: string;
   links: string;
   perspectives: string;
+  extras: string;
   image_url: string | null;
   featured: number;
   is_belt: number;
@@ -110,6 +111,8 @@ export function parseJsonObject<T>(value: string | null): T | undefined {
 }
 
 export function parseMission(row: MissionRow) {
+  const extras = parseJsonObject<Record<string, unknown>>(row.extras) ?? {};
+
   return {
     id: row.id,
     title: row.title,
@@ -124,6 +127,10 @@ export function parseMission(row: MissionRow) {
     technologies: parseJsonArray<string>(row.technologies),
     external_links: parseJsonArray<MissionLink>(row.links),
     perspectives: parseJsonObject<Record<string, unknown>>(row.perspectives),
+    impactMetric: extras.impactMetric,
+    decisions: extras.decisions,
+    architecture: extras.architecture,
+    codeLinks: extras.codeLinks,
     imageUrl: row.image_url ?? undefined,
     featured: row.featured === 1,
     isBelt: row.is_belt === 1,

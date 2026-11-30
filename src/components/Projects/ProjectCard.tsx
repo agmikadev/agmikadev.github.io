@@ -90,6 +90,10 @@ const ProjectCardComponent: React.FC<ProjectCardProps> = ({
           {!mission.imageUrl && <span className="project-card__year">{mission.year}</span>}
         </div>
 
+        {mission.impactMetric && (
+          <p className="project-card__impact-metric">{mission.impactMetric}</p>
+        )}
+
         <p className="project-card__summary">{summary}</p>
 
         <div className="project-card__section">

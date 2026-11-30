@@ -63,6 +63,19 @@ test.describe("SALTO case view", () => {
     await expect(page.locator(".project-card__expand").first()).toBeFocused();
   });
 
+  test("shows the impact line, architecture and decisions of a case", async ({
+    page,
+  }) => {
+    await bootstrap(page);
+    await openSalto(page);
+
+    await page.locator('[data-case-trigger="hellz-dashboard-01"]').click();
+
+    await expect(page.locator(".project-case__impact-metric")).toBeVisible();
+    expect(await page.locator(".project-case__flow-node").count()).toBeGreaterThanOrEqual(2);
+    await expect(page.locator(".project-case")).toContainText("DECISÕES & TRADE-OFFS");
+  });
+
   test("caps the card grid at two columns on wide desktops", async ({ page }) => {
     await page.setViewportSize({ width: 2560, height: 1200 });
     await bootstrap(page);

@@ -114,6 +114,19 @@ export const ProjectCase: React.FC<ProjectCaseProps> = ({
                 <ExternalLinkIcon />
               </a>
             ))}
+            {mission.codeLinks?.map((link) => (
+              <a
+                key={`${link.label}-${link.url}`}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="project-case__link"
+                aria-label={`${link.label} (abre em nova aba)`}
+              >
+                {link.label}
+                <ExternalLinkIcon />
+              </a>
+            ))}
           </div>
         </div>
       </header>
@@ -123,6 +136,9 @@ export const ProjectCase: React.FC<ProjectCaseProps> = ({
         <h2 className="project-case__title" id={titleId}>
           {mission.title}
         </h2>
+        {mission.impactMetric && (
+          <p className="project-case__impact-metric">{mission.impactMetric}</p>
+        )}
         <p className="project-case__summary">{summary}</p>
       </div>
 
@@ -135,6 +151,22 @@ export const ProjectCase: React.FC<ProjectCaseProps> = ({
             decoding="async"
           />
         </div>
+      )}
+
+      {mission.architecture && (
+        <section
+          className="project-case__section project-case__architecture"
+          aria-label="Arquitetura"
+        >
+          <h3 className="project-case__label">ARQUITETURA</h3>
+          <ol className="project-case__flow">
+            {mission.architecture.map((node) => (
+              <li key={node} className="project-case__flow-node">
+                {node}
+              </li>
+            ))}
+          </ol>
+        </section>
       )}
 
       <div className="project-case__grid">
@@ -156,6 +188,25 @@ export const ProjectCase: React.FC<ProjectCaseProps> = ({
           <h3 className="project-case__label">IMPACTO</h3>
           <p className="project-case__text">{impact}</p>
         </section>
+
+        {mission.decisions && (
+          <section className="project-case__section project-case__decisions">
+            <h3 className="project-case__label">DECISÕES &amp; TRADE-OFFS</h3>
+            <dl className="project-case__decision-list">
+              {mission.decisions.map((decision) => (
+                <div key={decision.decision} className="project-case__decision">
+                  <dt>{decision.decision}</dt>
+                  <dd>
+                    <strong>Por quê:</strong> {decision.why}
+                  </dd>
+                  <dd>
+                    <strong>Custo:</strong> {decision.tradeoff}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
 
         {aiWorkflow && (
           <section className="project-case__section project-case__section--ai">

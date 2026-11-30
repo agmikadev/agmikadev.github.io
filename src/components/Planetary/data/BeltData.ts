@@ -39,6 +39,14 @@ export interface BeltMissionReport {
   imageUrl?: string;
   featured?: boolean;
   perspectives?: MissionPerspectives;
+  /** One number-led line shown above the summary, e.g. "Used by 160 players". */
+  impactMetric?: string;
+  /** Key decisions: what was chosen, why, and what it cost. */
+  decisions?: { decision: string; why: string; tradeoff: string }[];
+  /** Left-to-right request/data flow, e.g. ["Next.js", "Hono Worker", "D1"]. */
+  architecture?: string[];
+  /** Deep links to code worth reading (a file, a migration, a test). */
+  codeLinks?: { label: string; url: string }[];
 }
 
 export interface BeltDataModel {
