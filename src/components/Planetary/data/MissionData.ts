@@ -298,21 +298,41 @@ const MISSIONS: MissionType[] = [
     tier: "selected",
     title: "Portfolio 3D — Star System",
     year: "2026",
-    role: "Desenvolvedor Full Stack",
+    role: "Engenharia Front-end & Full Stack",
     summary:
-      "Portfolio 3D que usa um sistema planetário como índice de áreas e projetos, com HUD de missões, métricas e uma camada de conteúdo em Cloudflare D1.",
+      "Este site: um índice 3D de projetos com dois fluxos de navegação (órbita e índice expresso), conteúdo servido por uma API edge com fallback estático e um CV gerado dos mesmos dados.",
     planetIds: ["interactron", "nodeon", "logus-prime", "infra-x", "ai-belt"],
+    impactMetric:
+      "47 testes Playwright · layout validado em 4 larguras · bundle inicial de 374 KB",
     highlights: [
-      "Sistema solar 3D interativo com React Three Fiber e orbital animation",
-      "Projetos como conteúdo principal: Mission Log com filtros, busca e cards com imagens",
-      "Cinturão de IA com ferramentas, proficiência e relatórios de projeto",
-      "Conteúdo servido por Cloudflare Worker + D1 com fallback estático",
-      "SPA estática no GitHub Pages, DPR capped em 2x e 60fps como meta",
+      "Linter de design tokens no CI: valores de layout fora de tokens.css bloqueiam o build",
+      "Testes de layout (1440/1280/1024/768), teclado/foco, reduced motion e snapshots de pixel do índice",
+      "Cloudflare Worker + D1 com timeout de 3,5 s e fallback para o arquivo TypeScript estático",
+      "Loop orbital escrito direto no DOM via refs — zero renders React por frame",
+      "Three.js carregado sob demanda: só baixa quando um planeta é aberto",
     ],
     challenges:
-      "Manter o sistema 3D leve e, ao mesmo tempo, garantir que projetos e links sejam encontrados em um clique — sem que a metáfora espacial esconda o conteúdo.",
+      "Manter uma cena 3D e uma metáfora espacial sem esconder o conteúdo: recrutadores precisam chegar a um case em um clique, e o site tem que funcionar se a API cair.",
     impact:
-      "Portfolio deployado no GitHub Pages, com navegação por áreas, lista completa de projetos e dados atualizáveis sem novo deploy do frontend.",
+      "Site estático no GitHub Pages com conteúdo atualizável via D1 sem novo deploy, acessível por teclado e com movimento reduzido, protegido por gates de CI.",
+    architecture: ["React 19 + Vite (GitHub Pages)", "Cloudflare Worker", "D1", "Fallback estático em TypeScript"],
+    decisions: [
+      {
+        decision: "Conteúdo em D1 com o arquivo TypeScript como fonte de verdade e fallback",
+        why: "O site nunca fica vazio: se o Worker falhar, o visitante vê o mesmo conteúdo estático.",
+        tradeoff: "Duas cópias do conteúdo para manter sincronizadas (resolvido com um gerador de seed).",
+      },
+      {
+        decision: "Testes visuais e de layout em vez de testes unitários de componente",
+        why: "Os bugs reais deste projeto são de layout, foco e teclado, não de lógica pura.",
+        tradeoff: "Suite mais lenta e snapshots sensíveis ao sistema operacional (pixels só localmente).",
+      },
+      {
+        decision: "Tokens obrigatórios via linter próprio",
+        why: "Consistência visual garantida pela máquina, não por revisão manual.",
+        tradeoff: "Toda dimensão nova exige criar um token antes de usar.",
+      },
+    ],
     aiWorkflow:
       "Desenvolvimento assistido por IA agentic: arquitetura de dados, otimização de geometrias Three.js, análise de performance e refatoração incremental com code review por IA.",
     technologies: [
@@ -324,6 +344,8 @@ const MISSIONS: MissionType[] = [
       "Cloudflare Workers",
       "Cloudflare D1",
       "GitHub Pages",
+      "Playwright",
+      "GitHub Actions",
     ],
     external_links: [
       {
