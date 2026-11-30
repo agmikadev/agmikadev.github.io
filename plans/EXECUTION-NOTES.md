@@ -55,7 +55,6 @@ updated as each plan finished.
    unresolved at 016 and is handled when 017 is applied.
 
 ## Plan 013 (AI-belt 3D)
-
 9. **`toDataURL` fallback used as the plan allows.** Step 4 asks to compare
    `canvas.toDataURL()` length before/after; a WebGL canvas without
    `preserveDrawingBuffer` reads back a blank buffer, so the plan's fallback was
@@ -63,3 +62,14 @@ updated as each plan finished.
    visual check was done with a Playwright element screenshot of the belt canvas
    under reduced motion (nodes and halos are drawn at the icosahedron vertices,
    not at the centre).
+
+## Plan 015 (self-hosted fonts)
+
+10. **Space Grotesk has no 800 file (Deviation).** The plan imports
+    `@fontsource/space-grotesk/800.css`, but the package (and Space Grotesk
+    itself) ships weights 300–700; `800.css` does not exist and the build fails
+    on the unresolved import. The old Google Fonts stylesheet requested
+    `wght@400;700;800`, and the API silently returns only `400` and `700` for
+    this family, so the browser was already synthesizing the 800 usage from
+    the 700 face. Only the 400/700 imports are used; the six other planned
+    imports are unchanged. Visual snapshots confirm identical rendering.
