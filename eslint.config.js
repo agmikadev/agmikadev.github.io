@@ -16,8 +16,12 @@ export default defineConfig([
       reactRefresh.configs.vite,
     ],
     languageOptions: {
-      ecmaVersion: 2020,
+      ecmaVersion: 2022,
       globals: globals.browser,
     },
+  },
+  {
+    files: ['scripts/**/*.ts', 'tests/**/*.ts', '*.config.ts', 'worker/**/*.ts'],
+    languageOptions: { ecmaVersion: 2022, globals: { ...globals.node } },
   },
 ])

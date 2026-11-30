@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "typecheck": "tsc -b",
     "lint": "eslint .",
     "lint:css": "stylelint \"src/**/*.css\"",
     "check:tokens": "node scripts/check-tokens.mjs",
