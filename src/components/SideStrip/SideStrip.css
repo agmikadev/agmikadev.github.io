@@ -252,20 +252,6 @@ SOCIALS
    UTILS & FOOTER
    ========================================= */
 
-.sci-fi-divider {
-  height: var(--border-width);
-  background: hsl(var(--border));
-  width: 100%;
-  opacity: 0.6;
-  margin: var(--space-4) 0;
-  flex-shrink: 0;
-}
-
-.flex-spacer {
-  flex-grow: 0;
-  min-height: 0;
-}
-
 .profile-footer {
   width: 100%;
   flex-shrink: 0;

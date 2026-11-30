@@ -8,8 +8,6 @@ const stylesRoot = join(root, "src");
 const IGNORED_FILES = new Set([
   "src/styles/tokens.css",
   "src/styles/globals.css",
-  "src/index.css",
-  "src/App.css",
 ]);
 
 const LAYOUT_PROPERTIES = new Set([

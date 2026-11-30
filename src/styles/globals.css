@@ -114,17 +114,6 @@ a:focus:not(:focus-visible) {
   outline: none;
 }
 
-.onboarding-close:focus-visible {
-  outline: var(--focus-ring-width) solid hsl(var(--ring));
-  outline-offset: var(--focus-ring-offset);
-}
-
-.tab-btn:focus-visible {
-  outline: var(--focus-ring-width) solid hsl(var(--ring));
-  outline-offset: var(--focus-ring-offset);
-  border-radius: var(--radius-sm);
-}
-
 /* ============================================
    REDUCED MOTION
    ============================================ */
@@ -139,10 +128,8 @@ a:focus:not(:focus-visible) {
   .planet-hud,
   .onboarding-overlay,
   .fade-in,
-  .fade-in-view,
   .console__header,
-  .orbit__label,
-  .tab-btn {
+  .orbit__label {
     animation: none !important;
     transition: none !important;
   }

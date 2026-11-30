@@ -96,3 +96,19 @@ updated as each plan finished.
     the duplicated model lost nothing. `beltDataModel` is gone; only
     `BELT_TOOLS` remains, and the belt planet comes from `planets`.
 
+## Plan 021 (dead code)
+
+13. **`project-collection--cards` / `--list` are not dead (plan error).**
+    The plan lists them as unreferenced, but `ProjectCollection.tsx` builds the
+    class with `project-collection--${mode}` and the layout tests query
+    `.project-collection--cards`. They were kept. No pixel snapshot differed, so
+    nothing else claimed "dead" proved live.
+14. **Token pruning is iterative.** The first pass removed 51 unreferenced
+    tokens; three more (`--shadow-card`, `--glow-lg`, `--glow-text`) were only
+    referenced by the removed tokens, so a second pass removed them. The final
+    check reports 0 unused definitions.
+15. **AGENTS.md followed the `Button` removal.** Removing `src/components/ui/button.tsx`
+    made the "shadcn scope" line list a component that no longer exists; it now
+    reads `Input`, `ToggleGroup` (a factual correction consistent with plan 019).
+
+

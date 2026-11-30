@@ -188,11 +188,6 @@
   filter: brightness(1.2);
 }
 
-/* --- MOBILE PLANET HEADER (hidden on desktop) --- */
-.planet-hud__mobile-header {
-  display: none;
-}
-
 /* =========================================
    MOBILE
    ========================================= */
@@ -271,10 +266,6 @@
     max-height: none;
     padding: var(--space-4) var(--screen-gutter) var(--space-8);
     overflow: visible;
-  }
-
-  .planet-hud__mobile-header {
-    display: none;
   }
 
   .planet-hud__container .planet-hud__title {

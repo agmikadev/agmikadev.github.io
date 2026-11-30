@@ -119,15 +119,6 @@ export const Dashboard: React.FC<DashboardProps> = ({ planet, isFetched, onBack 
                   className="planet-hud__tabs-body"
                   data-view={activeTab === "missions" ? view : undefined}
                 >
-        <div className="planet-hud__mobile-header">
-          <div className="planet-hud__kicker">SETOR // {planetCodename}</div>
-          <h1 className="planet-hud__title" style={{ "--planet-title-color": themeColor } as React.CSSProperties}>
-            <StarBurst size={22} /> {planetArea}
-          </h1>
-                    <div className="planet-hud__debrief">
-                      <strong>FOCO:</strong> {planetType}
-                    </div>
-                  </div>
                   <div className="planet-hud__content">
                     <TabsContent value="missions">
                       {isBelt ? (

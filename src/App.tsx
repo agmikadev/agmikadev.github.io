@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import ConsoleShell from './components/ConsoleShell';
 import { LoadingSpinner } from './components/LoadingSpinner/LoadingSpinner';
-import './App.css';
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);

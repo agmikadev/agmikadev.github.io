@@ -1,23 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
-import { planets } from "./PlanetaryData";
 import { MISSION_ARCHIVE, type MissionType } from "./MissionData";
 import { loadMissions, loadVisitCount, trackVisit } from "@/lib/portfolio-api";
 
-export function usePlanetData(planetId: string) {
-  const planet = useMemo(
-    () => planets.find((p) => p.id === planetId) ?? null,
-    [planetId],
-  );
-
-  const missions = useMissions(planetId);
-
-  return { planet, missions };
-}
-
-/**
- * Static archive first, D1 in the background. If the Worker is unavailable the
- * visitor still gets the full portfolio from the static fallback.
- */
 export function useMissions(planetId: string): MissionType[] {
   const fallback = useMemo(
     () => MISSION_ARCHIVE.filter((mission) => mission.planetIds.includes(planetId)),

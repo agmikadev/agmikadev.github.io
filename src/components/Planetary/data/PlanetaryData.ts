@@ -22,10 +22,8 @@ export interface PlanetModel {
   variant?: "standard" | "ringed" | "wireframe";
   hasAI?: boolean;
   color: string;
-  textureUrl?: string;
   size: number;
   orbitSize: number;
-  speed: number;
   stats: TelemetryStat[];
 }
 
@@ -62,7 +60,6 @@ export const planets: PlanetModel[] = [
     color: "#a855f7",
     size: 22,
     orbitSize: 160,
-    speed: 10,
 
     stats: [
       {
@@ -147,7 +144,6 @@ export const planets: PlanetModel[] = [
     color: "#61dafb",
     size: 24,
     orbitSize: 260,
-    speed: 16,
 
     stats: [
       {
@@ -258,7 +254,6 @@ export const planets: PlanetModel[] = [
     color: "#339933",
     size: 20,
     orbitSize: 360,
-    speed: 22,
 
     stats: [
       {
@@ -361,7 +356,6 @@ export const planets: PlanetModel[] = [
     color: "#ff4500",
     size: 32,
     orbitSize: 460,
-    speed: 28,
 
     stats: [
       {
@@ -461,7 +455,6 @@ export const planets: PlanetModel[] = [
     color: "#2496ed",
     size: 22,
     orbitSize: 560,
-    speed: 34,
 
     stats: [
       {
@@ -549,7 +542,6 @@ export const planets: PlanetModel[] = [
     variant: "wireframe",
     size: 0,
     orbitSize: 0,
-    speed: 0,
     hasAI: true,
 
     stats: [],
