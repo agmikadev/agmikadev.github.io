@@ -39,6 +39,11 @@
   color: hsl(var(--primary));
 }
 
+#onboarding-title {
+  font-size: var(--text-lg);
+  text-transform: none;
+}
+
 .onboarding-role {
   font-family: var(--font-mono);
   font-size: var(--text-xs);

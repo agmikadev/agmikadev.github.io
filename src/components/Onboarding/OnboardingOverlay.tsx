@@ -1,12 +1,14 @@
 import React, { useCallback, useState } from "react";
 import "./OnboardingOverlay.css";
 import { ESCAPE_LAYER, useEscapeLayer } from "@/lib/use-escape-layer";
+import { useSaltoNavigation } from "../Salto/SaltoNavigationContext";
 
 /**
  * Compact first-visit card. It introduces the two navigation modes without
  * blocking the solar system or competing with the single express-mode switch.
  */
 export const OnboardingOverlay: React.FC = () => {
+  const navigation = useSaltoNavigation();
   const [visible, setVisible] = useState(() => {
     try {
       return !localStorage.getItem("hasSeenOnboarding:v2");
@@ -40,18 +42,34 @@ export const OnboardingOverlay: React.FC = () => {
           ✕
         </button>
 
-        <div className="onboarding-kicker">MISSION CONTROL // BEM-VINDO</div>
-        <h2 id="onboarding-title">MIKAEL ANGELO</h2>
+        <div className="onboarding-kicker">MIKAEL ANGELO // FULL STACK</div>
+        <h2 id="onboarding-title">
+          Full stack com base em design: entrego produtos de ponta a ponta — do
+          design system ao deploy — com testes, CI e IA no fluxo.
+        </h2>
         <p className="onboarding-role">Full Stack Developer</p>
         <p className="onboarding-copy">
-          Explore a órbita no seu ritmo: cada planeta é uma área e o cinturão é
-          a camada de IA. Se estiver com pressa, o botão <strong>SALTO</strong> no
-          topo da tela abre o índice de projetos e experiência por tecnologia.
+          Comece pelos projetos ou explore a órbita: cada planeta é uma área e o
+          cinturão é a camada de IA.
         </p>
 
         <div className="onboarding-actions">
-          <button type="button" className="onboarding-primary" onClick={dismiss}>
-            ENTRAR EM ÓRBITA
+          <button
+            type="button"
+            className="onboarding-primary"
+            onClick={() => {
+              navigation?.openSalto();
+              dismiss();
+            }}
+          >
+            VER PROJETOS
+          </button>
+          <button
+            type="button"
+            className="onboarding-secondary"
+            onClick={dismiss}
+          >
+            EXPLORAR ÓRBITA
           </button>
         </div>
 
