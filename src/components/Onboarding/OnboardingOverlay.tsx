@@ -2,6 +2,7 @@ import React, { useCallback, useState } from "react";
 import "./OnboardingOverlay.css";
 import { ESCAPE_LAYER, useEscapeLayer } from "@/lib/use-escape-layer";
 import { useSaltoNavigation } from "../Salto/SaltoNavigationContext";
+import { cvProfile } from "../Cv/data/profile";
 
 /**
  * Compact first-visit card. It introduces the two navigation modes without
@@ -42,7 +43,9 @@ export const OnboardingOverlay: React.FC = () => {
           ✕
         </button>
 
-        <div className="onboarding-kicker">MIKAEL ANGELO // FULL STACK</div>
+        <div className="onboarding-kicker">
+          {cvProfile.name.toLocaleUpperCase("pt-BR")} // FULL STACK
+        </div>
         <h2 id="onboarding-title">
           Full stack com base em design: entrego produtos de ponta a ponta — do
           design system ao deploy — com testes, CI e IA no fluxo.

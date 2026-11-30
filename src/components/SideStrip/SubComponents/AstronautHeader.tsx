@@ -1,6 +1,7 @@
 // Certifique-se de que o CSS abaixo esteja no arquivo correto (ex: SideStrip.css)
 
 import avatarImg from '/angelo.webp';
+import { cvProfile } from "../../Cv/data/profile";
 
 export const AstronautHeader = () => (
   <div className="profile-header">
@@ -14,7 +15,7 @@ export const AstronautHeader = () => (
       <div className="avatar-placeholder">
         <img 
           src={avatarImg}
-          alt="Mikael Angelo" 
+          alt={cvProfile.name} 
           className="avatar-image"
           width="56"
           height="56"
@@ -30,7 +31,7 @@ export const AstronautHeader = () => (
 
     {/* 2. O BLOCO DE TEXTO (Nome + Função colados) */}
     <div className="header-text-block">
-      <h2 className="profile-name">MIKAEL ANGELO</h2>
+      <h2 className="profile-name">{cvProfile.name.toLocaleUpperCase("pt-BR")}</h2>
       <span className="profile-role">FULL STACK DEVELOPER</span>
     </div>
 
