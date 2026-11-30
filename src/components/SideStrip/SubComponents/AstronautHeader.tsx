@@ -1,6 +1,6 @@
 // Certifique-se de que o CSS abaixo esteja no arquivo correto (ex: SideStrip.css)
 
-import avatarImg from '/angelo.png';
+import avatarImg from '/angelo.webp';
 
 export const AstronautHeader = () => (
   <div className="profile-header">
@@ -16,6 +16,9 @@ export const AstronautHeader = () => (
           src={avatarImg}
           alt="Mikael Angelo" 
           className="avatar-image"
+          width="56"
+          height="56"
+          decoding="async"
         />
         {/* Fallback para quando não houver imagem */}
         {/* <span className="initials">MA</span> */}

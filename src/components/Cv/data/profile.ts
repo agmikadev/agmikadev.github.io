@@ -73,7 +73,7 @@ export const cvProfile: CvProfile = {
   title: "Desenvolvedor Full Stack",
   summary:
     "Desenvolvedor Full Stack com base em design. Construo produtos de ponta a ponta — do design system no Figma ao deploy — com React, Next.js, TypeScript, PostgreSQL e Cloudflare Workers/D1. Uno design e engenharia, com uso de agentes de IA para acelerar design-to-code, auditoria de qualidade e entregas.",
-  photo: "/angelo.png",
+  photo: "/angelo.webp",
   contact: {
     location: "S.G. Amarante, CE",
     phone: "+55 (85) 99830-3773",
