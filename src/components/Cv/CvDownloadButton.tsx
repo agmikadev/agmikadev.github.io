@@ -1,7 +1,10 @@
 import React, { useCallback, useRef, useState } from "react";
 import { loadMissions } from "@/lib/portfolio-api";
 import { MISSION_ARCHIVE, type MissionType } from "../Planetary/data/MissionData";
-import { CvPreview } from "./CvPreview";
+
+const CvPreview = React.lazy(() =>
+  import("./CvPreview").then((module) => ({ default: module.CvPreview })),
+);
 
 /**
  * Replaces the old /resume.pdf link: opens a print-ready CV built from the
@@ -55,7 +58,9 @@ export const CvDownloadButton: React.FC = () => {
       </button>
 
       {isOpen && missions && (
-        <CvPreview missions={missions} onClose={closePreview} />
+        <React.Suspense fallback={null}>
+          <CvPreview missions={missions} onClose={closePreview} />
+        </React.Suspense>
       )}
     </>
   );

@@ -1,6 +1,6 @@
 import React, { useRef, useMemo } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { OrbitControls, Environment } from "@react-three/drei";
+import { OrbitControls, Environment, Lightformer } from "@react-three/drei";
 import * as THREE from "three";
 import { type PlanetModel } from "../../data/PlanetaryData";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
@@ -234,7 +234,25 @@ export const Planet3D: React.FC<Planet3DProps> = ({ planet }) => {
           autoRotate={!isAIBelt && !prefersReducedMotion}
           autoRotateSpeed={0.5}
         />
-        <Environment preset="city" />
+        <Environment resolution={64}>
+          <Lightformer
+            intensity={2}
+            position={[0, 5, -5]}
+            scale={[10, 5, 1]}
+          />
+          <Lightformer
+            intensity={1}
+            position={[-5, 0, 0]}
+            rotation-y={Math.PI / 2}
+            scale={[10, 5, 1]}
+          />
+          <Lightformer
+            intensity={1}
+            position={[5, 0, 0]}
+            rotation-y={-Math.PI / 2}
+            scale={[10, 5, 1]}
+          />
+        </Environment>
       </Canvas>
     </div>
   );

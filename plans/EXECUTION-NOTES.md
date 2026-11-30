@@ -1,0 +1,55 @@
+# Execution notes — gaps and ambiguities found while applying `plans/`
+
+Written during execution on 2026-11-30. The plans were applied in the order of
+`plans/README.md`. Items below were **not** silently "fixed" by widening scope;
+where a minimal deviation was unavoidable to run the plan at all, it is marked
+**Deviation** and the reason is recorded. Status rows in `plans/README.md` were
+updated as each plan finished.
+
+## Cross-plan
+
+1. **Branches (Deviation).** Every plan names its own branch
+   (`advisor/001-...`, `advisor/002-...`, …) while the README mandates a strict
+   sequential order with dependencies. 24 stacked branches would each need the
+   previous one merged to honour the order. I ran the plans serially on `main`
+   with one atomic commit per plan (two/three where the plan asked for them) and
+   did not push.
+2. **Node pin vs. local runtime.** Plan 016 pins `.nvmrc` to `22` and
+   `engines.node >=22`; the machine runs Node 24.13. Plan 016 explicitly says
+   not to change the machine's Node, so the repo targets 22 (LTS) while local
+   verification ran on 24.
+3. **Plan 004 test vs. plan 003 ordering (Deviation).** Plan 004's retry test
+   assumes one Escape closes the CV *and* SALTO (the pre-003 behavior). Plan 003
+   later changes Escape to close one layer only, which would break that step.
+   The test was written to handle both outcomes (press Escape again only if
+   SALTO is still open) so it keeps covering the API retry after 003 lands.
+4. **Plan 001 maintenance note mislabels a plan.** It says "Plan 006
+   (recruiter-first landing) may reuse this avatar"; the recruiter-first
+   landing is plan 008, plan 006 is lazy-loading. No code impact.
+5. **`plans/README.md` execution-order numbering.** Foundations list
+   `001 · 012 · 016 · 004 · 005 · 014`, but the dependency notes say 014 must
+   land before 010 and 016 before 017 — consistent. No action needed; recorded
+   because the numbering is not chronological.
+
+## Plan 006 (lazy 3D)
+
+6. **Barrel re-exports kept Three in the entry chunk (Deviation).** After
+   making `Planet3D` lazy, the entry chunk was still 1.31 MB and the "Planet3D"
+   chunk was a 62-byte re-export: `src/components/Planetary/PlanetarySystem/index.ts`
+   and `.../Dashboard/index.ts` still had `export { Planet3D } from ...`, and
+   `src/components/Planetary/index.ts` does `export *` from that barrel. Nothing
+   imported `Planet3D` from the barrels, so the two re-export lines were
+   removed, which produced the expected split (entry 374.9 kB, Planet3D
+   938.3 kB, CvPreview 11.2 kB). The plan only mentioned `import { Planet3D }`,
+   not `export … from`.
+7. **Planet 006 depends on plan 002 only "to avoid edits around the HUD"**;
+   no conflict was found, but `Dashboard.tsx` is also edited by plan 022. That
+   remains a later concern.
+
+## Plan 016 / 017 (seed generator)
+
+8. **`buildSeedSql` still writes when imported.** Plan 016 wraps the SQL in
+   `buildSeedSql()` but keeps the write/check block at module top level, so
+   importing the module executes it. Plan 017 requires the opposite ("the module
+   must not write files on import — if it does, STOP"). This contradiction is
+   unresolved at 016 and is handled when 017 is applied.

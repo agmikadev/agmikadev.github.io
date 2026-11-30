@@ -7,10 +7,14 @@ import type { PlanetModel } from "../../data";
 import { beltDataModel } from "../../data/BeltData";
 import { ScreenAction } from "../../../ui/ScreenAction";
 import { ProjectViewToggle, useProjectView } from "../../../Projects";
-import { Planet3D } from "./Planet3D";
+import { ErrorBoundary } from "../../../ErrorBoundary";
 import { PlanetCore } from "./PlanetCore";
 
 import "./Dashboard.css";
+
+const Planet3D = React.lazy(() =>
+  import("./Planet3D").then((module) => ({ default: module.Planet3D })),
+);
 
 interface DashboardProps {
   planet?: PlanetModel;
@@ -82,7 +86,11 @@ export const Dashboard: React.FC<DashboardProps> = ({ planet, mode, isFetched, o
                 />
               )}
               <div className="planet-hud__planet">
-                <Planet3D planet={beltPlanet} />
+                <ErrorBoundary fallback={null}>
+                  <React.Suspense fallback={null}>
+                    <Planet3D planet={beltPlanet} />
+                  </React.Suspense>
+                </ErrorBoundary>
               </div>
               <div className="planet-hud__info">
                 <div className="planet-hud__kicker">SETOR // {planetCodename}</div>

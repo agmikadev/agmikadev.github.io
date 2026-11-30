@@ -98,4 +98,18 @@ test.describe("in-app history navigation", () => {
       .getAttribute("d");
     expect(hitboxPath?.length ?? 0).toBeGreaterThan(0);
   });
+
+  test("the planet HUD loads the 3D without a third-party HDR", async ({
+    page,
+  }) => {
+    await bootstrap(page);
+
+    const urls: string[] = [];
+    page.on("request", (request) => urls.push(request.url()));
+
+    await openPlanet(page, "FRONT-END");
+    await expect(page.locator(".planet-hud__planet canvas")).toBeAttached();
+
+    expect(urls.some((url) => url.includes("githack"))).toBe(false);
+  });
 });
