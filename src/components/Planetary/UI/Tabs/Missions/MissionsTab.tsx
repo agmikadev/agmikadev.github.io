@@ -4,7 +4,7 @@ import { useMissions } from "../../../data/hooks";
 import { compareMissions } from "../../../data/ordering";
 import { BeltMissionsTab } from "../Belt/BeltMissionsTab";
 import { ProjectCollection } from "@/components/Projects";
-import { NO_MISSIONS_ERROR } from "@/lib/ui-constants";
+import { useLocale } from "@/i18n/use-locale";
 
 interface MissionsTabProps {
   planet?: PlanetModel;
@@ -13,6 +13,7 @@ interface MissionsTabProps {
 
 const PlanetMissions: React.FC<{ planet: PlanetModel }> = ({ planet }) => {
   const missions = useMissions(planet.id);
+  const { t } = useLocale();
   const relevantMissions = useMemo(
     () => [...missions].sort(compareMissions),
     [missions],
@@ -22,7 +23,7 @@ const PlanetMissions: React.FC<{ planet: PlanetModel }> = ({ planet }) => {
     <ProjectCollection
       missions={relevantMissions}
       perspectivePlanetId={planet.id}
-      emptyMessage={NO_MISSIONS_ERROR}
+      emptyMessage={t.projects.empty}
     />
   );
 };

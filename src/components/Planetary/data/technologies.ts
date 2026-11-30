@@ -17,16 +17,6 @@ export const TECH_CATEGORY_ORDER: TechCategory[] = [
   "tooling",
 ];
 
-export const TECH_CATEGORY_LABELS: Record<TechCategory, string> = {
-  frontend: "Front-end",
-  backend: "Back-end",
-  database: "Banco de dados",
-  infra: "Infra & Deploy",
-  design: "Design",
-  ai: "IA & Dados",
-  tooling: "Ferramentas",
-};
-
 /**
  * Canonical technology names. Aliases from older mission data are folded into
  * these names so a recruiter can filter "React" once and see every project.

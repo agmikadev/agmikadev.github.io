@@ -1,6 +1,7 @@
 import React, { useCallback, useRef, useState } from "react";
 import { loadMissions } from "@/lib/portfolio-api";
 import { MISSION_ARCHIVE, type MissionType } from "../Planetary/data/MissionData";
+import { useLocale } from "@/i18n/use-locale";
 
 const CvPreview = React.lazy(() =>
   import("./CvPreview").then((module) => ({ default: module.CvPreview })),
@@ -11,6 +12,7 @@ const CvPreview = React.lazy(() =>
  * profile and the current mission data at the moment of the click.
  */
 export const CvDownloadButton: React.FC = () => {
+  const { t } = useLocale();
   const [isOpen, setIsOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [missions, setMissions] = useState<MissionType[] | null>(null);
@@ -46,14 +48,14 @@ export const CvDownloadButton: React.FC = () => {
         onClick={openPreview}
         disabled={isLoading}
         aria-haspopup="dialog"
-        aria-label="Baixar CV"
-        title="Abre o currículo para imprimir ou salvar em PDF"
+        aria-label={t.cv.downloadAria}
+        title={t.cv.downloadTitle}
       >
         <span className="btn-icon" aria-hidden="true">
           {isLoading ? "…" : "↓"}
         </span>
         <span className="btn-text">
-          {isLoading ? "GERANDO..." : "BAIXAR CV"}
+          {isLoading ? t.cv.generating : t.cv.download}
         </span>
       </button>
 

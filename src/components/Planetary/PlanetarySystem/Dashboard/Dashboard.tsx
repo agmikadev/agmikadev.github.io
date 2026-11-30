@@ -9,6 +9,7 @@ import { ScreenAction } from "../../../ui/ScreenAction";
 import { ProjectViewToggle, useProjectView } from "../../../Projects";
 import { ErrorBoundary } from "../../../ErrorBoundary";
 import { PlanetCore } from "./PlanetCore";
+import { useLocale } from "@/i18n/use-locale";
 
 import "./Dashboard.css";
 
@@ -33,6 +34,7 @@ const BACK_ICON = (
 );
 
 export const Dashboard: React.FC<DashboardProps> = ({ planet, isFetched, onBack }) => {
+  const { t } = useLocale();
   const [activeTab, setActiveTab] = useState("missions");
   const { view } = useProjectView();
   const isBelt = planet.shape === "belt";
@@ -61,10 +63,10 @@ export const Dashboard: React.FC<DashboardProps> = ({ planet, isFetched, onBack 
               {onBack && (
                 <ScreenAction
                   className="planet-hud__back"
-                  label="SISTEMA"
+                  label={t.dashboard.back}
                   icon={BACK_ICON}
                   onClick={onBack}
-                  ariaLabel="Voltar ao sistema"
+                  ariaLabel={t.dashboard.backAria}
                 />
               )}
               <div className="planet-hud__planet">
@@ -75,12 +77,12 @@ export const Dashboard: React.FC<DashboardProps> = ({ planet, isFetched, onBack 
                 </ErrorBoundary>
               </div>
               <div className="planet-hud__info">
-                <div className="planet-hud__kicker">SETOR // {planetCodename}</div>
+                <div className="planet-hud__kicker">{t.dashboard.sector(planetCodename)}</div>
                 <h1 className="planet-hud__title" style={{ "--planet-title-color": themeColor } as React.CSSProperties}>
                   <StarBurst size={22} /> {planetArea}
                 </h1>
                 <div className="planet-hud__debrief">
-                  <strong>FOCO:</strong> {planetType}
+                  <strong>{t.dashboard.focus}</strong> {planetType}
                   {!isBelt && <br />}
                   {planetDescription}
                 </div>
@@ -103,13 +105,13 @@ export const Dashboard: React.FC<DashboardProps> = ({ planet, isFetched, onBack 
               >
                 <div className="planet-hud__tabs-header">
                   <TabsList>
-                    <TabsTrigger value="missions"><StarBurst size={14} /> PROJETOS</TabsTrigger>
-                    <TabsTrigger value="analytics"><StarBurst size={14} /> COMPETÊNCIAS</TabsTrigger>
+                    <TabsTrigger value="missions"><StarBurst size={14} /> {t.dashboard.projectsTab}</TabsTrigger>
+                    <TabsTrigger value="analytics"><StarBurst size={14} /> {t.dashboard.skillsTab}</TabsTrigger>
                   </TabsList>
                   <div className="planet-hud__tabs-tools">
                     {!isBelt && (
                       <span className="planet-hud__perspective">
-                        ÓTICA // {planetArea}
+                        {t.dashboard.lens(planetArea)}
                       </span>
                     )}
                     {activeTab === "missions" && <ProjectViewToggle />}

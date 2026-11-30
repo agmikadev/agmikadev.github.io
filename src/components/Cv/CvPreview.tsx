@@ -4,6 +4,7 @@ import type { MissionType } from "../Planetary/data/MissionData";
 import { cvProfile } from "./data/profile";
 import { CvDocument } from "./CvDocument";
 import { ESCAPE_LAYER, useEscapeLayer } from "@/lib/use-escape-layer";
+import { useLocale } from "@/i18n/use-locale";
 import "./CvPreview.css";
 
 interface CvPreviewProps {
@@ -12,6 +13,7 @@ interface CvPreviewProps {
 }
 
 export const CvPreview: React.FC<CvPreviewProps> = ({ missions, onClose }) => {
+  const { t } = useLocale();
   const printRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const [ready, setReady] = useState(false);
@@ -66,16 +68,16 @@ export const CvPreview: React.FC<CvPreviewProps> = ({ missions, onClose }) => {
       className="cv-overlay"
       role="dialog"
       aria-modal="true"
-      aria-label={`Currículo de ${cvProfile.name}`}
+      aria-label={t.cv.dialogAria(cvProfile.name)}
     >
       <header className="cv-overlay__toolbar">
         <div className="cv-overlay__title">
-          CURRÍCULO // {cvProfile.name}
+          {t.cv.dialogTitle(cvProfile.name)}
         </div>
 
         <div className="cv-overlay__actions">
           <span className="cv-overlay__hint">
-            No diálogo, escolha “Salvar como PDF”.
+            {t.cv.hint}
           </span>
           <button
             ref={printRef}
@@ -84,7 +86,7 @@ export const CvPreview: React.FC<CvPreviewProps> = ({ missions, onClose }) => {
             onClick={handlePrint}
             disabled={!ready}
           >
-            {ready ? "SALVAR PDF" : "PREPARANDO..."}
+            {ready ? t.cv.savePdf : t.cv.preparing}
           </button>
           <button
             ref={closeRef}
@@ -92,7 +94,7 @@ export const CvPreview: React.FC<CvPreviewProps> = ({ missions, onClose }) => {
             className="cv-overlay__action"
             onClick={onClose}
           >
-            FECHAR
+            {t.cv.close}
           </button>
         </div>
       </header>

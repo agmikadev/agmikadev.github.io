@@ -2,20 +2,8 @@ import React from "react";
 import { LayoutGrid, List } from "lucide-react";
 import { ToggleGroup, ToggleGroupItem } from "../ui/toggle-group";
 import { useProjectView, type ProjectView } from "./ProjectViewContext";
+import { useLocale } from "@/i18n/use-locale";
 import "./ProjectViewToggle.css";
-
-const VIEW_OPTIONS: { value: ProjectView; label: string; icon: React.ReactNode }[] = [
-  {
-    value: "cards",
-    label: "CARDS",
-    icon: <LayoutGrid size={14} aria-hidden="true" />,
-  },
-  {
-    value: "list",
-    label: "LISTA",
-    icon: <List size={14} aria-hidden="true" />,
-  },
-];
 
 interface ProjectViewToggleProps {
   className?: string;
@@ -26,6 +14,20 @@ export const ProjectViewToggle: React.FC<ProjectViewToggleProps> = ({
   className,
 }) => {
   const { view, setView } = useProjectView();
+  const { t } = useLocale();
+
+  const VIEW_OPTIONS: { value: ProjectView; label: string; icon: React.ReactNode }[] = [
+    {
+      value: "cards",
+      label: t.projects.cards,
+      icon: <LayoutGrid size={14} aria-hidden="true" />,
+    },
+    {
+      value: "list",
+      label: t.projects.list,
+      icon: <List size={14} aria-hidden="true" />,
+    },
+  ];
 
   return (
     <ToggleGroup
@@ -35,7 +37,7 @@ export const ProjectViewToggle: React.FC<ProjectViewToggleProps> = ({
         if (value === "cards" || value === "list") setView(value);
       }}
       className={`view-toggle ${className ?? ""}`.trim()}
-      aria-label="Modo de visualização dos projetos"
+      aria-label={t.projects.viewModeAria}
     >
       {VIEW_OPTIONS.map((option) => (
         <ToggleGroupItem
@@ -43,8 +45,16 @@ export const ProjectViewToggle: React.FC<ProjectViewToggleProps> = ({
           value={option.value}
           className="view-toggle__item"
           data-view-option={option.value}
-          aria-label={`Ver projetos em ${option.value === "cards" ? "cards" : "lista"}`}
-          title={`Ver projetos em ${option.value === "cards" ? "cards" : "lista"}`}
+          aria-label={
+            option.value === "cards"
+              ? t.projects.viewAsCards
+              : t.projects.viewAsList
+          }
+          title={
+            option.value === "cards"
+              ? t.projects.viewAsCards
+              : t.projects.viewAsList
+          }
         >
           {option.icon}
           <span className="view-toggle__label">{option.label}</span>

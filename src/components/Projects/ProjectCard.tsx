@@ -5,6 +5,7 @@ import { ExternalLinkIcon } from "../ui/ExternalLinkIcon";
 import { useSaltoNavigation } from "../Salto/SaltoNavigationContext";
 import { Card } from "../Planetary/UI/CardVariants";
 import { tierOf } from "../Planetary/data/ordering";
+import { useLocale } from "@/i18n/use-locale";
 import type { ProjectData } from "./types";
 import "./ProjectCard.css";
 
@@ -24,6 +25,7 @@ const ProjectCardComponent: React.FC<ProjectCardProps> = ({
   onOpenCase,
 }) => {
   const navigation = useSaltoNavigation();
+  const { t } = useLocale();
   const tier = tierOf(mission);
   const perspective = resolveMissionPerspective(mission, perspectivePlanetId);
   const role = perspective?.role ?? mission.role;
@@ -48,7 +50,7 @@ const ProjectCardComponent: React.FC<ProjectCardProps> = ({
           type="button"
           className="project-card__tag project-card__tag--button project-card__tag--active"
           onClick={() => handleTechClick(technology)}
-          aria-label={`Ver projetos com ${technology}`}
+          aria-label={t.projects.seeProjectsWith(technology)}
         >
           {technology}
         </button>
@@ -73,7 +75,7 @@ const ProjectCardComponent: React.FC<ProjectCardProps> = ({
           <img
             className="project-card__image"
             src={mission.imageUrl}
-            alt={`Interface do projeto ${mission.title}`}
+            alt={t.projects.imageAlt(mission.title)}
             loading="lazy"
             decoding="async"
           />
@@ -90,7 +92,7 @@ const ProjectCardComponent: React.FC<ProjectCardProps> = ({
               {!mission.imageUrl && ` · ${mission.year}`}
             </div>
             {tier === "flagship" && (
-              <span className="project-card__tier">DESTAQUE</span>
+              <span className="project-card__tier">{t.projects.featured}</span>
             )}
           </div>
           {!mission.imageUrl && <span className="project-card__year">{mission.year}</span>}
@@ -104,7 +106,7 @@ const ProjectCardComponent: React.FC<ProjectCardProps> = ({
 
         <div className="project-card__section">
           <span className="project-card__label project-card__label--accent">
-            O QUE FOI FEITO
+            {t.projects.built}
           </span>
           <ul className="project-card__highlights">
             {visibleHighlights.map((highlight, index) => (
@@ -129,7 +131,7 @@ const ProjectCardComponent: React.FC<ProjectCardProps> = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 className="project-card__link"
-                aria-label={`${link.label} (abre em nova aba)`}
+                aria-label={t.projects.newTabAria(link.label)}
               >
                 <ExternalLinkIcon />
                 {link.label}
@@ -142,9 +144,9 @@ const ProjectCardComponent: React.FC<ProjectCardProps> = ({
             className="project-card__expand"
             onClick={() => onOpenCase(mission)}
             data-case-trigger={mission.id}
-            aria-label={`Ver case completo de ${mission.title}`}
+            aria-label={t.projects.viewFullCaseAria(mission.title)}
           >
-            VER CASE COMPLETO
+            {t.projects.viewFullCase}
           </button>
         </div>
       </div>

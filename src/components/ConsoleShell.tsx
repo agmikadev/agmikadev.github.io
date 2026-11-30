@@ -11,6 +11,7 @@ import { ProjectViewProvider } from './Projects';
 import { planets } from './Planetary/data/PlanetaryData';
 import type { PlanetModel } from './Planetary/data';
 import { ESCAPE_LAYER, useEscapeLayer } from '@/lib/use-escape-layer';
+import { useLocale } from '@/i18n/use-locale';
 
 interface ConsoleShellProps {
   children?: ReactNode;
@@ -49,6 +50,7 @@ const goBackInHistory = () => {
 };
 
 export const ConsoleShell: FC<ConsoleShellProps> = ({ children }) => {
+  const { t } = useLocale();
   const [screen, setScreen] = useState<Screen>('orbit');
   const [selectedPlanet, setSelectedPlanet] = useState<PlanetModel | null>(null);
   const [isFetched, setIsFetched] = useState(false);
@@ -174,10 +176,10 @@ export const ConsoleShell: FC<ConsoleShellProps> = ({ children }) => {
   const isDashboard = !isSalto && selectedPlanet !== null;
 
   const command = isSalto
-    ? '❯ salto --indice=projetos --status=online'
+    ? t.console.cliSalto
     : isDashboard
-      ? `❯ órbita --area="${selectedPlanet.area}" --status=online`
-      : '❯ órbita --status=online // Escolha uma área ou dê um Salto';
+      ? t.console.cliDashboard(selectedPlanet.area)
+      : t.console.cliOrbit;
 
   return (
     <ProjectViewProvider>
@@ -220,7 +222,7 @@ export const ConsoleShell: FC<ConsoleShellProps> = ({ children }) => {
 
           <footer className="console__footer">
             <div className="console__footer-text">
-              {isSalto ? "SALTO" : "ÓRBITA"} // STATUS: ONLINE
+              {isSalto ? t.console.footerSalto : t.console.footerOrbit} // {t.console.footerStatus}
             </div>
             <div className="console__footer-line"></div>
             <div className="console__footer-stars">

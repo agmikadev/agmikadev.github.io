@@ -3,6 +3,8 @@ import "./OnboardingOverlay.css";
 import { ESCAPE_LAYER, useEscapeLayer } from "@/lib/use-escape-layer";
 import { useSaltoNavigation } from "../Salto/SaltoNavigationContext";
 import { cvProfile } from "../Cv/data/profile";
+import { useLocale } from "@/i18n/use-locale";
+import { LOCALE_LANG } from "@/i18n/locale";
 
 /**
  * Compact first-visit card. It introduces the two navigation modes without
@@ -10,6 +12,7 @@ import { cvProfile } from "../Cv/data/profile";
  */
 export const OnboardingOverlay: React.FC = () => {
   const navigation = useSaltoNavigation();
+  const { locale, t } = useLocale();
   const [visible, setVisible] = useState(() => {
     try {
       return !localStorage.getItem("hasSeenOnboarding:v2");
@@ -38,23 +41,19 @@ export const OnboardingOverlay: React.FC = () => {
           type="button"
           className="onboarding-close-x"
           onClick={dismiss}
-          aria-label="Fechar boas-vindas"
+          aria-label={t.onboarding.close}
         >
           ✕
         </button>
 
         <div className="onboarding-kicker">
-          {cvProfile.name.toLocaleUpperCase("pt-BR")} // FULL STACK
+          {t.onboarding.kicker(
+            cvProfile.name.toLocaleUpperCase(LOCALE_LANG[locale]),
+          )}
         </div>
-        <h2 id="onboarding-title">
-          Full stack com base em design: entrego produtos de ponta a ponta — do
-          design system ao deploy — com testes, CI e IA no fluxo.
-        </h2>
-        <p className="onboarding-role">Full Stack Developer</p>
-        <p className="onboarding-copy">
-          Comece pelos projetos ou explore a órbita: cada planeta é uma área e o
-          cinturão é a camada de IA.
-        </p>
+        <h2 id="onboarding-title">{t.pitch}</h2>
+        <p className="onboarding-role">{t.onboarding.role}</p>
+        <p className="onboarding-copy">{t.onboarding.copy}</p>
 
         <div className="onboarding-actions">
           <button
@@ -65,18 +64,18 @@ export const OnboardingOverlay: React.FC = () => {
               dismiss();
             }}
           >
-            VER PROJETOS
+            {t.onboarding.projects}
           </button>
           <button
             type="button"
             className="onboarding-secondary"
             onClick={dismiss}
           >
-            EXPLORAR ÓRBITA
+            {t.onboarding.explore}
           </button>
         </div>
 
-        <p className="onboarding-hint">Tab navega · Enter seleciona · Esc volta</p>
+        <p className="onboarding-hint">{t.onboarding.hint}</p>
       </div>
     </div>
   );

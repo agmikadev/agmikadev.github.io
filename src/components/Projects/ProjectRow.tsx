@@ -3,6 +3,7 @@ import { canonicalTechList } from "../Planetary/data/technologies";
 import { resolveMissionPerspective } from "../Planetary/data/perspectives";
 import { ExternalLinkIcon } from "../ui/ExternalLinkIcon";
 import { useSaltoNavigation } from "../Salto/SaltoNavigationContext";
+import { useLocale } from "@/i18n/use-locale";
 import type { ProjectData } from "./types";
 import "./ProjectRow.css";
 
@@ -23,6 +24,7 @@ const ProjectRowComponent: React.FC<ProjectRowProps> = ({
 }) => {
   const [expanded, setExpanded] = useState(false);
   const navigation = useSaltoNavigation();
+  const { t } = useLocale();
   const detailsId = `project-row-details-${mission.id}`;
   const perspective = resolveMissionPerspective(mission, perspectivePlanetId);
   const role = perspective?.role ?? mission.role;
@@ -68,7 +70,7 @@ const ProjectRowComponent: React.FC<ProjectRowProps> = ({
         type="button"
         className="project-row__tech project-row__tech--button"
         onClick={() => handleTechClick(technology)}
-        aria-label={`Filtrar projetos com ${technology}`}
+        aria-label={t.projects.filterByTech(technology)}
       >
         {technology}
       </button>
@@ -89,8 +91,8 @@ const ProjectRowComponent: React.FC<ProjectRowProps> = ({
               onClick={toggleExpanded}
               aria-expanded={expanded}
               aria-controls={expanded ? detailsId : undefined}
-              aria-label={`${expanded ? "Ocultar" : "Ver"} detalhes de ${mission.title}`}
-              title={expanded ? "Ocultar detalhes" : "Ver detalhes"}
+              aria-label={t.projects.detailsAria(expanded, mission.title)}
+              title={expanded ? t.projects.hideDetails : t.projects.showDetails}
             >
               <span className="project-row__title-text">{mission.title}</span>
               <span className="project-row__chevron" aria-hidden="true">
@@ -122,7 +124,7 @@ const ProjectRowComponent: React.FC<ProjectRowProps> = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 className="project-row__link"
-                aria-label={`${link.label} (abre em nova aba)`}
+                aria-label={t.projects.newTabAria(link.label)}
               >
                 {link.label}
                 <ExternalLinkIcon />
@@ -136,7 +138,7 @@ const ProjectRowComponent: React.FC<ProjectRowProps> = ({
         <div className="project-row__details" id={detailsId}>
           <div className="project-row__detail">
             <span className="project-row__detail-label">
-              O QUE FOI FEITO
+              {t.projects.built}
             </span>
             <ul className="project-row__highlights">
               {highlights.slice(0, 4).map((highlight, index) => (
@@ -146,12 +148,12 @@ const ProjectRowComponent: React.FC<ProjectRowProps> = ({
           </div>
 
           <div className="project-row__detail">
-            <span className="project-row__detail-label">DESAFIO</span>
+            <span className="project-row__detail-label">{t.projects.challenge}</span>
             <p>{challenges}</p>
           </div>
 
           <div className="project-row__detail">
-            <span className="project-row__detail-label">IMPACTO</span>
+            <span className="project-row__detail-label">{t.projects.impact}</span>
             <p>{impact}</p>
           </div>
 
@@ -163,7 +165,7 @@ const ProjectRowComponent: React.FC<ProjectRowProps> = ({
           )}
 
           <div className="project-row__detail project-row__stack">
-            <span className="project-row__detail-label">STACK COMPLETA</span>
+            <span className="project-row__detail-label">{t.projects.fullStack}</span>
             <div className="project-row__techs">
               {technologies.map(renderTech)}
             </div>

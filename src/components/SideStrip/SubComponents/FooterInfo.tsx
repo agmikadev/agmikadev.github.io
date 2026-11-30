@@ -3,6 +3,8 @@ import { useVisitCount } from "../../Planetary/data/hooks";
 import { ExternalLinkIcon } from "../../ui/ExternalLinkIcon";
 import { CvDownloadButton } from "../../Cv/CvDownloadButton";
 import { cvProfile } from "../../Cv/data/profile";
+import { useLocale } from "@/i18n/use-locale";
+import { LOCALE_LANG } from "@/i18n/locale";
 
 // Configuração dos Links Sociais (URLs vêm do cvProfile)
 const SOCIALS = [
@@ -25,6 +27,7 @@ const SOCIALS = [
 
 export const FooterInfo = () => {
   const visitCount = useVisitCount();
+  const { locale, t } = useLocale();
 
   return (
     <div className="profile-footer">
@@ -34,22 +37,22 @@ export const FooterInfo = () => {
         
         {/* Localização */}
         <div className="info-row">
-          <span className="label">LOCAL:</span>
+          <span className="label">{t.footer.location}</span>
           <span className="value">{cvProfile.contact.location}</span>
         </div>
         
         {/* Status com Ponto Piscante */}
         <div className="info-row">
-          <span className="label">STATUS:</span>
+          <span className="label">{t.footer.status}</span>
           <span className="value status-active">
             <span className="blink-dot"></span>
-            OPEN TO WORK
+            {t.footer.available}
           </span>
         </div>
 
         {/* Contador anônimo vindo do D1 */}
         <div className="info-row">
-          <span className="label">VISITAS:</span>
+          <span className="label">{t.footer.visits}</span>
           <span className="value">
             {visitCount == null ? "—" : String(visitCount).padStart(4, "0")}
           </span>
@@ -67,7 +70,7 @@ export const FooterInfo = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="social-icon-btn"
-                aria-label={`${social.id}${opensExternalSite ? " (abre em nova aba)" : ""}`}
+                aria-label={`${social.id}${opensExternalSite ? t.footer.newTab : ""}`}
               >
                 <svg viewBox="0 0 24 24" fill="currentColor">
                   <path d={social.icon} />
@@ -86,9 +89,9 @@ export const FooterInfo = () => {
 
       {/* ASSINATURA DO SISTEMA */}
       <div className="system-footer">
-        <div className="sys-line">PORTFOLIO // V1.1</div>
+        <div className="sys-line">{t.footer.version}</div>
         <div className="sys-line copyright">
-          © 2026 {cvProfile.name.toLocaleUpperCase("pt-BR")}
+          © 2026 {cvProfile.name.toLocaleUpperCase(LOCALE_LANG[locale])}
         </div>
       </div>
       

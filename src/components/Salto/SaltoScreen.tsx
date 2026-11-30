@@ -1,18 +1,14 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { planets } from "../Planetary/data/PlanetaryData";
 import { useAllMissions } from "../Planetary/data/hooks";
-import {
-  canonicalTechList,
-  TECH_CATEGORY_LABELS,
-  TECH_CATEGORY_ORDER,
-  techCategory,
-} from "../Planetary/data/technologies";
+import { canonicalTechList, techCategory, TECH_CATEGORY_ORDER } from "../Planetary/data/technologies";
 import { StarBurst } from "../Planetary/UI/Symbols";
 import { compareMissions } from "../Planetary/data/ordering";
 import { ScreenAction } from "../ui/ScreenAction";
 import { Input } from "../ui/input";
 import { ToggleGroup, ToggleGroupItem } from "../ui/toggle-group";
 import { ProjectCollection, ProjectViewToggle, useProjectView } from "../Projects";
+import { useLocale } from "@/i18n/use-locale";
 import "./SaltoScreen.css";
 
 interface SaltoScreenProps {
@@ -40,6 +36,7 @@ export const SaltoScreen: React.FC<SaltoScreenProps> = ({
 }) => {
   const { missions, isLoading } = useAllMissions();
   const { view } = useProjectView();
+  const { t } = useLocale();
   const [activeArea, setActiveArea] = useState<string>("all");
   const [activeTech, setActiveTech] = useState<string>(initialTech);
   const [query, setQuery] = useState("");
@@ -75,13 +72,13 @@ export const SaltoScreen: React.FC<SaltoScreenProps> = ({
 
     return TECH_CATEGORY_ORDER.map((category) => ({
       category,
-      label: TECH_CATEGORY_LABELS[category],
+      label: t.techCategories[category],
       items: Array.from(counts.entries())
         .filter(([technology]) => techCategory(technology) === category)
         .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
         .map(([name, count]) => ({ name, count })),
     })).filter((group) => group.items.length > 0);
-  }, [missions]);
+  }, [missions, t]);
 
   const filteredMissions = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -126,41 +123,41 @@ export const SaltoScreen: React.FC<SaltoScreenProps> = ({
     <section
       ref={screenRef}
       className="salto"
-      aria-label="Índice de projetos e experiência"
+      aria-label={t.salto.ariaLabel}
     >
       <header className="salto__header">
         <ScreenAction
           className="salto__back"
-          label="ÓRBITA"
+          label={t.salto.back}
           icon={BACK_ICON}
           onClick={onBack}
-          ariaLabel="Voltar à órbita"
+          ariaLabel={t.salto.backAria}
         />
 
         <div className="salto__heading">
           <h2 className="salto__title">
-            <StarBurst size={18} /> SALTO
+            <StarBurst size={18} /> {t.salto.title}
           </h2>
         </div>
 
         <div className="salto__count">
-          {isLoading ? "..." : `${missions.length} PROJETOS`}
+          {isLoading ? "..." : t.salto.projects(missions.length)}
         </div>
       </header>
 
       <div className="salto__toolbar">
         <label className="salto__search">
-          <span className="sr-only">Buscar projetos</span>
+          <span className="sr-only">{t.salto.searchLabel}</span>
           <Input
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Buscar projeto, tecnologia ou função..."
+            placeholder={t.salto.searchPlaceholder}
           />
         </label>
 
         <div className="salto__area-row">
-          <span className="salto__filter-label">ÁREA</span>
+          <span className="salto__filter-label">{t.salto.areaLabel}</span>
           <ToggleGroup
             type="single"
             value={activeArea}
@@ -168,10 +165,10 @@ export const SaltoScreen: React.FC<SaltoScreenProps> = ({
               if (value) setActiveArea(value);
             }}
             className="salto__area-filters"
-            aria-label="Filtrar por área"
+            aria-label={t.salto.areaFilterAria}
           >
             <ToggleGroupItem value="all" className="salto__area-filter">
-              TODOS
+              {t.salto.allAreas}
             </ToggleGroupItem>
             {AREAS.map((area) => (
               <ToggleGroupItem
@@ -187,12 +184,12 @@ export const SaltoScreen: React.FC<SaltoScreenProps> = ({
         </div>
 
         <label className="salto__tech-select">
-          <span className="salto__filter-label">TECNOLOGIA</span>
+          <span className="salto__filter-label">{t.salto.technologyLabel}</span>
           <select
             value={activeTech}
             onChange={(event) => setActiveTech(event.target.value)}
           >
-            <option value="all">Todas as tecnologias</option>
+            <option value="all">{t.salto.allTechnologies}</option>
             {techGroups.map((group) => (
               <optgroup key={group.category} label={group.label}>
                 {group.items.map((item) => (
@@ -208,8 +205,8 @@ export const SaltoScreen: React.FC<SaltoScreenProps> = ({
 
       {bodyReady && (
         <div className="salto__body">
-          <aside className="salto__tech-index" aria-label="Filtrar por tecnologia">
-            <div className="salto__tech-title">TECNOLOGIAS</div>
+          <aside className="salto__tech-index" aria-label={t.salto.techIndexAria}>
+            <div className="salto__tech-title">{t.salto.techIndexTitle}</div>
 
             <button
               type="button"
@@ -217,7 +214,7 @@ export const SaltoScreen: React.FC<SaltoScreenProps> = ({
               aria-pressed={activeTech === "all"}
               onClick={() => setActiveTech("all")}
             >
-              <span>Todas</span>
+              <span>{t.salto.allTech}</span>
               <span className="salto__tech-count">{missions.length}</span>
             </button>
 
@@ -243,7 +240,9 @@ export const SaltoScreen: React.FC<SaltoScreenProps> = ({
           <main className="salto__results">
             <div className="salto__results-header">
               <div className="salto__results-count">
-                {isLoading ? "SINCRONIZANDO..." : `${filteredMissions.length} PROJETOS`}
+                {isLoading
+                  ? t.salto.syncing
+                  : t.salto.projects(filteredMissions.length)}
               </div>
 
               <div className="salto__results-tools">
@@ -254,7 +253,7 @@ export const SaltoScreen: React.FC<SaltoScreenProps> = ({
                       className="salto__filter-chip"
                       onClick={() => setActiveTech("all")}
                     >
-                      TECNOLOGIA: {activeTech} ✕
+                      {t.salto.techChip(activeTech)}
                     </button>
                   )}
                   {hasFilters && (
@@ -263,7 +262,7 @@ export const SaltoScreen: React.FC<SaltoScreenProps> = ({
                       className="salto__clear"
                       onClick={clearFilters}
                     >
-                      LIMPAR FILTROS
+                      {t.salto.clearFilters}
                     </button>
                   )}
                 </div>
@@ -278,7 +277,7 @@ export const SaltoScreen: React.FC<SaltoScreenProps> = ({
                 onTechClick={setActiveTech}
                 perspectivePlanetId={activeArea !== "all" ? activeArea : undefined}
                 initialCaseId={initialCaseId}
-                emptyMessage="Nenhum projeto encontrado para esses filtros."
+                emptyMessage={t.salto.empty}
               />
             </div>
           </main>

@@ -3,6 +3,7 @@ import type { MissionType } from "../Planetary/data/MissionData";
 import { canonicalTechList } from "../Planetary/data/technologies";
 import { cvProfile, type CvProfile } from "./data/profile";
 import { selectCvProjects } from "./selectCvProjects";
+import { useLocale } from "@/i18n/use-locale";
 import "./CvDocument.css";
 
 interface CvDocumentProps {
@@ -22,6 +23,7 @@ const CvDocumentComponent: React.FC<CvDocumentProps> = ({
   missions,
   profile = cvProfile,
 }) => {
+  const { t } = useLocale();
   const projects = selectCvProjects(missions, profile.projectSelection);
   const updatedAt = new Intl.DateTimeFormat("pt-BR", {
     month: "long",
@@ -29,13 +31,13 @@ const CvDocumentComponent: React.FC<CvDocumentProps> = ({
   }).format(new Date());
 
   return (
-    <article className="cv-doc" aria-label={`Currículo de ${profile.name}`}>
+    <article className="cv-doc" aria-label={t.cv.dialogAria(profile.name)}>
       <section className="cv-page cv-page--one">
         <header className="cv-header">
           <img
             className="cv-photo"
             src={profile.photo}
-            alt={`Retrato de ${profile.name}`}
+            alt={t.cv.portraitAlt(profile.name)}
           />
 
           <div className="cv-identity">
@@ -65,7 +67,7 @@ const CvDocumentComponent: React.FC<CvDocumentProps> = ({
         </header>
 
         <section className="cv-section">
-          <h2 className="cv-section__title">Experiência</h2>
+          <h2 className="cv-section__title">{t.cv.sections.experience}</h2>
 
           <div className="cv-timeline">
             {profile.experience.map((experience) => (
@@ -91,7 +93,7 @@ const CvDocumentComponent: React.FC<CvDocumentProps> = ({
         </section>
 
         <section className="cv-section">
-          <h2 className="cv-section__title">Habilidades</h2>
+          <h2 className="cv-section__title">{t.cv.sections.skills}</h2>
 
           <div className="cv-skills">
             {profile.skills.map((group) => (
@@ -113,7 +115,7 @@ const CvDocumentComponent: React.FC<CvDocumentProps> = ({
 
       <section className="cv-page cv-page--two">
         <section className="cv-section">
-          <h2 className="cv-section__title">Projetos selecionados</h2>
+          <h2 className="cv-section__title">{t.cv.sections.selectedProjects}</h2>
 
           <div className="cv-projects">
             {projects.all.map((mission) => {
@@ -148,7 +150,7 @@ const CvDocumentComponent: React.FC<CvDocumentProps> = ({
         </section>
 
         <section className="cv-section">
-          <h2 className="cv-section__title">Outros projetos</h2>
+          <h2 className="cv-section__title">{t.cv.sections.otherProjects}</h2>
 
           <div className="cv-others">
             {projects.others.map((mission) => (
@@ -164,7 +166,7 @@ const CvDocumentComponent: React.FC<CvDocumentProps> = ({
 
         <div className="cv-bottom">
           <section className="cv-section cv-section--compact">
-            <h2 className="cv-section__title">Formação</h2>
+            <h2 className="cv-section__title">{t.cv.sections.education}</h2>
             <div className="cv-education">
               {profile.education.map((education) => (
                 <div className="cv-education__entry" key={education.degree}>
@@ -181,7 +183,7 @@ const CvDocumentComponent: React.FC<CvDocumentProps> = ({
           </section>
 
           <section className="cv-section cv-section--compact">
-            <h2 className="cv-section__title">Idiomas</h2>
+            <h2 className="cv-section__title">{t.cv.sections.languages}</h2>
             <div className="cv-languages">
               {profile.languages.map((language) => (
                 <p className="cv-language" key={language.name}>
@@ -194,7 +196,7 @@ const CvDocumentComponent: React.FC<CvDocumentProps> = ({
         </div>
 
         <footer className="cv-footer">
-          <span>Atualizado em {updatedAt}</span>
+          <span>{t.cv.updated(updatedAt)}</span>
           <span>2 / 2</span>
         </footer>
       </section>

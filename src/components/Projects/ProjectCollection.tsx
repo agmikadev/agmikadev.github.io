@@ -5,6 +5,7 @@ import { ProjectRow } from "./ProjectRow";
 import type { ProjectData } from "./types";
 import { useProjectView, type ProjectView } from "./ProjectViewContext";
 import { ESCAPE_LAYER, useEscapeLayer } from "@/lib/use-escape-layer";
+import { useLocale } from "@/i18n/use-locale";
 import "./ProjectCollection.css";
 
 interface ProjectCollectionProps {
@@ -33,9 +34,11 @@ export const ProjectCollection: React.FC<ProjectCollectionProps> = ({
   view,
   emptyMessage,
   loading = false,
-  loadingMessage = "SINCRONIZANDO...",
+  loadingMessage,
   className,
 }) => {
+  const { t } = useLocale();
+  const loadingText = loadingMessage ?? t.projects.syncing;
   const { view: preferredView } = useProjectView();
   const activeView = view ?? preferredView;
   const [caseState, setCaseState] = useState<ProjectData | null>(
@@ -87,7 +90,7 @@ export const ProjectCollection: React.FC<ProjectCollectionProps> = ({
   if (loading) {
     return (
       <div className={`project-collection project-collection--empty ${className ?? ""}`.trim()}>
-        <div className="project-collection__empty">{loadingMessage}</div>
+        <div className="project-collection__empty">{loadingText}</div>
       </div>
     );
   }

@@ -7,6 +7,7 @@ import { BeltNetwork, type BeltNetworkHandle } from "./BeltNetwork/BeltNetwork";
 import { ScreenAction } from "../../ui/ScreenAction";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { ESCAPE_LAYER, useEscapeLayer } from "@/lib/use-escape-layer";
+import { useLocale } from "@/i18n/use-locale";
 
 const CONFIG = {
   centerX: 50,
@@ -33,6 +34,7 @@ export const PlanetarySystem: React.FC<PlanetarySystemProps> = ({
   onOpenSalto,
 }) => {
   // --- DADOS ---
+  const { t } = useLocale();
   const physicalPlanets = PHYSICAL_PLANETS;
   const beltPlanet = BELT_PLANET;
 
@@ -243,11 +245,11 @@ export const PlanetarySystem: React.FC<PlanetarySystemProps> = ({
         {onOpenSalto && (
           <ScreenAction
             className="orbit__salto"
-            label="SALTO"
-            hint="ÍNDICE DE PROJETOS"
+            label={t.orbit.salto}
+            hint={t.orbit.saltoHint}
             onClick={onOpenSalto}
-            ariaLabel="Abrir índice de projetos (Salto)"
-            title="Abrir índice de projetos"
+            ariaLabel={t.orbit.saltoAria}
+            title={t.orbit.saltoTitle}
             icon={
               <svg
                 width="15" height="15" viewBox="0 0 24 24" fill="none"
@@ -297,7 +299,7 @@ export const PlanetarySystem: React.FC<PlanetarySystemProps> = ({
         <path
           tabIndex={0}
           role="button"
-          aria-label={`Abrir ${beltPlanet.area} (${beltPlanet.name})`}
+          aria-label={t.orbit.openBeltAria(beltPlanet.area, beltPlanet.name)}
           onKeyDown={(e) => {
             if (e.key !== "Enter" && e.key !== " ") return;
             e.preventDefault();
@@ -326,7 +328,7 @@ export const PlanetarySystem: React.FC<PlanetarySystemProps> = ({
               role="button"
               tabIndex={0}
               data-planet-id={p.id}
-              aria-label={`Abrir área ${p.area}`}
+              aria-label={t.orbit.openAreaAria(p.area)}
               onKeyDown={(e) => {
                 if (e.key !== "Enter" && e.key !== " ") return;
                 e.preventDefault();
@@ -364,9 +366,9 @@ export const PlanetarySystem: React.FC<PlanetarySystemProps> = ({
           <div className="orbit__sun" />
 
           <div className="orbit__caption" aria-hidden="true">
-            <span><strong>ÁREAS</strong> Design · Front-end · Back-end · Dados · Infra</span>
+            <span><strong>{t.orbit.captionAreasLabel}</strong> {t.orbit.captionAreas}</span>
             <span className="orbit__caption-sep">/</span>
-            <span><strong>CINTURÃO</strong> IA &amp; Agentic</span>
+            <span><strong>{t.orbit.captionBeltLabel}</strong> {t.orbit.captionBelt}</span>
           </div>
         </>
       )}

@@ -3,6 +3,7 @@ import type { PlanetTool } from "../../data/PlanetaryData";
 import { canonicalTech, canonicalTechList } from "../../data/technologies";
 import { MISSION_ARCHIVE } from "../../data/MissionData";
 import { useSaltoNavigation } from "../../../Salto/SaltoNavigationContext";
+import { useLocale } from "@/i18n/use-locale";
 import "./PlanetCore.css";
 
 interface PlanetCoreProps {
@@ -25,21 +26,6 @@ type CoreBucketId =
   | "evaluation"
   | "skill"
   | "other";
-
-const BUCKET_LABELS: Record<CoreBucketId, string> = {
-  stack: "STACK",
-  interface: "INTERFACE",
-  data: "DADOS",
-  platform: "PLATAFORMA",
-  quality: "QUALIDADE",
-  ai: "IA",
-  llm: "MODELOS",
-  orchestration: "ORQUESTRAÇÃO",
-  mcp: "PROTOCOLOS",
-  evaluation: "AVALIAÇÃO",
-  skill: "SKILLS",
-  other: "OUTROS",
-};
 
 const BUCKET_ORDER: CoreBucketId[] = [
   "stack",
@@ -118,7 +104,10 @@ interface CoreGroup {
   tools: CoreTool[];
 }
 
-const buildGroups = (tools: PlanetTool[]): CoreGroup[] => {
+const buildGroups = (
+  tools: PlanetTool[],
+  labels: Record<CoreBucketId, string>,
+): CoreGroup[] => {
   const groups = new Map<CoreBucketId, CoreTool[]>();
   const seen = new Set<string>();
 
@@ -142,7 +131,7 @@ const buildGroups = (tools: PlanetTool[]): CoreGroup[] => {
 
   return BUCKET_ORDER.flatMap((id) => {
     const entries = groups.get(id);
-    return entries ? [{ id, label: BUCKET_LABELS[id], tools: entries }] : [];
+    return entries ? [{ id, label: labels[id], tools: entries }] : [];
   });
 };
 
@@ -157,9 +146,10 @@ export const PlanetCore: React.FC<PlanetCoreProps> = ({
   hasAI = false,
 }) => {
   const navigation = useSaltoNavigation();
+  const { t } = useLocale();
   const [expanded, setExpanded] = useState(false);
   const groupsRef = useRef<HTMLDivElement>(null);
-  const groups = useMemo(() => buildGroups(tools), [tools]);
+  const groups = useMemo(() => buildGroups(tools, t.planetCore.buckets), [tools, t]);
   const uniqueCount = useMemo(
     () => groups.reduce((total, group) => total + group.tools.length, 0),
     [groups],
@@ -181,10 +171,10 @@ export const PlanetCore: React.FC<PlanetCoreProps> = ({
   return (
     <section
       className={`planet-core ${expanded ? "planet-core--expanded" : ""}`}
-      aria-label={`Stack do setor ${codename}`}
+      aria-label={t.planetCore.aria(codename)}
     >
       <header className="planet-core__header">
-        <span className="planet-core__label">CORE // {codename}</span>
+        <span className="planet-core__label">{t.planetCore.label(codename)}</span>
         <span className="planet-core__count">{uniqueCount}</span>
       </header>
 
@@ -200,8 +190,8 @@ export const PlanetCore: React.FC<PlanetCoreProps> = ({
                     type="button"
                     className="planet-core__tool planet-core__tool--button"
                     onClick={() => navigation.openSalto(tool.canonical!)}
-                    aria-label={`Ver projetos com ${tool.name}`}
-                    title={`Ver projetos com ${tool.name}`}
+                    aria-label={t.planetCore.seeProjectsWith(tool.name)}
+                    title={t.planetCore.seeProjectsWith(tool.name)}
                   >
                     {tool.name}
                   </button>
@@ -223,8 +213,8 @@ export const PlanetCore: React.FC<PlanetCoreProps> = ({
 
       <footer className="planet-core__footer">
         <div className="planet-core__meta">
-          {statsCount > 0 && <span>{statsCount} COMPETÊNCIAS</span>}
-          {hasAI && <span className="planet-core__signal">IA INTEGRADA</span>}
+          {statsCount > 0 && <span>{t.planetCore.skills(statsCount)}</span>}
+          {hasAI && <span className="planet-core__signal">{t.planetCore.aiIntegrated}</span>}
         </div>
 
         {hasMoreGroups && (
@@ -235,7 +225,7 @@ export const PlanetCore: React.FC<PlanetCoreProps> = ({
             aria-expanded={expanded}
             aria-controls="planet-core-groups"
           >
-            {expanded ? "RECOLHER" : `VER TUDO (+${hiddenGroups})`}
+            {expanded ? t.planetCore.collapse : t.planetCore.showAll(hiddenGroups)}
           </button>
         )}
       </footer>

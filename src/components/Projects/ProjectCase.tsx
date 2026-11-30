@@ -3,6 +3,7 @@ import { canonicalTechList } from "../Planetary/data/technologies";
 import { resolveMissionPerspective } from "../Planetary/data/perspectives";
 import { ExternalLinkIcon } from "../ui/ExternalLinkIcon";
 import { useSaltoNavigation } from "../Salto/SaltoNavigationContext";
+import { useLocale } from "@/i18n/use-locale";
 import type { ProjectData } from "./types";
 import "./ProjectCase.css";
 
@@ -41,6 +42,7 @@ export const ProjectCase: React.FC<ProjectCaseProps> = ({
 }) => {
   const backRef = useRef<HTMLButtonElement>(null);
   const navigation = useSaltoNavigation();
+  const { t } = useLocale();
   const perspective = resolveMissionPerspective(mission, perspectivePlanetId);
   const role = perspective?.role ?? mission.role;
   const summary = perspective?.summary ?? mission.summary;
@@ -77,7 +79,7 @@ export const ProjectCase: React.FC<ProjectCaseProps> = ({
         type="button"
         className="project-case__tag project-case__tag--button"
         onClick={() => handleTechClick(technology)}
-        aria-label={`Filtrar projetos com ${technology}`}
+        aria-label={t.projects.filterByTech(technology)}
       >
         {technology}
       </button>
@@ -92,10 +94,10 @@ export const ProjectCase: React.FC<ProjectCaseProps> = ({
           type="button"
           className="project-case__back"
           onClick={onClose}
-          aria-label="Voltar aos projetos"
+          aria-label={t.projects.backToProjectsAria}
         >
           {BACK_ICON}
-          <span>PROJETOS</span>
+          <span>{t.projects.backToProjects}</span>
         </button>
 
         <div className="project-case__topmeta">
@@ -108,7 +110,7 @@ export const ProjectCase: React.FC<ProjectCaseProps> = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 className="project-case__link"
-                aria-label={`${link.label} (abre em nova aba)`}
+                aria-label={t.projects.newTabAria(link.label)}
               >
                 {link.label}
                 <ExternalLinkIcon />
@@ -121,7 +123,7 @@ export const ProjectCase: React.FC<ProjectCaseProps> = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 className="project-case__link"
-                aria-label={`${link.label} (abre em nova aba)`}
+                aria-label={t.projects.newTabAria(link.label)}
               >
                 {link.label}
                 <ExternalLinkIcon />
@@ -147,7 +149,7 @@ export const ProjectCase: React.FC<ProjectCaseProps> = ({
           <img
             className="project-case__image"
             src={mission.imageUrl}
-            alt={`Interface do projeto ${mission.title}`}
+            alt={t.projects.imageAlt(mission.title)}
             decoding="async"
           />
         </div>
@@ -156,9 +158,9 @@ export const ProjectCase: React.FC<ProjectCaseProps> = ({
       {mission.architecture && (
         <section
           className="project-case__section project-case__architecture"
-          aria-label="Arquitetura"
+          aria-label={t.projects.architecture}
         >
-          <h3 className="project-case__label">ARQUITETURA</h3>
+          <h3 className="project-case__label">{t.projects.architecture}</h3>
           <ol className="project-case__flow">
             {mission.architecture.map((node) => (
               <li key={node} className="project-case__flow-node">
@@ -171,7 +173,7 @@ export const ProjectCase: React.FC<ProjectCaseProps> = ({
 
       <div className="project-case__grid">
         <section className="project-case__section">
-          <h3 className="project-case__label">O QUE FOI FEITO</h3>
+          <h3 className="project-case__label">{t.projects.built}</h3>
           <ul className="project-case__highlights">
             {highlights.map((highlight, index) => (
               <li key={index}>{highlight}</li>
@@ -180,27 +182,27 @@ export const ProjectCase: React.FC<ProjectCaseProps> = ({
         </section>
 
         <section className="project-case__section">
-          <h3 className="project-case__label">DESAFIO</h3>
+          <h3 className="project-case__label">{t.projects.challenge}</h3>
           <p className="project-case__text">{challenges}</p>
         </section>
 
         <section className="project-case__section">
-          <h3 className="project-case__label">IMPACTO</h3>
+          <h3 className="project-case__label">{t.projects.impact}</h3>
           <p className="project-case__text">{impact}</p>
         </section>
 
         {mission.decisions && (
           <section className="project-case__section project-case__decisions">
-            <h3 className="project-case__label">DECISÕES &amp; TRADE-OFFS</h3>
+            <h3 className="project-case__label">{t.projects.decisions}</h3>
             <dl className="project-case__decision-list">
               {mission.decisions.map((decision) => (
                 <div key={decision.decision} className="project-case__decision">
                   <dt>{decision.decision}</dt>
                   <dd>
-                    <strong>Por quê:</strong> {decision.why}
+                    <strong>{t.projects.why}</strong> {decision.why}
                   </dd>
                   <dd>
-                    <strong>Custo:</strong> {decision.tradeoff}
+                    <strong>{t.projects.cost}</strong> {decision.tradeoff}
                   </dd>
                 </div>
               ))}
@@ -219,7 +221,7 @@ export const ProjectCase: React.FC<ProjectCaseProps> = ({
       </div>
 
       <section className="project-case__section project-case__stack">
-        <h3 className="project-case__label">STACK COMPLETA</h3>
+        <h3 className="project-case__label">{t.projects.fullStack}</h3>
         <div className="project-case__tags">{technologies.map(renderTech)}</div>
       </section>
     </section>

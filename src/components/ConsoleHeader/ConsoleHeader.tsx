@@ -1,5 +1,6 @@
 import React from "react";
 import { TerminalText } from "./TerminalText";
+import { useLocale } from "@/i18n/use-locale";
 import "./ConsoleHeader.css";
 
 interface ConsoleHeaderProps {
@@ -15,7 +16,8 @@ export const ConsoleHeader: React.FC<ConsoleHeaderProps> = ({
   speed = 10,
   command,
 }) => {
-  const terminalCommand = command || "❯ órbita --status=online";
+  const { t } = useLocale();
+  const terminalCommand = command || t.console.cliDefault;
 
   return (
     <header className="console__header">

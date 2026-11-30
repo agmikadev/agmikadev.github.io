@@ -3,6 +3,7 @@ import { type PlanetModel } from "../../../data/PlanetaryData";
 import { BELT_TOOLS, type BeltTool } from "../../../data/BeltData";
 import { Card } from "../../CardVariants";
 import { getSkillColor } from "@/lib/ui-constants";
+import { useLocale } from "@/i18n/use-locale";
 import { AlternativeTag } from "../shared/AlternativeTag";
 import "./AnalyticsTab.css";
 
@@ -10,17 +11,6 @@ interface AnalyticsTabProps {
   planet?: PlanetModel;
   variant?: "planet" | "belt";
 }
-
-const categoryLabels: Record<BeltTool["category"], string> = {
-  llm: "LLM",
-  "agent-framework": "AGENT FRAMEWORK",
-  orchestration: "ORCHESTRATION",
-  evaluation: "EVALUATION",
-  rag: "RAG",
-  mcp: "MCP",
-  "prompt-engineering": "PROMPT ENGINEERING",
-  vision: "VISION & OCR",
-};
 
 const categoryOrder: BeltTool["category"][] = [
   "llm",
@@ -34,6 +24,7 @@ const categoryOrder: BeltTool["category"][] = [
 ];
 
 export const AnalyticsTab: React.FC<AnalyticsTabProps> = ({ planet, variant = "planet" }) => {
+  const { t } = useLocale();
   const isBelt = variant === "belt";
 
   if (isBelt) {
@@ -49,8 +40,8 @@ export const AnalyticsTab: React.FC<AnalyticsTabProps> = ({ planet, variant = "p
   return (
   <>
     <div className="analytics-main-header belt-analytics-header">
-    <span className="header-label">Cobertura de IA &amp; Agentic</span>
-    <span className="header-value header-value-accent">STATUS: ATIVA</span>
+    <span className="header-label">{t.analytics.beltCoverage}</span>
+    <span className="header-value header-value-accent">{t.analytics.beltStatus}</span>
     </div>
     <Card variant="dark" className="analytics-wrapper belt-analytics">
     <div className="analytics-container">
@@ -61,7 +52,7 @@ export const AnalyticsTab: React.FC<AnalyticsTabProps> = ({ planet, variant = "p
 
     return (
     <div key={category} className="belt-category-group">
-    <h3 className="belt-category-header">{categoryLabels[category]}</h3>
+    <h3 className="belt-category-header">{t.analytics.categories[category]}</h3>
     {tools.map((tool) => {
     const color = getSkillColor(tool.proficiency);
     return (
@@ -88,7 +79,7 @@ export const AnalyticsTab: React.FC<AnalyticsTabProps> = ({ planet, variant = "p
     <div className="analytics-alternatives">
     <span className="alternatives-icon">▸</span>
     <span className="alternatives-prefix">
-      {" "}Ferramentas Mapeadas (prontas para estudo):{" "}
+      {t.analytics.mappedTools}
     </span>
     <div className="alternatives-tags">
     {tool.relatedTechnologies.map((tech, idx) => (
@@ -116,8 +107,8 @@ export const AnalyticsTab: React.FC<AnalyticsTabProps> = ({ planet, variant = "p
   return (
   <>
     <div className="analytics-main-header">
-    <span className="header-label">Competências por área</span>
-    <span className="header-value header-value-accent">STATUS: ATUALIZADO</span>
+    <span className="header-label">{t.analytics.planetCoverage}</span>
+    <span className="header-value header-value-accent">{t.analytics.planetStatus}</span>
     </div>
     <Card variant="dark" className="analytics-wrapper">
     <div className="analytics-container">
@@ -150,7 +141,7 @@ export const AnalyticsTab: React.FC<AnalyticsTabProps> = ({ planet, variant = "p
     <div className="analytics-alternatives">
     <span className="alternatives-icon">▸</span>
     <span className="alternatives-prefix">
-      {" "}Ferramentas Mapeadas (prontas para estudo):{" "}
+      {t.analytics.mappedTools}
     </span>
     <div className="alternatives-tags">
     {stat.alternatives.map((alt, altIndex) => (
