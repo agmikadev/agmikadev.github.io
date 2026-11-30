@@ -1,8 +1,8 @@
 export const NO_MISSIONS_ERROR = "[ERRO]: Nenhuma missão registrada nos arquivos.";
 
 export const getSkillColor = (value: number): string => {
-  if (value >= 90) return "#00f0ff";
-  if (value >= 75) return "#00ff73";
-  if (value >= 50) return "#ffae00";
-  return "#ff3366";
+  if (value >= 90) return "hsl(var(--skill-tier-1))";
+  if (value >= 75) return "hsl(var(--skill-tier-2))";
+  if (value >= 50) return "hsl(var(--skill-tier-3))";
+  return "hsl(var(--skill-tier-4))";
 };

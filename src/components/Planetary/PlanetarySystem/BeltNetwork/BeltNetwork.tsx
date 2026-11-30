@@ -1,4 +1,5 @@
 import React, { useImperativeHandle, useRef } from "react";
+import { readHslToken } from "@/lib/color-tokens";
 import "./BeltNetwork.css";
 
 export interface BeltNetworkHandle {
@@ -13,7 +14,14 @@ interface BeltNetworkProps {
 }
 
 export const BeltNetwork = React.forwardRef<BeltNetworkHandle, BeltNetworkProps>(
-  function BeltNetwork({ planetIds, isHovered, beltColor = "#a9fc03" }, ref) {
+  function BeltNetwork(
+    {
+      planetIds,
+      isHovered,
+      beltColor = readHslToken("--color-ai", 1, "#a9fc03"),
+    },
+    ref,
+  ) {
     const lineRefs = useRef<(SVGLineElement | null)[]>([]);
     const nodeRefs = useRef<(SVGCircleElement | null)[]>([]);
 

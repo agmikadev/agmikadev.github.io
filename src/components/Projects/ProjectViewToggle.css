@@ -6,7 +6,7 @@
   gap: 0;
   flex-shrink: 0;
   padding: var(--space-1);
-  background: rgba(0, 0, 0, 0.32);
+  background: hsl(var(--ink) / 32%);
   border: var(--border-width) solid hsl(var(--primary) / 15%);
   border-radius: var(--radius-full);
 }

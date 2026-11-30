@@ -5,7 +5,7 @@
   gap: var(--space-2);
   padding: var(--space-2) var(--space-3);
 
-  background: rgba(3, 3, 5, 0.78);
+  background: hsl(var(--surface-void) / 78%);
   border: var(--border-width) solid hsl(var(--primary) / 50%);
   border-radius: var(--radius-full);
   color: hsl(var(--primary));

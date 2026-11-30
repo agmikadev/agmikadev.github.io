@@ -275,7 +275,10 @@ export const PlanetarySystem: React.FC<PlanetarySystemProps> = ({
               rx={`${radius}%`}
               ry={`${radius}%`}
               fill="none"
-              stroke={isHovered ? p.color : "rgba(255, 255, 255, 0.08)"}
+              stroke={isHovered ? p.color : undefined}
+              style={{
+                stroke: isHovered ? p.color : "hsl(var(--hairline) / 8%)",
+              }}
               strokeWidth={isHovered ? 2 : 1}
               strokeOpacity={isHovered ? 1 : 0.5}
               className="orbit__ellipse"

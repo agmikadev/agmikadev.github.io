@@ -48,6 +48,25 @@
     /* AI neon green (S.O.N.D.A. belt) */
     --hud-glow: 73 98% 50%;
 
+    /* Semantic surfaces and accents (component literals) */
+    --color-ai: 80 98% 50%; /* #a9fc03 — exact belt accent */
+    --ink: 0 0% 0%;
+    --hairline: 0 0% 100%;
+    --surface-void: 240 25% 2%;
+    --surface-overlay: 240 23% 3%;
+    --surface-midnight: 240 25% 3%;
+    --surface-deep: 240 30% 4%;
+    --surface-panel: 240 28% 5%;
+    --surface-night: 240 33% 6%;
+    --surface-glow: 52.2 96% 70%;
+    --sun-core: 52.47 100% 50%;
+
+    /* Skill proficiency tiers (exact getSkillColor values) */
+    --skill-tier-1: 183.53 100% 50%;
+    --skill-tier-2: 147.06 100% 50%;
+    --skill-tier-3: 40.94 100% 50%;
+    --skill-tier-4: 345 100% 60%;
+
     /* Purple accent */
     --hud-accent-purple: 291 49% 56%;
 

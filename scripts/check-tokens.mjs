@@ -10,6 +10,14 @@ const IGNORED_FILES = new Set([
   "src/styles/globals.css",
 ]);
 
+const COLOUR_IGNORED_FILES = new Set([
+  "src/styles/tokens.css",
+  "src/styles/globals.css",
+  "src/components/Cv/CvDocument.css",
+]);
+
+const RAW_COLOUR = /#[0-9a-fA-F]{3,8}\b|rgba?\(/;
+
 const LAYOUT_PROPERTIES = new Set([
   "width",
   "height",
@@ -46,12 +54,27 @@ function walk(dir) {
 }
 
 const violations = [];
+const colourViolations = [];
 
 for (const file of walk(stylesRoot)) {
   const relativePath = relative(root, file).replaceAll("\\", "/");
-  if (IGNORED_FILES.has(relativePath)) continue;
 
   const lines = readFileSync(file, "utf8").split(/\r?\n/);
+
+  if (!COLOUR_IGNORED_FILES.has(relativePath)) {
+    lines.forEach((line, index) => {
+      if (RAW_COLOUR.test(line)) {
+        colourViolations.push({
+          file: relativePath,
+          line: index + 1,
+          value: line.trim(),
+        });
+      }
+    });
+  }
+
+  if (IGNORED_FILES.has(relativePath)) continue;
+
   lines.forEach((line, index) => {
     const match = line.match(/^\s*([a-z-]+)\s*:\s*(.+?);\s*$/i);
     if (!match) return;
@@ -70,19 +93,37 @@ for (const file of walk(stylesRoot)) {
   });
 }
 
-if (violations.length === 0) {
+if (violations.length === 0 && colourViolations.length === 0) {
   console.log("Design token check passed.");
   process.exit(0);
 }
 
-console.error(`Design token check failed: ${violations.length} raw layout value(s).`);
-for (const violation of violations.slice(0, 80)) {
+if (colourViolations.length > 0) {
   console.error(
-    `  ${violation.file}:${violation.line} ${violation.property}: ${violation.value}`,
+    `Design token check failed: ${colourViolations.length} raw colour literal(s).`,
+  );
+  for (const violation of colourViolations.slice(0, 80)) {
+    console.error(`  ${violation.file}:${violation.line} ${violation.value}`);
+  }
+  if (colourViolations.length > 80) {
+    console.error(`  ...and ${colourViolations.length - 80} more.`);
+  }
+  console.error(
+    "Use an HSL token from src/styles/tokens.css (e.g. hsl(var(--hairline) / 8%)).",
   );
 }
-if (violations.length > 80) {
-  console.error(`  ...and ${violations.length - 80} more.`);
+
+if (violations.length > 0) {
+  console.error(`Design token check failed: ${violations.length} raw layout value(s).`);
+  for (const violation of violations.slice(0, 80)) {
+    console.error(
+      `  ${violation.file}:${violation.line} ${violation.property}: ${violation.value}`,
+    );
+  }
+  if (violations.length > 80) {
+    console.error(`  ...and ${violations.length - 80} more.`);
+  }
+  console.error("Use a token from src/styles/tokens.css (or add a semantic token).");
 }
-console.error("Use a token from src/styles/tokens.css (or add a semantic token).");
+
 process.exit(1);

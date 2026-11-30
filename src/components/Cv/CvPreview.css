@@ -9,7 +9,7 @@
   z-index: var(--z-overlay);
   display: flex;
   flex-direction: column;
-  background: rgba(5, 5, 8, 0.94);
+  background: hsl(var(--surface-overlay) / 94%);
 }
 
 .cv-overlay__toolbar {
@@ -21,7 +21,7 @@
   flex-shrink: 0;
   padding: var(--space-3) var(--space-5);
   border-bottom: var(--border-width) solid hsl(var(--primary) / 18%);
-  background: rgba(3, 3, 5, 0.96);
+  background: hsl(var(--surface-void) / 96%);
 }
 
 .cv-overlay__title {
@@ -98,7 +98,7 @@
 
 .cv-overlay__pages .cv-page {
   flex-shrink: 0;
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 24px 70px hsl(var(--ink) / 55%);
 }
 
 @media screen and (max-width: 60rem) {
@@ -134,7 +134,7 @@
   .cv-overlay {
     position: static;
     display: block;
-    background: #fff;
+    background: hsl(var(--hairline));
     overflow: visible;
   }
 

@@ -111,4 +111,20 @@ updated as each plan finished.
     made the "shadcn scope" line list a component that no longer exists; it now
     reads `Input`, `ToggleGroup` (a factual correction consistent with plan 019).
 
+## Plan 024 (colour tokens)
+
+16. **`--color-ai` is not an alias of `--hud-glow` (plan error).** The plan
+    asserts `--hud-glow: 73 98% 50%` is "the same green" as `#a9fc03`. It is not:
+    `#a9fc03` is `hsl(80 98% 50%)`, while `--hud-glow` renders `#c6fc03`.
+    Aliasing would have shifted every AI accent and the belt colour, so
+    `--color-ai` is defined with the exact `80 98% 50%` value instead.
+17. **The two TS fallback literals are intentional.** `BeltNetwork`'s default
+    prop and `Planet3D`'s `AI_COLOR_FALLBACK` keep `"#a9fc03"` as the fallback
+    the plan itself asks for when the CSS token cannot be read (SSR/tests).
+    Everything else in `src/**.{ts,tsx}` uses tokens or planet data.
+18. **Colour conversion rounding.** Surface triplets use the nearest whole
+    percentage (`#030305` → `240 25% 2%`); snapshots and the full suite stayed
+    unchanged, so no exact-decimals correction was needed.
+
+
 

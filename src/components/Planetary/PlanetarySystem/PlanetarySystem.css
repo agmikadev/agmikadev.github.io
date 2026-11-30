@@ -76,7 +76,7 @@
   width: var(--orbit-sun-size);
   height: var(--orbit-sun-size);
 
-  background: radial-gradient(circle, #fff 0%, #ffdf00 60%);
+  background: radial-gradient(circle, hsl(var(--hairline)) 0%, hsl(var(--sun-core)) 60%);
   border-radius: 50%;
   box-shadow: var(--glow-xl);
   z-index: var(--z-orbit-sun);
@@ -94,7 +94,7 @@
    LABELS
    ========================================= */
 .orbit__label {
-  background-color: rgba(0, 0, 0, 0.85);
+  background-color: hsl(var(--ink) / 85%);
   border: var(--border-width) solid var(--p-color, hsl(var(--primary)));
   color: var(--p-color, hsl(var(--primary)));
   padding: var(--space-1) var(--space-3);
@@ -119,7 +119,7 @@
   align-items: center;
   gap: 1px;
   padding: var(--space-1) var(--space-2);
-  background: rgba(3, 3, 5, 0.82);
+  background: hsl(var(--surface-void) / 82%);
   border-color: hsl(var(--primary) / 10%);
   box-shadow: none;
   white-space: nowrap;
@@ -148,7 +148,7 @@
   font-size: calc(var(--text-micro) * 0.82);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.42);
+  color: hsl(var(--hairline) / 42%);
 }
 
 .orbit__label--tooltip {
@@ -194,10 +194,10 @@
   align-items: center;
   gap: var(--space-2);
   padding: 4px 10px;
-  border: var(--border-width) solid rgba(255, 255, 255, 0.06);
+  border: var(--border-width) solid hsl(var(--hairline) / 6%);
   border-radius: var(--radius-full);
-  background: rgba(0, 0, 0, 0.38);
-  color: rgba(255, 255, 255, 0.42);
+  background: hsl(var(--ink) / 38%);
+  color: hsl(var(--hairline) / 42%);
   font-family: var(--font-mono);
   font-size: var(--text-micro);
   letter-spacing: 0.04em;

@@ -80,7 +80,7 @@
 .progress-track {
   width: 100%;
   height: var(--progress-height);
-  background: rgba(255, 255, 255, 0.05);
+  background: hsl(var(--hairline) / 5%);
   border-radius: var(--radius-xs);
 }
 
@@ -136,7 +136,7 @@
   align-items: center;
   justify-content: center;
   padding: var(--space-1) var(--space-2);
-  background: rgba(255, 255, 255, 0.03);
+  background: hsl(var(--hairline) / 3%);
   border: 1px solid hsl(var(--primary) / 12%);
   border-radius: var(--radius-sm);
   color: hsl(var(--primary) / 80%);

@@ -13,7 +13,7 @@
   gap: var(--space-3);
   padding: var(--space-5) var(--space-4);
 
-  background: rgba(10, 10, 20, 0.62);
+  background: hsl(var(--surface-night) / 62%);
   backdrop-filter: blur(var(--blur-md));
   border: var(--hud-border-yellow);
   border-radius: var(--radius-signature);
@@ -49,7 +49,7 @@
 .avatar-placeholder {
   width: 100%;
   height: 100%;
-  background: rgba(255, 255, 255, 0.03);
+  background: hsl(var(--hairline) / 3%);
 
   border-radius: 50%;
   overflow: hidden;
@@ -126,7 +126,7 @@ SOCIALS
   width: var(--icon-lg);
   height: var(--icon-lg);
 
-  background: rgba(255, 255, 255, 0.05);
+  background: hsl(var(--hairline) / 5%);
   border: var(--border-width) solid hsl(var(--primary) / 20%);
   border-radius: 50%;
 
@@ -159,7 +159,7 @@ SOCIALS
 }
 
 .social-icon-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: hsl(var(--hairline) / 10%);
   border-color: hsl(var(--primary));
   color: hsl(var(--hud-text-primary));
   transform: translateY(-2px);
@@ -175,7 +175,7 @@ SOCIALS
   flex-direction: column;
   gap: var(--space-3);
   padding: var(--space-3);
-  background: rgba(0, 0, 0, 0.2);
+  background: hsl(var(--ink) / 20%);
   border: var(--border-width) solid hsl(var(--primary) / 20%);
   border-top: var(--border-width) solid hsl(var(--primary) / 30%);
   border-radius: var(--radius-md);

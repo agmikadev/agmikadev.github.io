@@ -4,12 +4,13 @@ import { OrbitControls, Environment, Lightformer } from "@react-three/drei";
 import * as THREE from "three";
 import { type PlanetModel } from "../../data/PlanetaryData";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
+import { readHslToken } from "@/lib/color-tokens";
 
 interface Planet3DProps {
   planet: PlanetModel;
 }
 
-const AI_COLOR = "#a9fc03";
+const AI_COLOR_FALLBACK = "#a9fc03";
 
 // --- Neural Network Mesh (AI Belt) ---
 const NeuralMesh: React.FC<{ color: string; paused: boolean }> = ({ color, paused }) => {
@@ -167,15 +168,18 @@ const PlanetMesh: React.FC<{ planet: PlanetModel; paused: boolean }> = ({ planet
 
   const baseRadius = 1.5;
 
-  const scannerMaterial = useMemo(() => new THREE.MeshStandardMaterial({
-    color: AI_COLOR,
-    emissive: AI_COLOR,
-    emissiveIntensity: 1.2,
-    wireframe: true,
-    metalness: 1,
-    roughness: 0,
-    side: THREE.DoubleSide,
-  }), []);
+  const scannerMaterial = useMemo(() => {
+    const aiColor = readHslToken("--color-ai", 1, AI_COLOR_FALLBACK);
+    return new THREE.MeshStandardMaterial({
+      color: aiColor,
+      emissive: aiColor,
+      emissiveIntensity: 1.2,
+      wireframe: true,
+      metalness: 1,
+      roughness: 0,
+      side: THREE.DoubleSide,
+    });
+  }, []);
 
   useEffect(() => () => scannerMaterial.dispose(), [scannerMaterial]);
 
@@ -209,7 +213,7 @@ const PlanetMesh: React.FC<{ planet: PlanetModel; paused: boolean }> = ({ planet
           roughness={isWireframeVariant ? 0 : 0.2}
           metalness={isWireframeVariant ? 1 : 0.6}
           wireframe={isWireframeVariant}
-          emissive={isWireframeVariant ? planet.color : "#000000"}
+          emissive={isWireframeVariant ? planet.color : undefined}
           emissiveIntensity={isWireframeVariant ? 0.5 : 0}
         />
       </mesh>

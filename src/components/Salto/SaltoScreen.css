@@ -6,7 +6,7 @@
   min-height: 0;
   background:
     radial-gradient(circle at 80% 0%, hsl(var(--primary) / 5%), transparent 40%),
-    rgba(6, 6, 10, 0.55);
+    hsl(var(--surface-midnight) / 55%);
   overflow: hidden;
 }
 
@@ -125,7 +125,7 @@
   width: 100%;
   margin-top: var(--space-2);
   padding: var(--space-2) var(--space-3);
-  background: rgba(255, 255, 255, 0.03);
+  background: hsl(var(--hairline) / 3%);
   border: var(--border-width) solid hsl(var(--primary) / 18%);
   border-radius: var(--radius-md);
   color: hsl(var(--hud-text-primary));
@@ -148,7 +148,7 @@
   overflow-y: auto;
   padding: var(--space-4) var(--space-4) var(--space-6);
   border-right: var(--border-width) solid hsl(var(--primary) / 10%);
-  background: rgba(0, 0, 0, 0.18);
+  background: hsl(var(--ink) / 18%);
   /* Both SALTO panes are raster-bound while scrolling on integrated GPUs
      (the tech index measured ~11 fps without this hint). */
   will-change: scroll-position;
@@ -314,7 +314,7 @@
 
 .salto__list::-webkit-scrollbar {
   width: var(--scrollbar-width);
-  background: rgba(0, 0, 0, 0.4);
+  background: hsl(var(--ink) / 40%);
 }
 
 .salto__list::-webkit-scrollbar-thumb {

@@ -33,7 +33,7 @@
   background: radial-gradient(
     ellipse at 50% 50%,
     transparent 50%,
-    rgba(0, 0, 0, 0.4) 100%
+    hsl(var(--ink) / 40%) 100%
   );
   pointer-events: none;
   z-index: 0;

@@ -80,8 +80,8 @@
     mask-image: linear-gradient(
       to bottom,
       transparent 0,
-      #000 var(--space-4),
-      #000 100%
+      hsl(var(--ink)) var(--space-4),
+      hsl(var(--ink)) 100%
     );
   }
 }
