@@ -5,14 +5,14 @@
 See: .planning/PROJECT.md (updated 2026-05-17)
 
 **Core value:** Visually demonstrate full-stack development proficiency — including cutting-edge agentic/AI skills — in a way that impresses both technical peers and hiring managers.
-**Current focus:** Phase 4 — Polish & Accessibility (Complete); next Phase 5
+**Current focus:** Phase 6 — Projects-First Content & D1 (Complete); Phase 5 production readiness open; improvement plans in `plans/`
 
 ## Current Position
 
-Phase: 4 (Polish & Accessibility)
-Plan: 5 of 5 in current phase
-Status: Completed phase 04 — keyboard navigation with focus restoration, reduced motion, orbit/HUD transitions and onboarding Escape
-Last activity: 2026-11-08 — Phase 4: accessibility polish + Playwright keyboard/motion tests
+Phase: 6 (Projects-First Content & D1)
+Plan: Phase 6 complete; Phase 5 (production readiness) open
+Status: Phase 6 delivered the projects-first content refresh and the D1 layer; improvement plans tracked in `plans/`
+Last activity: 2026-11-30 — applied the advisor improvement plans
 
 Progress: [██████████████░] 83%
 

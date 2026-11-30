@@ -37,8 +37,8 @@ This project uses the Get Shit Done (GSD) workflow. All work must follow these r
 
 ## Current State
 
-**Active Phase:** Phase 4 complete — Polish & Accessibility
-**Next:** Phase 5 production readiness (error boundary, SEO, bundle code-splitting)
+**Active Phase:** Phase 6 complete (Projects-First Content & D1); Phase 5 (production readiness) open; improvement plans in `plans/`
+**Next:** Phase 5 remaining production readiness work (SEO) — see `plans/` for the current improvement backlog
 
 **Key Files:**
 - `.planning/ROADMAP.md` — Phase structure and success criteria
@@ -56,9 +56,9 @@ This project uses the Get Shit Done (GSD) workflow. All work must follow these r
 - **Data:** Static TypeScript archive is the source of truth and fallback; Cloudflare D1 serves the same content at runtime
 - **D1:** Public read-only content API + anonymous session counter; no public writes to project data
 - **Three.js:** Pinned to 0.182.0 (do not upgrade without checking R3F/drei compatibility)
-- **React 19:** Required for @react-three/fiber v9 and postprocessing v3
+- **React 19:** Required for @react-three/fiber v9
 - **Design tokens:** `src/styles/tokens.css` is the source of truth; `npm run check:tokens` blocks raw layout dimensions
-- **Quality gates:** `lint`, `lint:css`, `check:tokens` run in CI before build; `npm run test:visual` covers layout (1440/1280/1024/768), keyboard/focus, reduced motion and SALTO pixel snapshots locally
+- **Quality gates:** `.github/workflows/ci.yml` runs `lint`, `lint:css`, `check:tokens`, `check:techs`, `typecheck`, the Worker typecheck, `d1:seed:check` and the Vitest suite, then the Playwright e2e suite (minus the OS-sensitive `@pixel` snapshots) against the production build; `npm run test:visual` covers layout (1440/1280/1024/768), keyboard/focus, reduced motion and SALTO pixel snapshots locally
 - **Keyboard contract:** belt and planets are buttons; keyboard-opened HUD focuses `← SISTEMA`; closing restores focus after the orbit remounts; Escape closes HUD and SALTO
 - **External links:** any link that opens another site uses `ExternalLinkIcon` and an `aria-label` ending in “(abre em nova aba)”; mailto links do not get the arrow
 - **Reduced motion:** `usePrefersReducedMotion` stops the orbit loop and 3D animation; CSS transitions are disabled
@@ -80,12 +80,13 @@ src/
 │   │   └── UI/                # Tabs, Card primitives, symbols
 │   ├── SideStrip/             # Console sidebar: profile, stack, CV trigger, visits
 │   ├── Onboarding/            # First-visit card
-│   └── styles/                # tokens.css, globals.css, ConsoleShell.css, Console.css
+│   └── styles/                # ConsoleShell.css, Console.css
 ├── curriculo/                 # Reference: latest CV PDF (not bundled)
 ├── lib/portfolio-api.ts       # D1 client with timeout + static fallback
+├── styles/                    # tokens.css (source of truth) + globals.css (Tailwind bridge)
 ├── App.tsx                    # Root wrapper
-├── App.css                    # Global CSS tokens
-├── index.css                  # Global styles
+├── App.css                    # Comment only: legacy app tokens were migrated to styles/globals.css
+├── index.css                  # Comment only: base rules were migrated to styles/globals.css
 └── main.tsx                   # Entry point
 
 worker/                        # Cloudflare Worker + D1 migrations/seed
