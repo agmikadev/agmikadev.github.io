@@ -19,6 +19,7 @@ export interface CardProps {
   radius?: RadiusVariant;
   className?: string;
   style?: React.CSSProperties;
+  "data-tier"?: string;
 }
 
 const radiusClassMap: Record<RadiusVariant, string> = {
@@ -40,6 +41,7 @@ export const Card: React.FC<CardProps> = ({
   radius = "default",
   className = "",
   style,
+  "data-tier": dataTier,
 }) => {
   const variantClass =
     variant === "yellow"
@@ -51,7 +53,11 @@ export const Card: React.FC<CardProps> = ({
   const radiusClass = radiusClassMap[radius];
 
   return (
-    <div className={`${variantClass} ${radiusClass} ${className}`} style={style}>
+    <div
+      className={`${variantClass} ${radiusClass} ${className}`}
+      style={style}
+      data-tier={dataTier}
+    >
       {children}
     </div>
   );

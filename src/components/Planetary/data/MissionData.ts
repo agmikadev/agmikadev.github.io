@@ -27,11 +27,13 @@ export interface MissionType {
   architecture?: string[];
   /** Deep links to code worth reading (a file, a migration, a test). */
   codeLinks?: { label: string; url: string }[];
+  tier?: "flagship" | "selected" | "archive";
 }
 
 const MISSIONS: MissionType[] = [
   {
     id: "smartkitchen-01",
+    tier: "flagship",
     title: "SmartKitchen — Gestão de Estoque",
     year: "2026",
     role: "Desenvolvedor Full Stack",
@@ -88,6 +90,7 @@ const MISSIONS: MissionType[] = [
   },
   {
     id: "hellz-dashboard-01",
+    tier: "flagship",
     title: "Hellz — Painel de Guilda",
     year: "2026",
     role: "Desenvolvedor Full Stack",
@@ -151,6 +154,7 @@ const MISSIONS: MissionType[] = [
   },
   {
     id: "footscout-01",
+    tier: "flagship",
     title: "FootScout — Scouting U15",
     year: "2026",
     role: "Desenvolvedor Full Stack",
@@ -204,6 +208,7 @@ const MISSIONS: MissionType[] = [
   },
   {
     id: "uimaga-01",
+    tier: "selected",
     title: "UIMaga — Design System",
     year: "2026",
     role: "Frontend & Design Systems",
@@ -248,6 +253,7 @@ const MISSIONS: MissionType[] = [
   },
   {
     id: "portal-egressos-01",
+    tier: "selected",
     title: "Portal dos Egressos PPGTE-UFC",
     year: "2024",
     role: "Desenvolvedor Full Stack",
@@ -289,6 +295,7 @@ const MISSIONS: MissionType[] = [
   },
   {
     id: "portfolio-01",
+    tier: "selected",
     title: "Portfolio 3D — Star System",
     year: "2026",
     role: "Desenvolvedor Full Stack",
@@ -329,6 +336,7 @@ const MISSIONS: MissionType[] = [
   },
   {
     id: "antigos-01",
+    tier: "archive",
     title: "Entre Antigos e Mileniuns",
     year: "2024",
     role: "Desenvolvedor Frontend",
@@ -363,6 +371,7 @@ const MISSIONS: MissionType[] = [
   },
   {
     id: "polaris-browser-01",
+    tier: "archive",
     title: "Polaris Browser Icon",
     year: "2022",
     role: "UI Designer",
@@ -397,6 +406,7 @@ const MISSIONS: MissionType[] = [
   },
   {
     id: "mangazal-01",
+    tier: "archive",
     title: "Mangazal — Rede Social Geek",
     year: "2023",
     role: "UI/UX Designer",
@@ -432,6 +442,7 @@ const MISSIONS: MissionType[] = [
   },
   {
     id: "sunpower-01",
+    tier: "selected",
     title: "SunPower — Dashboard de Energia Solar",
     year: "2024",
     role: "UI/UX Designer",
@@ -469,6 +480,7 @@ const MISSIONS: MissionType[] = [
   },
   {
     id: "maxvidro-01",
+    tier: "selected",
     title: "MaxVidro — Sistema de Corte de Vidro",
     year: "2024",
     role: "Desenvolvedor Full Stack",

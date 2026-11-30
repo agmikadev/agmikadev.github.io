@@ -47,6 +47,7 @@ export interface BeltMissionReport {
   architecture?: string[];
   /** Deep links to code worth reading (a file, a migration, a test). */
   codeLinks?: { label: string; url: string }[];
+  tier?: "flagship" | "selected" | "archive";
 }
 
 export interface BeltDataModel {

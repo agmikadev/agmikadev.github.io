@@ -86,6 +86,11 @@ function applyCaseExtras(
 
   const codeLinks = normalizeLinks(value.codeLinks, HTTP_PROTOCOLS);
   if (codeLinks.length > 0) mission.codeLinks = codeLinks;
+
+  const tier = value.tier;
+  if (tier === "flagship" || tier === "selected" || tier === "archive") {
+    mission.tier = tier;
+  }
 }
 
 export function normalizeMission(value: unknown): MissionType | null {

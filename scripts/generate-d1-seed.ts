@@ -47,6 +47,7 @@ function missionRow(
     decisions: mission.decisions,
     architecture: mission.architecture,
     codeLinks: mission.codeLinks,
+    tier: mission.tier,
   })},
   ${sqlString(mission.imageUrl)},
   ${mission.featured ? 1 : 0},

@@ -15,7 +15,7 @@ const REQUEST_TIMEOUT_MS = 3500;
  * Bump this when the D1 seed changes so the browser/edge cache is bypassed
  * immediately after a content update.
  */
-const DATA_VERSION = "2026-11-30-case-extras";
+const DATA_VERSION = "2026-11-30-tiers";
 
 interface MissionsResponse {
   missions?: unknown;

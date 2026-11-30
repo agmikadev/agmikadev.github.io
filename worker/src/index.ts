@@ -131,6 +131,7 @@ export function parseMission(row: MissionRow) {
     decisions: extras.decisions,
     architecture: extras.architecture,
     codeLinks: extras.codeLinks,
+    tier: extras.tier,
     imageUrl: row.image_url ?? undefined,
     featured: row.featured === 1,
     isBelt: row.is_belt === 1,

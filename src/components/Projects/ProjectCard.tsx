@@ -4,6 +4,7 @@ import { resolveMissionPerspective } from "../Planetary/data/perspectives";
 import { ExternalLinkIcon } from "../ui/ExternalLinkIcon";
 import { useSaltoNavigation } from "../Salto/SaltoNavigationContext";
 import { Card } from "../Planetary/UI/CardVariants";
+import { tierOf } from "../Planetary/data/ordering";
 import type { ProjectData } from "./types";
 import "./ProjectCard.css";
 
@@ -23,6 +24,7 @@ const ProjectCardComponent: React.FC<ProjectCardProps> = ({
   onOpenCase,
 }) => {
   const navigation = useSaltoNavigation();
+  const tier = tierOf(mission);
   const perspective = resolveMissionPerspective(mission, perspectivePlanetId);
   const role = perspective?.role ?? mission.role;
   const summary = perspective?.summary ?? mission.summary;
@@ -64,6 +66,7 @@ const ProjectCardComponent: React.FC<ProjectCardProps> = ({
     <Card
       variant="dark"
       className={`project-card ${compact ? "project-card--compact" : ""} ${perspective ? "project-card--perspective" : ""}`}
+      data-tier={tier === "archive" ? "archive" : undefined}
     >
       {mission.imageUrl && (
         <div className="project-card__media">
@@ -86,6 +89,9 @@ const ProjectCardComponent: React.FC<ProjectCardProps> = ({
               {role.toUpperCase()}
               {!mission.imageUrl && ` · ${mission.year}`}
             </div>
+            {tier === "flagship" && (
+              <span className="project-card__tier">DESTAQUE</span>
+            )}
           </div>
           {!mission.imageUrl && <span className="project-card__year">{mission.year}</span>}
         </div>

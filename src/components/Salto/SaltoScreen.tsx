@@ -8,6 +8,7 @@ import {
   techCategory,
 } from "../Planetary/data/technologies";
 import { StarBurst } from "../Planetary/UI/Symbols";
+import { compareMissions } from "../Planetary/data/ordering";
 import { ScreenAction } from "../ui/ScreenAction";
 import { Input } from "../ui/input";
 import { ToggleGroup, ToggleGroupItem } from "../ui/toggle-group";
@@ -109,7 +110,7 @@ export const SaltoScreen: React.FC<SaltoScreenProps> = ({
 
         return haystack.includes(normalizedQuery);
       })
-      .sort((a, b) => Number(b.year) - Number(a.year) || a.title.localeCompare(b.title));
+      .sort(compareMissions);
   }, [activeArea, activeTech, missions, query]);
 
   const hasFilters =

@@ -1,6 +1,7 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { type PlanetModel } from "../../../data/PlanetaryData";
 import { useMissions } from "../../../data/hooks";
+import { compareMissions } from "../../../data/ordering";
 import { BeltMissionsTab } from "../Belt/BeltMissionsTab";
 import { ProjectCollection } from "@/components/Projects";
 import { NO_MISSIONS_ERROR } from "@/lib/ui-constants";
@@ -11,7 +12,11 @@ interface MissionsTabProps {
 }
 
 const PlanetMissions: React.FC<{ planet: PlanetModel }> = ({ planet }) => {
-  const relevantMissions = useMissions(planet.id);
+  const missions = useMissions(planet.id);
+  const relevantMissions = useMemo(
+    () => [...missions].sort(compareMissions),
+    [missions],
+  );
 
   return (
     <ProjectCollection

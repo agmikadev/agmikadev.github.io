@@ -114,6 +114,24 @@ test.describe("SALTO case view", () => {
     ).toBeFocused();
   });
 
+  test("ranks flagship cases first and keeps archive work last", async ({
+    page,
+  }) => {
+    await bootstrap(page);
+    await openSalto(page);
+
+    const titles = await page.locator(".project-card__title").allTextContents();
+    const firstThree = titles.slice(0, 3).join(" | ");
+
+    for (const name of ["Hellz", "SmartKitchen", "FootScout"]) {
+      expect(firstThree).toContain(name);
+    }
+    await expect(page.locator(".project-card").last()).toHaveAttribute(
+      "data-tier",
+      "archive",
+    );
+  });
+
   test("caps the card grid at two columns on wide desktops", async ({ page }) => {
     await page.setViewportSize({ width: 2560, height: 1200 });
     await bootstrap(page);

@@ -1,11 +1,19 @@
 import React from "react";
 import { useSaltoNavigation } from "../../Salto/SaltoNavigationContext";
+import { MISSION_ARCHIVE } from "../../Planetary/data/MissionData";
+import { flagshipIds } from "../../Planetary/data/ordering";
 
-const FEATURED_CASES = [
-  { id: "hellz-dashboard-01", label: "Hellz", hint: "OCR + Postgres RLS · em uso" },
-  { id: "smartkitchen-01", label: "SmartKitchen", hint: "Next.js + Worker/D1 · em produção" },
-  { id: "footscout-01", label: "FootScout", hint: "SSR + scoring explicável" },
-] as const;
+const CASE_COPY: Record<string, { label: string; hint: string }> = {
+  "hellz-dashboard-01": { label: "Hellz", hint: "OCR + Postgres RLS · em uso" },
+  "smartkitchen-01": { label: "SmartKitchen", hint: "Next.js + Worker/D1 · em produção" },
+  "footscout-01": { label: "FootScout", hint: "SSR + scoring explicável" },
+};
+
+// The sidebar follows the flagship tier, so a tier change moves the buttons.
+const FEATURED_CASES = flagshipIds(MISSION_ARCHIVE).flatMap((id) => {
+  const copy = CASE_COPY[id];
+  return copy ? [{ id, ...copy }] : [];
+});
 
 /** Fixed identity pitch plus the three cases a recruiter should open first. */
 export const SidebarBrief: React.FC = () => {
