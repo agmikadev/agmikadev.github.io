@@ -85,7 +85,7 @@ existing test suite.
    serving Portuguese. `localizeMission(mission, locale)` merges the overlay on top
    of whatever source loaded (D1 or static). Trade-off (accepted): English content
    updates need a frontend deploy. Overlay fields missing ⇒ Portuguese falls through.
-4. **Glossary** (use consistently): ÓRBITA → ORBIT; SALTO → JUMP (hint "PROJECT INDEX");
+4. **Glossary** (use consistently): ÓRBITA → ORBIT; SALTO → LEAP (hint "PROJECT INDEX");
    ← SISTEMA → ← SYSTEM; O QUE FOI FEITO → WHAT I BUILT; DESAFIO → CHALLENGE;
    IMPACTO → IMPACT; DECISÕES & TRADE-OFFS → DECISIONS & TRADE-OFFS;
    ARQUITETURA → ARCHITECTURE; STACK COMPLETA → FULL STACK USED;
@@ -94,8 +94,8 @@ existing test suite.
    "Currículo de <name>" (CV dialog/article label) → "Resume of <name>";
    tech categories: Banco de dados → Databases, Ferramentas → Tooling, IA & Dados → AI & Data.
    CLI lines (in `ConsoleShell.tsx`, the `command` constant):
-   `'❯ órbita --status=online // Escolha uma área ou dê um Salto'` → `'❯ orbit --status=online // Choose an area or take a Jump'`;
-   `'❯ salto --indice=projetos --status=online'` → `'❯ jump --index=projects --status=online'`;
+   `'❯ órbita --status=online // Escolha uma área ou dê um Salto'` → `'❯ orbit --status=online // Choose an area or take a Leap'`;
+   `'❯ salto --indice=projetos --status=online'` → `'❯ leap --index=projects --status=online'`;
    `` `❯ órbita --area="${area}" --status=online` `` → `` `❯ orbit --area="${area}" --status=online` `` (area localized).
    Planet codenames (AESTHETICA, INTERACTRON, …) and technology names are not translated.
 5. **Switch**: a `PT | EN` toggle in the sidebar footer (`FooterInfo.tsx`), using
@@ -248,7 +248,7 @@ Create `tests/visual/i18n.spec.ts` with `test.use({ locale: "en-US" })`, routing
 the API to abort (copy from `bootstrap` in `helpers.ts` but wait for the English
 CLI text instead):
 1. `.console__header` contains "Choose an area"; `document.documentElement.lang === "en"`.
-2. Open JUMP (`.orbit__salto`), open the Hellz case → contains "WHAT I BUILT" and an English summary.
+2. Open LEAP (`.orbit__salto`), open the Hellz case → contains "WHAT I BUILT" and an English summary.
 3. CV button (`getByRole("button", { name: "Download CV" })`) opens
    `getByRole("dialog", { name: /Resume of/ })` containing "Full Stack" and "Present".
 4. Toggle to PT in the footer → "O QUE FOI FEITO" visible; reload → still PT (persisted).
@@ -286,3 +286,4 @@ Source: `plans/EXECUTION-NOTES.md`. Verified against HEAD `b98be8c`.
 - `check:en` is stricter than specified (also requires English telemetry `stats` labels; exits 1 on any gap). The `PT | EN` switch is a Radix `ToggleGroup type="single"`, which renders `role="radiogroup"`/`role="radio"` — tests select it with `getByRole("radio", { name: "Português" })`. Only the 1440 SALTO snapshot changed (all changed pixels inside `aside.console__sidebar`). (Notes 23–25)
 - **Product decision for the maintainer:** "Portal dos Egressos PPGTE-UFC" is titled "PPGTE-UFC Alumni Portal" in English. (Note 26)
 - Follow-up fix shipped after the plan: `fix(i18n): keep history.state stable when the locale changes` (`e791c62`).
+- **Product term changed after reconciliation (2026-12-01):** the English name for SALTO is **LEAP**, not "Jump" (`leap` is the common sci-fi term for space travel). The glossary, CLI examples, tests, README and `content.en.ts` now use LEAP; the UI, aria labels and SALTO hint are unchanged otherwise.

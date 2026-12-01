@@ -217,11 +217,11 @@ const en: Strings = {
     "Full stack with a design foundation: I deliver end-to-end products — from the design system to deploy — with tests, CI and AI in the loop.",
 
   console: {
-    cliOrbit: "❯ orbit --status=online // Choose an area or take a Jump",
-    cliSalto: "❯ jump --index=projects --status=online",
+    cliOrbit: "❯ orbit --status=online // Choose an area or take a Leap",
+    cliSalto: "❯ leap --index=projects --status=online",
     cliDashboard: (area: string) => `❯ orbit --area="${area}" --status=online`,
     cliDefault: "❯ orbit --status=online",
-    footerSalto: "JUMP",
+    footerSalto: "LEAP",
     footerOrbit: "ORBIT",
     footerStatus: "STATUS: ONLINE",
   },
@@ -287,7 +287,7 @@ const en: Strings = {
     ariaLabel: "Project and experience index",
     back: "ORBIT",
     backAria: "Back to the orbit",
-    title: "JUMP",
+    title: "LEAP",
     projects: (count: number) => `${count} PROJECTS`,
     searchLabel: "Search projects",
     searchPlaceholder: "Search projects, tech or role...",
@@ -337,9 +337,9 @@ const en: Strings = {
   },
 
   orbit: {
-    salto: "JUMP",
+    salto: "LEAP",
     saltoHint: "PROJECT INDEX",
-    saltoAria: "Open project index (Jump)",
+    saltoAria: "Open project index (Leap)",
     saltoTitle: "Open project index",
     openBeltAria: (area: string, name: string) => `Open ${area} (${name})`,
     openAreaAria: (area: string) => `Open ${area} area`,

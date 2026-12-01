@@ -547,10 +547,10 @@ export const PERSPECTIVES_EN: Record<string, Record<string, Partial<MissionPersp
   "portfolio-01": {
     interactron: {
       role: "Frontend Engineer",
-      summary: "3D solar system, project HUD and JUMP with filters by area and technology.",
+      summary: "3D solar system, project HUD and LEAP with filters by area and technology.",
       highlights: [
         "React Three Fiber + orbital animation",
-        "Project cards and JUMP with tech sidebar",
+        "Project cards and LEAP with tech sidebar",
         "Clickable canonical tags",
       ],
       challenges: "Balance 3D exploration and direct access to projects.",

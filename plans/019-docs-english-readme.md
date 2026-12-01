@@ -99,7 +99,7 @@ Edit only the lines listed above: current phase → "Phase 6 complete (Projects-
 
 Write `README.md` in English with these sections (keep it under ~200 lines):
 1. Title + one-line pitch + links (live site, API, `README.pt-BR.md`).
-2. **What it is** — two navigation flows (ORBIT and the JUMP/SALTO project index), per-planet perspectives, printable CV generated from live data.
+2. **What it is** — two navigation flows (ORBIT and the LEAP/SALTO project index), per-planet perspectives, printable CV generated from live data.
 3. **Architecture** — a Mermaid diagram (GitHub renders it):
    ```mermaid
    flowchart LR

@@ -13,7 +13,7 @@ navigation, not lore — the projects are the content.
 
 - **ORBIT (default):** explore the system, open a planet, read its case cards and
   the AI belt at the visitor's pace.
-- **JUMP (SALTO in the UI):** one button inside the ORBIT screen swaps the console
+- **LEAP (SALTO in the UI):** one button inside the ORBIT screen swaps the console
   to a dense project index with search, area filters and a canonical technology
   sidebar with counts. It is a screen inside `.console__screen`, not a modal; the
   console chrome stays visible.
@@ -159,7 +159,7 @@ src/
 │   ├── ConsoleHeader/         # CLI command line only
 │   ├── Projects/              # Card, row, case, collection, view toggle
 │   ├── Cv/                    # Printable CV: profile, selection, preview
-│   ├── Salto/                 # JUMP index screen + technology navigation
+│   ├── Salto/                 # LEAP index screen + technology navigation
 │   ├── Planetary/
 │   │   ├── data/              # Archive, D1 hooks, technologies, perspectives
 │   │   ├── PlanetarySystem/   # Orbit animation + planet HUD + 3D planet

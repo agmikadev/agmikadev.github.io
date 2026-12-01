@@ -22,7 +22,7 @@ async function bootstrapEnglish(page: Page): Promise<void> {
   });
 }
 
-async function openJump(page: Page): Promise<void> {
+async function openLeap(page: Page): Promise<void> {
   await page.locator(".orbit__salto").click();
   await expect(page.locator(".salto")).toBeVisible();
   await expect(page.locator(".salto__results-count")).toContainText(/PROJECTS|PROJETOS/);
@@ -35,12 +35,12 @@ test.describe("English locale", () => {
 
     await expect(page.locator(".console__header")).toContainText("Choose an area");
     await expect.poll(() => page.evaluate(() => document.documentElement.lang)).toBe("en");
-    await expect(page.locator(".orbit__salto")).toContainText("JUMP");
+    await expect(page.locator(".orbit__salto")).toContainText("LEAP");
   });
 
   test("opens a full case with English sections and summary", async ({ page }) => {
     await bootstrapEnglish(page);
-    await openJump(page);
+    await openLeap(page);
 
     await page.locator('[data-case-trigger="hellz-dashboard-01"]').click();
 
@@ -76,12 +76,12 @@ test.describe("English locale", () => {
     await page.getByRole("radio", { name: "Português" }).click();
     await expect.poll(() => page.evaluate(() => document.documentElement.lang)).toBe("pt-BR");
 
-    await openJump(page);
+    await openLeap(page);
     await page.locator('[data-case-trigger="hellz-dashboard-01"]').click();
     await expect(page.locator(".project-case")).toContainText("O QUE FOI FEITO");
 
     // The language change must not break the history stack behind the screen:
-    // Escape closes the case, then JUMP (which pops history.state).
+    // Escape closes the case, then LEAP (which pops history.state).
     await page.keyboard.press("Escape");
     await expect(page.locator(".project-case")).toHaveCount(0);
     await page.keyboard.press("Escape");
@@ -104,7 +104,7 @@ for (const viewport of [
   test.describe(`English layout @ ${viewport.width}`, () => {
     test.use({ viewport });
 
-    test("English labels do not overflow the console, JUMP or the HUD", async ({ page }) => {
+    test("English labels do not overflow the console, LEAP or the HUD", async ({ page }) => {
       await bootstrapEnglish(page);
 
       const stage = await measureBox(page, ".console__stage");
@@ -113,7 +113,7 @@ for (const viewport of [
       expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
       expect(await horizontalOverflow(page, ".console__body")).toBeLessThanOrEqual(0);
 
-      await openJump(page);
+      await openLeap(page);
       expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
       expect(await horizontalOverflow(page, ".salto__list")).toBeLessThanOrEqual(0);
       await expect(page.locator(".salto__area-filters")).toBeVisible();
