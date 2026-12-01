@@ -5,6 +5,7 @@ import { CvDownloadButton } from "../../Cv/CvDownloadButton";
 import { cvProfile } from "../../Cv/data/profile";
 import { useLocale } from "@/i18n/use-locale";
 import { LOCALE_LANG } from "@/i18n/locale";
+import { ToggleGroup, ToggleGroupItem } from "../../ui/toggle-group";
 
 // Configuração dos Links Sociais (URLs vêm do cvProfile)
 const SOCIALS = [
@@ -27,7 +28,7 @@ const SOCIALS = [
 
 export const FooterInfo = () => {
   const visitCount = useVisitCount();
-  const { locale, t } = useLocale();
+  const { locale, setLocale, t } = useLocale();
 
   return (
     <div className="profile-footer">
@@ -89,6 +90,32 @@ export const FooterInfo = () => {
 
       {/* ASSINATURA DO SISTEMA */}
       <div className="system-footer">
+        <ToggleGroup
+          type="single"
+          value={locale}
+          onValueChange={(value) => {
+            if (value === "pt" || value === "en") setLocale(value);
+          }}
+          className="locale-toggle"
+          aria-label={t.footer.language}
+        >
+          <ToggleGroupItem
+            value="pt"
+            className="locale-toggle__item"
+            aria-label="Português"
+            title="Português"
+          >
+            PT
+          </ToggleGroupItem>
+          <ToggleGroupItem
+            value="en"
+            className="locale-toggle__item"
+            aria-label="English"
+            title="English"
+          >
+            EN
+          </ToggleGroupItem>
+        </ToggleGroup>
         <div className="sys-line">{t.footer.version}</div>
         <div className="sys-line copyright">
           © 2026 {cvProfile.name.toLocaleUpperCase(LOCALE_LANG[locale])}

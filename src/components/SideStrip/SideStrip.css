@@ -311,6 +311,44 @@ SOCIALS
 
 .copyright { color: hsl(var(--foreground) / 15%); }
 
+/* PT/EN switch in the sidebar footer */
+.locale-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  padding: var(--space-1);
+  border: var(--border-width) solid hsl(var(--hairline) / 12%);
+  border-radius: var(--radius-full);
+}
+
+.locale-toggle__item {
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: hsl(var(--muted-foreground));
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.locale-toggle__item:hover {
+  color: hsl(var(--primary));
+}
+
+.locale-toggle__item:focus-visible {
+  outline: var(--focus-ring-width) solid hsl(var(--ring));
+  outline-offset: var(--focus-ring-offset);
+}
+
+.locale-toggle__item[data-state="on"] {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
 /* RESUME DOWNLOAD BUTTON */
 .resume-download-btn {
   display: inline-flex;
