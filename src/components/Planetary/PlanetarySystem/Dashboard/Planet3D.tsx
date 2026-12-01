@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useRef, useMemo } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useMemo } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { OrbitControls, Environment, Lightformer } from "@react-three/drei";
 import * as THREE from "three";
@@ -12,8 +12,18 @@ interface Planet3DProps {
 
 const AI_COLOR_FALLBACK = "#a9fc03";
 
+interface NeuralMeshProps {
+  color: string;
+  paused: boolean;
+  /**
+   * Reports the instance-buffer state so the reduced-motion regression test can
+   * assert the nodes were actually placed instead of staying at the origin.
+   */
+  onDiagnostics?: (nodeCount: number, distinctPositions: number) => void;
+}
+
 // --- Neural Network Mesh (AI Belt) ---
-const NeuralMesh: React.FC<{ color: string; paused: boolean }> = ({ color, paused }) => {
+const NeuralMesh: React.FC<NeuralMeshProps> = ({ color, paused, onDiagnostics }) => {
   const groupRef = useRef<THREE.Group>(null);
   const nodesRef = useRef<THREE.InstancedMesh>(null);
   const pulsesRef = useRef<THREE.InstancedMesh>(null);
@@ -96,7 +106,20 @@ const NeuralMesh: React.FC<{ color: string; paused: boolean }> = ({ color, pause
 
     writeMatrices(nodesRef.current);
     writeMatrices(pulsesRef.current);
-  }, [uniqueVertices, dummy]);
+
+    // Report what is actually in the instance buffer for the Playwright test.
+    const mesh = nodesRef.current;
+    if (mesh) {
+      const matrix = new THREE.Matrix4();
+      const positions = new Set<string>();
+      for (let i = 0; i < uniqueVertices.length; i++) {
+        mesh.getMatrixAt(i, matrix);
+        const [x, y, z] = matrix.elements.slice(12, 15);
+        positions.add(`${x.toFixed(3)},${y.toFixed(3)},${z.toFixed(3)}`);
+      }
+      onDiagnostics?.(uniqueVertices.length, positions.size);
+    }
+  }, [uniqueVertices, dummy, onDiagnostics]);
 
   useEffect(
     () => () => {
@@ -240,9 +263,17 @@ const PlanetMesh: React.FC<{ planet: PlanetModel; paused: boolean }> = ({ planet
 export const Planet3D: React.FC<Planet3DProps> = ({ planet }) => {
   const isAIBelt = planet.shape === "belt";
   const prefersReducedMotion = usePrefersReducedMotion();
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  const handleBeltDiagnostics = useCallback((nodeCount: number, distinctPositions: number) => {
+    const container = containerRef.current;
+    if (!container) return;
+    container.dataset.beltNodes = String(nodeCount);
+    container.dataset.beltNodePositions = String(distinctPositions);
+  }, []);
 
   return (
-    <div className="planet-hud__planet-3d">
+    <div className="planet-hud__planet-3d" ref={containerRef}>
       <Canvas
         camera={{ position: [0, 0, 7], fov: 45 }}
         gl={{ alpha: true }}
@@ -255,7 +286,11 @@ export const Planet3D: React.FC<Planet3DProps> = ({ planet }) => {
         {!isAIBelt && <pointLight position={[-5, -5, -5]} intensity={0.5} color="white" />}
 
         {isAIBelt ? (
-          <NeuralMesh color={planet.color} paused={prefersReducedMotion} />
+          <NeuralMesh
+            color={planet.color}
+            paused={prefersReducedMotion}
+            onDiagnostics={handleBeltDiagnostics}
+          />
         ) : (
           <PlanetMesh planet={planet} paused={prefersReducedMotion} />
         )}

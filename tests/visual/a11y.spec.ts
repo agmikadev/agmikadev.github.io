@@ -215,7 +215,20 @@ test.describe("reduced motion", () => {
       await belt.focus();
       await page.keyboard.press("Enter");
 
+      const container = page.locator(".planet-hud__planet-3d");
       await expect(page.locator(".planet-hud__planet canvas")).toBeAttached();
+
+      // The component exposes the instance-buffer positions it actually wrote.
+      await expect
+        .poll(() => container.getAttribute("data-belt-node-positions"), {
+          timeout: 5000,
+        })
+        .not.toBeNull();
+      const nodeCount = Number(await container.getAttribute("data-belt-nodes"));
+      const distinctPositions = Number(await container.getAttribute("data-belt-node-positions"));
+
+      expect(nodeCount).toBeGreaterThan(2);
+      expect(distinctPositions).toBeGreaterThan(1);
       expect(pageErrors).toEqual([]);
     });
   });
