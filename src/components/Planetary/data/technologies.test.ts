@@ -44,15 +44,11 @@ describe("technology taxonomy integrity", () => {
 
     MISSION_ARCHIVE.forEach((mission) => add(mission.technologies));
     Object.values(MISSION_PERSPECTIVES).forEach((perspectives) =>
-      Object.values(perspectives).forEach((perspective) =>
-        add(perspective?.technologies),
-      ),
+      Object.values(perspectives).forEach((perspective) => add(perspective?.technologies)),
     );
 
     expect(all.size).toBeGreaterThan(0);
-    const uncategorized = [...all].filter(
-      (tech) => !(tech in TECH_CATEGORY_BY_NAME),
-    );
+    const uncategorized = [...all].filter((tech) => !(tech in TECH_CATEGORY_BY_NAME));
     expect(uncategorized).toEqual([]);
   });
 });

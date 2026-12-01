@@ -21,9 +21,7 @@ Object.values(MISSION_PERSPECTIVES).forEach((perspectives) =>
   ),
 );
 
-const uncategorized = [...all]
-  .filter((tech) => !(tech in TECH_CATEGORY_BY_NAME))
-  .sort();
+const uncategorized = [...all].filter((tech) => !(tech in TECH_CATEGORY_BY_NAME)).sort();
 
 if (uncategorized.length > 0) {
   console.error(

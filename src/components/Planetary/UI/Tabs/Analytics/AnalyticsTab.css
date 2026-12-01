@@ -21,8 +21,6 @@
   padding-bottom: var(--space-2);
 }
 
-
-
 .header-label {
   font-size: var(--text-sm);
   color: hsl(var(--muted-foreground));

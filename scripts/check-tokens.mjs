@@ -5,10 +5,7 @@ import { fileURLToPath } from "node:url";
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const stylesRoot = join(root, "src");
 
-const IGNORED_FILES = new Set([
-  "src/styles/tokens.css",
-  "src/styles/globals.css",
-]);
+const IGNORED_FILES = new Set(["src/styles/tokens.css", "src/styles/globals.css"]);
 
 const COLOUR_IGNORED_FILES = new Set([
   "src/styles/tokens.css",
@@ -37,7 +34,8 @@ const LAYOUT_PROPERTIES = new Set([
 ]);
 
 const RAW_UNIT = /\b\d+(?:\.\d+)?(?:px|rem)\b/;
-const ALLOWED_VALUE = /^(?:0|0px|0%|100%|auto|none|inherit|initial|unset|transparent|currentColor|\d+(?:\.\d+)?%|\d+(?:\.\d+)?em|\d+(?:\.\d+)?ch|\d+(?:\.\d+)?ex|\d+(?:\.\d+)?vw|\d+(?:\.\d+)?vh|\d+(?:\.\d+)?dvh|\d+(?:\.\d+)?dvw|50%)$/i;
+const ALLOWED_VALUE =
+  /^(?:0|0px|0%|100%|auto|none|inherit|initial|unset|transparent|currentColor|\d+(?:\.\d+)?%|\d+(?:\.\d+)?em|\d+(?:\.\d+)?ch|\d+(?:\.\d+)?ex|\d+(?:\.\d+)?vw|\d+(?:\.\d+)?vh|\d+(?:\.\d+)?dvh|\d+(?:\.\d+)?dvw|50%)$/i;
 
 function walk(dir) {
   const entries = [];
@@ -99,18 +97,14 @@ if (violations.length === 0 && colourViolations.length === 0) {
 }
 
 if (colourViolations.length > 0) {
-  console.error(
-    `Design token check failed: ${colourViolations.length} raw colour literal(s).`,
-  );
+  console.error(`Design token check failed: ${colourViolations.length} raw colour literal(s).`);
   for (const violation of colourViolations.slice(0, 80)) {
     console.error(`  ${violation.file}:${violation.line} ${violation.value}`);
   }
   if (colourViolations.length > 80) {
     console.error(`  ...and ${colourViolations.length - 80} more.`);
   }
-  console.error(
-    "Use an HSL token from src/styles/tokens.css (e.g. hsl(var(--hairline) / 8%)).",
-  );
+  console.error("Use an HSL token from src/styles/tokens.css (e.g. hsl(var(--hairline) / 8%)).");
 }
 
 if (violations.length > 0) {

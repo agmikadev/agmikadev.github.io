@@ -9,10 +9,7 @@ export type MissionTier = keyof typeof TIER_RANK;
  * flag (flagship) or to the "selected" middle tier.
  */
 export function tierOf(m: { tier?: string; featured?: boolean }): MissionTier {
-  return (
-    (m.tier as MissionTier | undefined) ??
-    (m.featured ? "flagship" : "selected")
-  );
+  return (m.tier as MissionTier | undefined) ?? (m.featured ? "flagship" : "selected");
 }
 
 /** Flagship first, then recency, then title. Ranged years use their first year. */
@@ -25,7 +22,5 @@ export function compareMissions(a: MissionType, b: MissionType): number {
 }
 
 export function flagshipIds(missions: MissionType[]): string[] {
-  return missions
-    .filter((mission) => tierOf(mission) === "flagship")
-    .map((mission) => mission.id);
+  return missions.filter((mission) => tierOf(mission) === "flagship").map((mission) => mission.id);
 }

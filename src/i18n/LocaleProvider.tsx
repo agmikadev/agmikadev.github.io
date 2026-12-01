@@ -1,11 +1,6 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { LocaleContext, type LocaleContextValue } from "./locale-context";
-import {
-  detectLocale,
-  LOCALE_LANG,
-  LOCALE_STORAGE_KEY,
-  type Locale,
-} from "./locale";
+import { detectLocale, LOCALE_LANG, LOCALE_STORAGE_KEY, type Locale } from "./locale";
 import { strings } from "./strings";
 
 interface LocaleProviderProps {
@@ -56,7 +51,5 @@ export const LocaleProvider: React.FC<LocaleProviderProps> = ({ children }) => {
     [locale, setLocale],
   );
 
-  return (
-    <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>
-  );
+  return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>;
 };

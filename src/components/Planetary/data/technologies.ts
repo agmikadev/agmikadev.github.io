@@ -1,11 +1,5 @@
 export type TechCategory =
-  | "frontend"
-  | "backend"
-  | "database"
-  | "infra"
-  | "design"
-  | "ai"
-  | "tooling";
+  "frontend" | "backend" | "database" | "infra" | "design" | "ai" | "tooling";
 
 export const TECH_CATEGORY_ORDER: TechCategory[] = [
   "frontend",

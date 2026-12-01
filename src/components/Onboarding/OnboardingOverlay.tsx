@@ -47,9 +47,7 @@ export const OnboardingOverlay: React.FC = () => {
         </button>
 
         <div className="onboarding-kicker">
-          {t.onboarding.kicker(
-            cvProfile.name.toLocaleUpperCase(LOCALE_LANG[locale]),
-          )}
+          {t.onboarding.kicker(cvProfile.name.toLocaleUpperCase(LOCALE_LANG[locale]))}
         </div>
         <h2 id="onboarding-title">{t.pitch}</h2>
         <p className="onboarding-role">{t.onboarding.role}</p>
@@ -66,11 +64,7 @@ export const OnboardingOverlay: React.FC = () => {
           >
             {t.onboarding.projects}
           </button>
-          <button
-            type="button"
-            className="onboarding-secondary"
-            onClick={dismiss}
-          >
+          <button type="button" className="onboarding-secondary" onClick={dismiss}>
             {t.onboarding.explore}
           </button>
         </div>

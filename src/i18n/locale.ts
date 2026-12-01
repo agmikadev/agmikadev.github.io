@@ -9,8 +9,7 @@ export const LOCALE_LANG: Record<Locale, string> = {
   en: "en",
 };
 
-const isLocale = (value: string | null): value is Locale =>
-  value === "pt" || value === "en";
+const isLocale = (value: string | null): value is Locale => value === "pt" || value === "en";
 
 /**
  * `?lang=` wins over a stored choice, which wins over the browser language.

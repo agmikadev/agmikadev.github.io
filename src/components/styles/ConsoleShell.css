@@ -30,11 +30,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    ellipse at 50% 50%,
-    transparent 50%,
-    hsl(var(--ink) / 40%) 100%
-  );
+  background: radial-gradient(ellipse at 50% 50%, transparent 50%, hsl(var(--ink) / 40%) 100%);
   pointer-events: none;
   z-index: 0;
 }

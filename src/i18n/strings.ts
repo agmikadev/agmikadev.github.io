@@ -2,10 +2,7 @@ import type { Locale } from "./locale";
 import type { TechCategory } from "../components/Planetary/data/technologies";
 
 /** Cases the sidebar surfaces; the hints below must cover all three. */
-export type FeaturedCaseId =
-  | "hellz-dashboard-01"
-  | "smartkitchen-01"
-  | "footscout-01";
+export type FeaturedCaseId = "hellz-dashboard-01" | "smartkitchen-01" | "footscout-01";
 
 /**
  * UI copy. `pt` is the source of truth: `Strings` is inferred from it, so a
@@ -20,8 +17,7 @@ const pt = {
   console: {
     cliOrbit: "❯ órbita --status=online // Escolha uma área ou dê um Salto",
     cliSalto: "❯ salto --indice=projetos --status=online",
-    cliDashboard: (area: string) =>
-      `❯ órbita --area="${area}" --status=online`,
+    cliDashboard: (area: string) => `❯ órbita --area="${area}" --status=online`,
     cliDefault: "❯ órbita --status=online",
     footerSalto: "SALTO",
     footerOrbit: "ÓRBITA",
@@ -31,8 +27,7 @@ const pt = {
   onboarding: {
     kicker: (name: string) => `${name} // FULL STACK`,
     role: "Full Stack Developer",
-    copy:
-      "Comece pelos projetos ou explore a órbita: cada planeta é uma área e o cinturão é a camada de IA.",
+    copy: "Comece pelos projetos ou explore a órbita: cada planeta é uma área e o cinturão é a camada de IA.",
     projects: "VER PROJETOS",
     explore: "EXPLORAR ÓRBITA",
     hint: "Tab navega · Enter seleciona · Esc volta",
@@ -234,8 +229,7 @@ const en: Strings = {
   onboarding: {
     kicker: (name: string) => `${name} // FULL STACK`,
     role: "Full Stack Developer",
-    copy:
-      "Start with the projects or explore the orbit: each planet is an area and the belt is the AI layer.",
+    copy: "Start with the projects or explore the orbit: each planet is an area and the belt is the AI layer.",
     projects: "VIEW PROJECTS",
     explore: "EXPLORE ORBIT",
     hint: "Tab navigates · Enter selects · Esc goes back",

@@ -48,27 +48,18 @@ export const MISSIONS_EN: Record<
       "App in production on Vercel with real data in D1 and auth on Neon; every screen reads from and writes to the database.",
     aiWorkflow:
       "Figma reads through MCP/REST, token extraction, design audits and AI-assisted implementation.",
-    impactMetric:
-      "9 functional areas · 4 access roles · in production with real data",
-    architecture: [
-      "Next.js (Vercel)",
-      "Better Auth",
-      "Hono Worker + Zod",
-      "Cloudflare D1",
-    ],
+    impactMetric: "9 functional areas · 4 access roles · in production with real data",
+    architecture: ["Next.js (Vercel)", "Better Auth", "Hono Worker + Zod", "Cloudflare D1"],
     decisions: [
       {
-        decision:
-          "Custom Cloudflare Worker + D1 API with shared Zod contracts",
+        decision: "Custom Cloudflare Worker + D1 API with shared Zod contracts",
         why: "A single typed contract between front end and back end, validated on both sides.",
         tradeoff: "More infrastructure to maintain than a ready-made BaaS.",
       },
       {
-        decision:
-          "24-hour approval for destructive actions, with a rollback cron",
+        decision: "24-hour approval for destructive actions, with a rollback cron",
         why: "Inventory mistakes are expensive in an industrial kitchen; nothing disappears without review.",
-        tradeoff:
-          "An extra pending state in the model and a scheduled job to operate.",
+        tradeoff: "An extra pending state in the model and a scheduled job to operate.",
       },
     ],
   },
@@ -92,18 +83,12 @@ export const MISSIONS_EN: Record<
     aiWorkflow:
       "OCR pipeline with preprocessing, digit whitelist and human validation before persisting; real samples used as a regression harness.",
     impactMetric: "In use by the guild: 160 players ranked by class and role",
-    architecture: [
-      "PWA React + Tesseract.js",
-      "Supabase Auth",
-      "Postgres (RLS + RPCs)",
-      "Vercel",
-    ],
+    architecture: ["PWA React + Tesseract.js", "Supabase Auth", "Postgres (RLS + RPCs)", "Vercel"],
     decisions: [
       {
         decision: "Points, OVR and rankings calculated inside Postgres",
         why: "The client cannot be trusted; the rank must be the same for everyone.",
-        tradeoff:
-          "Logic in SQL is harder to test — mitigated with a regression harness.",
+        tradeoff: "Logic in SQL is harder to test — mitigated with a regression harness.",
       },
       {
         decision: "OCR with mandatory manual correction before saving",
@@ -134,14 +119,8 @@ export const MISSIONS_EN: Record<
       "Make the score reflect what the division looks for without hiding the math; every weight change must be explainable and comparable.",
     impact:
       "v1.0 + v1.1 in production, with 20 completed scouting plans and a closed observation → score → decision loop.",
-    impactMetric:
-      "v1.0 + v1.1 in production · observation → score → decision loop complete",
-    architecture: [
-      "React Router 7 (SSR)",
-      "Zod + React Hook Form",
-      "Turso / libSQL",
-      "Vercel",
-    ],
+    impactMetric: "v1.0 + v1.1 in production · observation → score → decision loop complete",
+    architecture: ["React Router 7 (SSR)", "Zod + React Hook Form", "Turso / libSQL", "Vercel"],
     decisions: [
       {
         decision: "Score weights in the URL",
@@ -173,19 +152,12 @@ export const MISSIONS_EN: Record<
     impact:
       "Navigable, published design system used as a living reference for visual consistency and token architecture.",
     impactMetric: "766 token lines · no hardcoded values in components",
-    architecture: [
-      "CSS + TS tokens",
-      "Primitives",
-      "Atoms",
-      "Organisms",
-      "Interactive docs",
-    ],
+    architecture: ["CSS + TS tokens", "Primitives", "Atoms", "Organisms", "Interactive docs"],
     decisions: [
       {
         decision: "Components consume tokens exclusively",
         why: "Changing a token updates the whole system, including the light/dark theme.",
-        tradeoff:
-          "Every new component requires creating or reusing a token before the pixel.",
+        tradeoff: "Every new component requires creating or reusing a token before the pixel.",
       },
     ],
   },
@@ -215,8 +187,7 @@ export const MISSIONS_EN: Record<
     role: "Frontend Engineering & Full Stack",
     summary:
       "This site: a 3D project index with two navigation flows (orbit and express index), content served by an edge API with a static fallback and a CV generated from the same data.",
-    impactMetric:
-      "47 Playwright tests · layout validated at 4 widths · 374 KB initial bundle",
+    impactMetric: "47 Playwright tests · layout validated at 4 widths · 374 KB initial bundle",
     highlights: [
       "Design token linter in CI: layout values outside tokens.css block the build",
       "Layout tests (1440/1280/1024/768), keyboard/focus, reduced motion and index pixel snapshots",
@@ -236,18 +207,14 @@ export const MISSIONS_EN: Record<
     ],
     decisions: [
       {
-        decision:
-          "Content in D1 with the TypeScript file as source of truth and fallback",
+        decision: "Content in D1 with the TypeScript file as source of truth and fallback",
         why: "The site never goes empty: if the Worker fails, the visitor sees the same static content.",
-        tradeoff:
-          "Two copies of the content to keep in sync (solved with a seed generator).",
+        tradeoff: "Two copies of the content to keep in sync (solved with a seed generator).",
       },
       {
-        decision:
-          "Visual and layout tests instead of component unit tests",
+        decision: "Visual and layout tests instead of component unit tests",
         why: "The real bugs in this project are layout, focus and keyboard bugs, not pure logic.",
-        tradeoff:
-          "A slower suite and OS-sensitive snapshots (pixels only locally).",
+        tradeoff: "A slower suite and OS-sensitive snapshots (pixels only locally).",
       },
       {
         decision: "Mandatory tokens via a custom linter",
@@ -347,10 +314,7 @@ export const MISSIONS_EN: Record<
   },
 };
 
-export const PERSPECTIVES_EN: Record<
-  string,
-  Record<string, Partial<MissionPerspective>>
-> = {
+export const PERSPECTIVES_EN: Record<string, Record<string, Partial<MissionPerspective>>> = {
   "smartkitchen-01": {
     "ai-belt": {
       role: "AI-Assisted Full Stack Developer",
@@ -380,8 +344,7 @@ export const PERSPECTIVES_EN: Record<
       ],
       challenges:
         "Keep Figma fidelity without inventing layout, even with inconsistencies in the original file.",
-      impact:
-        "Navigable design system implemented with tokens, reducing ad hoc visual decisions.",
+      impact: "Navigable design system implemented with tokens, reducing ad hoc visual decisions.",
     },
     interactron: {
       role: "Frontend Engineer",
@@ -410,13 +373,11 @@ export const PERSPECTIVES_EN: Record<
       ],
       challenges:
         "Guarantee authorization and integrity in a flow with asynchronous approval and automatic rollback.",
-      impact:
-        "Real data persisted in D1 and auth on Neon, with access rules enforced in the API.",
+      impact: "Real data persisted in D1 and auth on Neon, with access rules enforced in the API.",
     },
     "infra-x": {
       role: "Deploy & Infra",
-      summary:
-        "Full-stack deploy with Vercel, Worker + D1 and reproducible migrations/seed.",
+      summary: "Full-stack deploy with Vercel, Worker + D1 and reproducible migrations/seed.",
       highlights: [
         "Frontend on Vercel and API on Cloudflare Workers",
         "D1 migrations and reproducible seed",
@@ -441,20 +402,17 @@ export const PERSPECTIVES_EN: Record<
       ],
       challenges:
         "Display complex rankings and an OCR flow with human correction without losing clarity.",
-      impact:
-        "Dashboard used by the guild to track players and plan wars.",
+      impact: "Dashboard used by the guild to track players and plan wars.",
     },
     nodeon: {
       role: "Backend Engineer",
-      summary:
-        "Postgres with RLS, SECURITY DEFINER RPCs and rank calculations in the database.",
+      summary: "Postgres with RLS, SECURITY DEFINER RPCs and rank calculations in the database.",
       highlights: [
         "Authorization in RLS and SECURITY DEFINER functions",
         "Points and OVR calculated by class+role in Postgres",
         "Append-only data and audit trail",
       ],
-      challenges:
-        "Ensure ranking and authorization live in the database, not the UI.",
+      challenges: "Ensure ranking and authorization live in the database, not the UI.",
       impact: "Reliable, auditable data for rankings and war rosters.",
     },
     "logus-prime": {
@@ -466,27 +424,23 @@ export const PERSPECTIVES_EN: Record<
         "Gap detection and mandatory manual correction",
         "Harness with real samples for regression",
       ],
-      challenges:
-        "Handle inconsistent screenshots and truncated fields without inventing data.",
+      challenges: "Handle inconsistent screenshots and truncated fields without inventing data.",
       impact: "Data from about 160 players extracted with human validation.",
     },
     "infra-x": {
       role: "Deploy & QA",
-      summary:
-        "CI with lint, types, migrations, guards and build; deploy on Vercel.",
+      summary: "CI with lint, types, migrations, guards and build; deploy on Vercel.",
       highlights: [
         "Full CI in GitHub Actions",
         "Append-only migrations manifest",
         "Smoke tests and post-deploy verification",
       ],
-      challenges:
-        "Keep migrations and schema in sync in a fast-moving project.",
+      challenges: "Keep migrations and schema in sync in a fast-moving project.",
       impact: "Release gate with tests and deploy verification.",
     },
     "ai-belt": {
       role: "AI / OCR Engineer",
-      summary:
-        "OCR as an AI layer: preprocessing, extraction and human validation.",
+      summary: "OCR as an AI layer: preprocessing, extraction and human validation.",
       highlights: [
         "Image preprocessing and whitelist",
         "Mandatory human correction before persisting",
@@ -502,8 +456,7 @@ export const PERSPECTIVES_EN: Record<
   "footscout-01": {
     aesthetica: {
       role: "Product Designer",
-      summary:
-        "Visual prospect profiles with radar, side-by-side comparison and score breakdown.",
+      summary: "Visual prospect profiles with radar, side-by-side comparison and score breakdown.",
       highlights: [
         "Radar chart and dual radar for comparison",
         "Visual hierarchy of the score and breakdown per attribute",
@@ -514,21 +467,18 @@ export const PERSPECTIVES_EN: Record<
     },
     interactron: {
       role: "Frontend Engineer",
-      summary:
-        "React Router 7 with SSR, staged form, fixed hotbar and change guards.",
+      summary: "React Router 7 with SSR, staged form, fixed hotbar and change guards.",
       highlights: [
         "React Router 7 in framework mode",
         "Staged form with autosave and drafts",
         "Comparison and listing with filters",
       ],
-      challenges:
-        "Manage long form state and navigation with unsaved changes.",
+      challenges: "Manage long form state and navigation with unsaved changes.",
       impact: "Fast scouting flow with no data loss.",
     },
     "logus-prime": {
       role: "Scoring / Data Engineer",
-      summary:
-        "Weighted 1–5 scoring engine with a transparent breakdown and weights via URL.",
+      summary: "Weighted 1–5 scoring engine with a transparent breakdown and weights via URL.",
       highlights: [
         "Weighted averages per attribute",
         "Delta breakdown per weight",
@@ -545,8 +495,7 @@ export const PERSPECTIVES_EN: Record<
         "One decision per player, with a change log",
         "Migration from JSON to a database",
       ],
-      challenges:
-        "Persist decisions and history without losing the simplicity of the flow.",
+      challenges: "Persist decisions and history without losing the simplicity of the flow.",
       impact: "Auditable decisions that can be queried in the database.",
     },
     "infra-x": {
@@ -577,8 +526,7 @@ export const PERSPECTIVES_EN: Record<
     },
     interactron: {
       role: "Frontend Engineer",
-      summary:
-        "Atomic components that consume tokens exclusively, with a persisted theme.",
+      summary: "Atomic components that consume tokens exclusively, with a persisted theme.",
       highlights: [
         "Primitives → atoms → organisms hierarchy",
         "Light/dark with persistence",
@@ -599,8 +547,7 @@ export const PERSPECTIVES_EN: Record<
   "portfolio-01": {
     interactron: {
       role: "Frontend Engineer",
-      summary:
-        "3D solar system, project HUD and JUMP with filters by area and technology.",
+      summary: "3D solar system, project HUD and JUMP with filters by area and technology.",
       highlights: [
         "React Three Fiber + orbital animation",
         "Project cards and JUMP with tech sidebar",
@@ -611,15 +558,13 @@ export const PERSPECTIVES_EN: Record<
     },
     nodeon: {
       role: "Backend Engineer",
-      summary:
-        "Cloudflare Worker + D1 for content and an anonymous visit counter.",
+      summary: "Cloudflare Worker + D1 for content and an anonymous visit counter.",
       highlights: [
         "/v1/missions, /v1/visits and /v1/stats API",
         "Seed generated from TypeScript",
         "Restricted CORS and static fallback",
       ],
-      challenges:
-        "Serve dynamic content without making the site dependent on the Worker.",
+      challenges: "Serve dynamic content without making the site dependent on the Worker.",
       impact: "Content updatable without redeploying the frontend.",
     },
     "logus-prime": {
@@ -630,18 +575,13 @@ export const PERSPECTIVES_EN: Record<
         "37 technologies grouped by category",
         "Seed generated from the TypeScript source",
       ],
-      challenges:
-        "Avoid duplicate tags and keep technology navigation consistent.",
+      challenges: "Avoid duplicate tags and keep technology navigation consistent.",
       impact: "A recruiter filters React and sees every project.",
     },
     "infra-x": {
       role: "Deploy",
       summary: "GitHub Pages, GitHub Actions and a Worker on Cloudflare.",
-      highlights: [
-        "SPA deploy on GitHub Pages",
-        "Worker + D1 on Cloudflare",
-        "Build with Vite",
-      ],
+      highlights: ["SPA deploy on GitHub Pages", "Worker + D1 on Cloudflare", "Build with Vite"],
       challenges: "Keep the site static and the API separate.",
       impact: "Portfolio published with zero infrastructure cost.",
     },
@@ -681,21 +621,18 @@ export const PERSPECTIVES_EN: Record<
     },
     interactron: {
       role: "Frontend Engineer",
-      summary:
-        "Multi-page portal in Vue.js with dedicated pages for alumni and articles.",
+      summary: "Multi-page portal in Vue.js with dedicated pages for alumni and articles.",
       highlights: [
         "Multi-page navigation with dedicated routes",
         "Responsive, accessible layout",
         "Consumes the portal's REST API",
       ],
       challenges: "Organize a lot of academic content into simple navigation.",
-      impact:
-        "Digital showcase for the program with pages per alumnus and publication.",
+      impact: "Digital showcase for the program with pages per alumnus and publication.",
     },
     nodeon: {
       role: "Backend Engineer",
-      summary:
-        "REST API in Node.js/Express with PostgreSQL via Sequelize.",
+      summary: "REST API in Node.js/Express with PostgreSQL via Sequelize.",
       highlights: [
         "REST routes organized by domain",
         "Relational modeling with Sequelize",
@@ -707,10 +644,7 @@ export const PERSPECTIVES_EN: Record<
     "infra-x": {
       role: "Deploy",
       summary: "Continuous deployment on Vercel with automated builds.",
-      highlights: [
-        "Production build on Vercel",
-        "Continuous deployment",
-      ],
+      highlights: ["Production build on Vercel", "Continuous deployment"],
       challenges: "Keep frontend and backend in sync at deploy time.",
       impact: "Portal published and publicly available.",
     },
@@ -719,8 +653,7 @@ export const PERSPECTIVES_EN: Record<
   "antigos-01": {
     aesthetica: {
       role: "Product / UI Designer",
-      summary:
-        "Educational platform connecting Ancient Greek to Ceará popular culture.",
+      summary: "Educational platform connecting Ancient Greek to Ceará popular culture.",
       highlights: [
         "Bridge between classical Greek culture and Northeastern tradition",
         "Cordel and popular sayings as a pedagogical resource",
@@ -731,8 +664,7 @@ export const PERSPECTIVES_EN: Record<
     },
     interactron: {
       role: "Frontend Engineer",
-      summary:
-        "Vue.js interface with cultural content and accessible navigation.",
+      summary: "Vue.js interface with cultural content and accessible navigation.",
       highlights: [
         "Vue.js components",
         "Semantic HTML and responsive CSS",
@@ -753,64 +685,54 @@ export const PERSPECTIVES_EN: Record<
         "Monthly comparisons and clear visual hierarchy",
         "Solar identity with high contrast",
       ],
-      challenges:
-        "Present technical energy data to non-technical users.",
+      challenges: "Present technical energy data to non-technical users.",
       impact: "Dashboard that turns energy data into decisions.",
     },
     "logus-prime": {
       role: "Data Visualization",
-      summary:
-        "Turning production and consumption data into actionable insights.",
+      summary: "Turning production and consumption data into actionable insights.",
       highlights: [
         "Monthly comparisons and production series",
         "Performance and consumption indicators",
         "Decision-oriented visualizations",
       ],
-      challenges:
-        "Keep technical precision without overloading the reading.",
-      impact:
-        "The user understands production, consumption and saving opportunities.",
+      challenges: "Keep technical precision without overloading the reading.",
+      impact: "The user understands production, consumption and saving opportunities.",
     },
   },
 
   "maxvidro-01": {
     interactron: {
       role: "Frontend Engineer",
-      summary:
-        "Interface for measurement input and visualization of optimized cutting layouts.",
+      summary: "Interface for measurement input and visualization of optimized cutting layouts.",
       highlights: [
         "Input of measurements and glass types",
         "Visualization of cutting layouts",
         "Automated generation of technical files",
       ],
-      challenges:
-        "Make a complex combinatorial problem operable in the interface.",
+      challenges: "Make a complex combinatorial problem operable in the interface.",
       impact: "The operator can generate and check the cutting plan.",
     },
     "logus-prime": {
       role: "Algorithms Engineer",
-      summary:
-        "Bin packing/cutting stock to minimize sheet waste.",
+      summary: "Bin packing/cutting stock to minimize sheet waste.",
       highlights: [
         "Cutting stock heuristics",
         "Optimized layouts for different sheets",
         "Technical file generation with measurements",
       ],
-      challenges:
-        "Solve an NP-hard problem with acceptable response time.",
+      challenges: "Solve an NP-hard problem with acceptable response time.",
       impact: "Reduced material waste in production.",
     },
     "ai-belt": {
       role: "AI-Assisted Developer",
-      summary:
-        "AI in heuristic selection and predictive waste analysis.",
+      summary: "AI in heuristic selection and predictive waste analysis.",
       highlights: [
         "Assisted heuristic selection",
         "Waste estimate before cutting",
         "Automated edge-case debugging",
       ],
-      challenges:
-        "Validate combinatorial results without losing trust in the algorithm.",
+      challenges: "Validate combinatorial results without losing trust in the algorithm.",
       impact: "Better-informed cutting decisions and less waste.",
       aiWorkflow:
         "Predictive models used to estimate waste before cutting, AI assisting in bin packing heuristic selection and validating combinatorial results in real time.",
@@ -885,24 +807,19 @@ export const PLANETS_EN: Record<
     description:
       "Product design and visual systems: research, high-fidelity prototyping, design tokens and components. This is where flows and visual identity are defined before code.",
     stats: {
-      "Prototipagem de alta fidelidade com Figma":
-        "High-fidelity prototyping with Figma",
+      "Prototipagem de alta fidelidade com Figma": "High-fidelity prototyping with Figma",
       "Ilustração e edição vetorial com Adobe Illustrator":
         "Vector illustration and editing with Adobe Illustrator",
       "Pesquisa e validação de experiência (UX Research)":
         "Experience research and validation (UX Research)",
-      "Estruturação de Design Systems escaláveis":
-        "Structuring scalable design systems",
+      "Estruturação de Design Systems escaláveis": "Structuring scalable design systems",
       "Implementação fiel de design systems (Figma → código)":
         "Faithful design system implementation (Figma → code)",
       "Auditoria de consistência visual e acessibilidade":
         "Visual consistency and accessibility audits",
-      "Design responsivo multi-plataforma":
-        "Multi-platform responsive design",
-      "Visualização de dados e infográficos":
-        "Data visualization and infographics",
-      "Criação de identidade visual (Brand Design)":
-        "Visual identity creation (Brand Design)",
+      "Design responsivo multi-plataforma": "Multi-platform responsive design",
+      "Visualização de dados e infográficos": "Data visualization and infographics",
+      "Criação de identidade visual (Brand Design)": "Visual identity creation (Brand Design)",
     },
   },
   interactron: {
@@ -915,14 +832,12 @@ export const PLANETS_EN: Record<
         "Component-based architecture with React.js",
       "Aplicações full-stack com Next.js App Router":
         "Full-stack applications with Next.js App Router",
-      "SSR, loaders e rotas com React Router 7":
-        "SSR, loaders and routes with React Router 7",
+      "SSR, loaders e rotas com React Router 7": "SSR, loaders and routes with React Router 7",
       "Formulários e validação com React Hook Form + Zod":
         "Forms and validation with React Hook Form + Zod",
       "Visualização de dados com Recharts": "Data visualization with Recharts",
       "Programação JavaScript moderna": "Modern JavaScript programming",
-      "Tipagem estática avançada com TypeScript":
-        "Advanced static typing with TypeScript",
+      "Tipagem estática avançada com TypeScript": "Advanced static typing with TypeScript",
       "Estruturação semântica com HTML5": "Semantic structure with HTML5",
       "Estilização complexa com CSS3": "Complex styling with CSS3",
       "Estilização rápida com Tailwind CSS": "Rapid styling with Tailwind CSS",
@@ -931,8 +846,7 @@ export const PLANETS_EN: Record<
         "Smooth component animation with Framer Motion",
       "Implementação de interfaces responsivas PC e Mobile":
         "Responsive interfaces for desktop and mobile",
-      "Gerenciamento de estado com Context API":
-        "State management with Context API",
+      "Gerenciamento de estado com Context API": "State management with Context API",
       "Requisições HTTP e gerenciamento de cache com Axios":
         "HTTP requests and cache management with Axios",
     },
@@ -945,29 +859,19 @@ export const PLANETS_EN: Record<
     stats: {
       "Processamento de eventos assíncronos com Node.js":
         "Asynchronous event processing with Node.js",
-      "Criação de rotas de API com Express.js":
-        "API routes with Express.js",
-      "Modelagem de dados relacionais com PostgreSQL":
-        "Relational data modeling with PostgreSQL",
-      "APIs serverless com Cloudflare Workers + D1":
-        "Serverless APIs with Cloudflare Workers + D1",
-      "Postgres com RLS e RPCs SECURITY DEFINER":
-        "Postgres with RLS and SECURITY DEFINER RPCs",
+      "Criação de rotas de API com Express.js": "API routes with Express.js",
+      "Modelagem de dados relacionais com PostgreSQL": "Relational data modeling with PostgreSQL",
+      "APIs serverless com Cloudflare Workers + D1": "Serverless APIs with Cloudflare Workers + D1",
+      "Postgres com RLS e RPCs SECURITY DEFINER": "Postgres with RLS and SECURITY DEFINER RPCs",
       "Autenticação e autorização com Better Auth":
         "Authentication and authorization with Better Auth",
-      "Modelagem e migrations com Drizzle ORM":
-        "Modeling and migrations with Drizzle ORM",
+      "Modelagem e migrations com Drizzle ORM": "Modeling and migrations with Drizzle ORM",
       "Banco de dados NoSQL com MongoDB": "NoSQL database with MongoDB",
-      "Mapeamento objeto-relacional com Prisma":
-        "Object-relational mapping with Prisma",
-      "Design e implementação de APIs RESTful":
-        "RESTful API design and implementation",
-      "Consulta de dados otimizada com GraphQL":
-        "Optimized data queries with GraphQL",
-      "Comunicação em tempo real com WebSockets":
-        "Real-time communication with WebSockets",
-      "Autenticação e autorização com JWT":
-        "Authentication and authorization with JWT",
+      "Mapeamento objeto-relacional com Prisma": "Object-relational mapping with Prisma",
+      "Design e implementação de APIs RESTful": "RESTful API design and implementation",
+      "Consulta de dados otimizada com GraphQL": "Optimized data queries with GraphQL",
+      "Comunicação em tempo real com WebSockets": "Real-time communication with WebSockets",
+      "Autenticação e autorização com JWT": "Authentication and authorization with JWT",
       "Validação de schemas e dados": "Schema and data validation",
       "Testes automatizados de backend": "Automated backend tests",
     },
@@ -978,30 +882,22 @@ export const PLANETS_EN: Record<
     description:
       "Data analysis, weighted scoring, OCR and regression. The place to turn business rules and messy signals into reliable calculation.",
     stats: {
-      "Resolução de algoritmos complexos com Python":
-        "Solving complex algorithms with Python",
-      "Pipelines de OCR e extração estruturada":
-        "OCR and structured extraction pipelines",
+      "Resolução de algoritmos complexos com Python": "Solving complex algorithms with Python",
+      "Pipelines de OCR e extração estruturada": "OCR and structured extraction pipelines",
       "Scoring ponderado e rankings": "Weighted scoring and rankings",
-      "Regressão e ajuste de modelos empíricos":
-        "Regression and empirical model fitting",
+      "Regressão e ajuste de modelos empíricos": "Regression and empirical model fitting",
       "Automação de análise com Python e Streamlit":
         "Analysis automation with Python and Streamlit",
       "Estruturação de modelos complexos com TypeScript":
         "Structuring complex models with TypeScript",
       "Análise e manipulação de dados": "Data analysis and manipulation",
-      "Implementação de modelos de Machine Learning":
-        "Machine Learning model implementation",
-      "Pipelines de transformação de dados (ETL)":
-        "Data transformation pipelines (ETL)",
-      "Design e otimização de algoritmos":
-        "Algorithm design and optimization",
+      "Implementação de modelos de Machine Learning": "Machine Learning model implementation",
+      "Pipelines de transformação de dados (ETL)": "Data transformation pipelines (ETL)",
+      "Design e otimização de algoritmos": "Algorithm design and optimization",
       "Estruturas de dados avançadas": "Advanced data structures",
       "Consulta de dados com GraphQL": "Data queries with GraphQL",
-      "Análise estatística e probabilística":
-        "Statistical and probabilistic analysis",
-      "Otimização de algoritmos complexos com IA":
-        "Optimizing complex algorithms with AI",
+      "Análise estatística e probabilística": "Statistical and probabilistic analysis",
+      "Otimização de algoritmos complexos com IA": "Optimizing complex algorithms with AI",
     },
   },
   "infra-x": {
@@ -1010,25 +906,19 @@ export const PLANETS_EN: Record<
     description:
       "CI/CD, deploy, edge and observability. GitHub Actions, Vercel, Cloudflare Workers and serverless databases to ship and operate applications.",
     stats: {
-      "Controle de versão de código com Git":
-        "Code version control with Git",
+      "Controle de versão de código com Git": "Code version control with Git",
       "Deploy de aplicações frontend": "Frontend application deployment",
       "Deploy full-stack com Vercel + Cloudflare Workers":
         "Full-stack deploy with Vercel + Cloudflare Workers",
       "CI/CD com GitHub Actions": "CI/CD with GitHub Actions",
       "Migrations e bancos serverless (D1/Turso/Neon)":
         "Migrations and serverless databases (D1/Turso/Neon)",
-      "Observabilidade e verificação pós-deploy":
-        "Observability and post-deploy verification",
-      "Configuração de servidores web (Nginx)":
-        "Web server configuration (Nginx)",
-      "Gerenciamento de dependências (npm)":
-        "Dependency management (npm)",
-      "Gestão de ambientes (Dev/Staging/Prod)":
-        "Environment management (Dev/Staging/Prod)",
+      "Observabilidade e verificação pós-deploy": "Observability and post-deploy verification",
+      "Configuração de servidores web (Nginx)": "Web server configuration (Nginx)",
+      "Gerenciamento de dependências (npm)": "Dependency management (npm)",
+      "Gestão de ambientes (Dev/Staging/Prod)": "Environment management (Dev/Staging/Prod)",
       "Testes de performance e carga": "Performance and load testing",
-      "Segurança e criptografia de conexões":
-        "Connection security and encryption",
+      "Segurança e criptografia de conexões": "Connection security and encryption",
     },
   },
   "ai-belt": {
@@ -1067,10 +957,7 @@ function localizePerspectives(
 }
 
 /** English overlay on top of whatever source loaded (D1 or static). */
-export function localizeMission(
-  mission: MissionType,
-  locale: Locale,
-): MissionType {
+export function localizeMission(mission: MissionType, locale: Locale): MissionType {
   if (locale === "pt") return mission;
 
   const overlay = MISSIONS_EN[mission.id];
@@ -1085,10 +972,7 @@ export function localizeMission(
 }
 
 /** Planet text overlay; ids, geometry and colours never change. */
-export function localizePlanet(
-  planet: PlanetModel,
-  locale: Locale,
-): PlanetModel {
+export function localizePlanet(planet: PlanetModel, locale: Locale): PlanetModel {
   if (locale === "pt") return planet;
 
   const overlay = PLANETS_EN[planet.id];
@@ -1107,10 +991,7 @@ export function localizePlanet(
 }
 
 /** Belt tool descriptions shown in the AI-belt analytics tab. */
-export function localizeBeltTools(
-  tools: BeltTool[],
-  locale: Locale,
-): BeltTool[] {
+export function localizeBeltTools(tools: BeltTool[], locale: Locale): BeltTool[] {
   if (locale === "pt") return tools;
 
   return tools.map((tool) => {

@@ -1,8 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  MISSION_PERSPECTIVES,
-  resolveMissionPerspective,
-} from "./perspectives";
+import { MISSION_PERSPECTIVES, resolveMissionPerspective } from "./perspectives";
 import { MISSION_ARCHIVE } from "./MissionData";
 import { planets } from "./PlanetaryData";
 
@@ -19,9 +16,7 @@ describe("resolveMissionPerspective", () => {
       perspectives: { interactron: remotePerspective },
     };
 
-    expect(resolveMissionPerspective(mission, "interactron")).toEqual(
-      remotePerspective,
-    );
+    expect(resolveMissionPerspective(mission, "interactron")).toEqual(remotePerspective);
   });
 
   it("falls back to the static perspective when the remote one is missing", () => {
@@ -43,16 +38,13 @@ describe("perspective integrity", () => {
   const planetIds = new Set(planets.map((planet) => planet.id));
 
   it("keys every perspective by a real mission id", () => {
-    const unknownMissions = Object.keys(MISSION_PERSPECTIVES).filter(
-      (id) => !missionIds.has(id),
-    );
+    const unknownMissions = Object.keys(MISSION_PERSPECTIVES).filter((id) => !missionIds.has(id));
     expect(unknownMissions).toEqual([]);
   });
 
   it("keys every perspective by a real planet id", () => {
-    const unknownPlanets = Object.values(MISSION_PERSPECTIVES).flatMap(
-      (perspectives) =>
-        Object.keys(perspectives).filter((planetId) => !planetIds.has(planetId)),
+    const unknownPlanets = Object.values(MISSION_PERSPECTIVES).flatMap((perspectives) =>
+      Object.keys(perspectives).filter((planetId) => !planetIds.has(planetId)),
     );
     expect(unknownPlanets).toEqual([]);
   });

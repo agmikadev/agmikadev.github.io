@@ -10,6 +10,7 @@
 **What This Is:** A 3D space portfolio where planets represent real development areas (Design → Front-end → Back-end → Dados & Algoritmos → Infra & Deploy). An AI "sonda network" belt connects all planets, representing agentic skills. The theme is navigation, not lore.
 
 **Two navigation flows, one console:**
+
 - **ÓRBITA (default, compassado):** explore the solar system, planets, case cards and AI belt at the visitor's pace.
 - **SALTO (expresso):** a single `SALTO` button inside the ÓRBITA screen swaps the console screen to a dense project index with search, area filters and a canonical technology sidebar with counts. It is a screen inside `.console__screen`, not a modal; the console sidebar and footer stay visible. The header renders only the CLI command line; navigation controls (`SALTO`, `← ÓRBITA`, `← SISTEMA`) live inside the panel via the shared `screen-action` block.
 
@@ -41,6 +42,7 @@ This project uses the Get Shit Done (GSD) workflow. All work must follow these r
 **Next:** Phase 5 remaining production readiness work (SEO) — see `plans/` for the current improvement backlog
 
 **Key Files:**
+
 - `.planning/ROADMAP.md` — Phase structure and success criteria
 - `.planning/STATE.md` — Current project state
 - `.planning/REQUIREMENTS.md` — v1 requirements with traceability

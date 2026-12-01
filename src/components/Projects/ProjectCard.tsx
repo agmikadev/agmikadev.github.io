@@ -38,9 +38,7 @@ const ProjectCardComponent: React.FC<ProjectCardProps> = ({
   const hiddenTechnologies = canonicalTechnologies.length - visibleTechnologies.length;
   const handleTechClick =
     onTechClick ??
-    (navigation
-      ? (technology: string) => navigation.openSalto(technology)
-      : undefined);
+    (navigation ? (technology: string) => navigation.openSalto(technology) : undefined);
 
   const renderTechnology = (technology: string) => {
     if (handleTechClick) {

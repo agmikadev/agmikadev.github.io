@@ -86,8 +86,15 @@
 }
 
 @keyframes sun-pulse {
-  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.9; }
-  50% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.1);
+    opacity: 1;
+  }
 }
 
 /* =========================================
@@ -125,7 +132,8 @@
   white-space: nowrap;
   pointer-events: none;
   opacity: 0.82;
-  transition: opacity var(--duration-fast) var(--ease-smooth),
+  transition:
+    opacity var(--duration-fast) var(--ease-smooth),
     border-color var(--duration-fast) var(--ease-smooth),
     box-shadow var(--duration-fast) var(--ease-smooth);
 }

@@ -54,9 +54,7 @@ export const CvDownloadButton: React.FC = () => {
         <span className="btn-icon" aria-hidden="true">
           {isLoading ? "…" : "↓"}
         </span>
-        <span className="btn-text">
-          {isLoading ? t.cv.generating : t.cv.download}
-        </span>
+        <span className="btn-text">{isLoading ? t.cv.generating : t.cv.download}</span>
       </button>
 
       {isOpen && missions && (

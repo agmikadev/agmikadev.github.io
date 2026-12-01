@@ -27,8 +27,9 @@
   letter-spacing: 0.5px;
   color: hsl(var(--muted-foreground));
   cursor: pointer;
-  transition: color var(--duration-fast) var(--ease-smooth),
-              text-shadow var(--duration-fast) var(--ease-smooth);
+  transition:
+    color var(--duration-fast) var(--ease-smooth),
+    text-shadow var(--duration-fast) var(--ease-smooth);
 }
 
 .tabs-trigger:hover {

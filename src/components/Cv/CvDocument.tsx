@@ -22,10 +22,7 @@ const formatLinkHost = (url: string): string => {
   }
 };
 
-const CvDocumentComponent: React.FC<CvDocumentProps> = ({
-  missions,
-  profile: profileProp,
-}) => {
+const CvDocumentComponent: React.FC<CvDocumentProps> = ({ missions, profile: profileProp }) => {
   const { locale, t } = useLocale();
   const profile = profileProp ?? (locale === "pt" ? cvProfile : cvProfileEn);
   const localizedMissions = useMemo(
@@ -42,11 +39,7 @@ const CvDocumentComponent: React.FC<CvDocumentProps> = ({
     <article className="cv-doc" aria-label={t.cv.dialogAria(profile.name)}>
       <section className="cv-page cv-page--one">
         <header className="cv-header">
-          <img
-            className="cv-photo"
-            src={profile.photo}
-            alt={t.cv.portraitAlt(profile.name)}
-          />
+          <img className="cv-photo" src={profile.photo} alt={t.cv.portraitAlt(profile.name)} />
 
           <div className="cv-identity">
             <h1 className="cv-name">{profile.name}</h1>
@@ -56,18 +49,10 @@ const CvDocumentComponent: React.FC<CvDocumentProps> = ({
             <div className="cv-contact">
               <span>{profile.contact.location}</span>
               <a href={profile.contact.phoneHref}>{profile.contact.phone}</a>
-              <a href={`mailto:${profile.contact.email}`}>
-                {profile.contact.email}
-              </a>
-              <a href={profile.contact.site.href}>
-                {profile.contact.site.label}
-              </a>
-              <a href={profile.contact.linkedin.href}>
-                {profile.contact.linkedin.label}
-              </a>
-              <a href={profile.contact.github.href}>
-                {profile.contact.github.label}
-              </a>
+              <a href={`mailto:${profile.contact.email}`}>{profile.contact.email}</a>
+              <a href={profile.contact.site.href}>{profile.contact.site.label}</a>
+              <a href={profile.contact.linkedin.href}>{profile.contact.linkedin.label}</a>
+              <a href={profile.contact.github.href}>{profile.contact.github.label}</a>
             </div>
           </div>
 
@@ -79,10 +64,7 @@ const CvDocumentComponent: React.FC<CvDocumentProps> = ({
 
           <div className="cv-timeline">
             {profile.experience.map((experience) => (
-              <article
-                className="cv-entry"
-                key={`${experience.organization}-${experience.start}`}
-              >
+              <article className="cv-entry" key={`${experience.organization}-${experience.start}`}>
                 <div className="cv-entry__head">
                   <h3 className="cv-entry__role">{experience.role}</h3>
                   <span className="cv-entry__period">
@@ -107,9 +89,7 @@ const CvDocumentComponent: React.FC<CvDocumentProps> = ({
             {profile.skills.map((group) => (
               <div className="cv-skill-group" key={group.label}>
                 <h3 className="cv-skill-group__label">{group.label}</h3>
-                <p className="cv-skill-group__items">
-                  {group.items.join(" · ")}
-                </p>
+                <p className="cv-skill-group__items">{group.items.join(" · ")}</p>
               </div>
             ))}
           </div>

@@ -2,9 +2,7 @@ import { expect, test } from "@playwright/test";
 import { bootstrap } from "./helpers";
 
 test.describe("CV printable", () => {
-  test("opens the print-ready CV with live project selection and prints", async ({
-    page,
-  }) => {
+  test("opens the print-ready CV with live project selection and prints", async ({ page }) => {
     await page.addInitScript(() => {
       (window as unknown as { __printed: boolean }).__printed = false;
       window.print = () => {
@@ -35,11 +33,7 @@ test.describe("CV printable", () => {
 
     await printButton.click();
     await expect
-      .poll(() =>
-        page.evaluate(
-          () => (window as unknown as { __printed?: boolean }).__printed,
-        ),
-      )
+      .poll(() => page.evaluate(() => (window as unknown as { __printed?: boolean }).__printed))
       .toBe(true);
 
     await page.keyboard.press("Escape");

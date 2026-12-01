@@ -2,9 +2,7 @@ import { expect, test } from "@playwright/test";
 import { bootstrap, openPlanet, openSalto } from "./helpers";
 
 test.describe("in-app history navigation", () => {
-  test("browser back closes SALTO instead of leaving the site", async ({
-    page,
-  }) => {
+  test("browser back closes SALTO instead of leaving the site", async ({ page }) => {
     await bootstrap(page);
     await openSalto(page);
 
@@ -23,14 +21,10 @@ test.describe("in-app history navigation", () => {
 
     await expect(page.locator(".planet-hud")).toHaveCount(0);
     await expect(page.locator(".orbit__salto")).toBeVisible();
-    await expect(
-      page.locator('.orbit__planet[data-planet-id="interactron"]'),
-    ).toBeFocused();
+    await expect(page.locator('.orbit__planet[data-planet-id="interactron"]')).toBeFocused();
   });
 
-  test("back from SALTO opened inside the HUD returns to the HUD", async ({
-    page,
-  }) => {
+  test("back from SALTO opened inside the HUD returns to the HUD", async ({ page }) => {
     await bootstrap(page);
     await openPlanet(page, "FRONT-END");
 
@@ -43,9 +37,7 @@ test.describe("in-app history navigation", () => {
     await expect(page.locator(".salto")).toHaveCount(0);
   });
 
-  test("a CORE chip opens SALTO filtered by that technology", async ({
-    page,
-  }) => {
+  test("a CORE chip opens SALTO filtered by that technology", async ({ page }) => {
     await bootstrap(page);
     await openPlanet(page, "FRONT-END");
 
@@ -93,15 +85,11 @@ test.describe("in-app history navigation", () => {
     );
     expect(new Set(centers).size).toBeGreaterThan(1);
 
-    const hitboxPath = await page
-      .locator(".orbit__belt-hitbox")
-      .getAttribute("d");
+    const hitboxPath = await page.locator(".orbit__belt-hitbox").getAttribute("d");
     expect(hitboxPath?.length ?? 0).toBeGreaterThan(0);
   });
 
-  test("the planet HUD loads the 3D without a third-party HDR", async ({
-    page,
-  }) => {
+  test("the planet HUD loads the 3D without a third-party HDR", async ({ page }) => {
     await bootstrap(page);
 
     const urls: string[] = [];

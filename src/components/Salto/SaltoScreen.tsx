@@ -1,6 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useAllMissions, usePlanets } from "../Planetary/data/hooks";
-import { canonicalTechList, techCategory, TECH_CATEGORY_ORDER } from "../Planetary/data/technologies";
+import {
+  canonicalTechList,
+  techCategory,
+  TECH_CATEGORY_ORDER,
+} from "../Planetary/data/technologies";
 import { StarBurst } from "../Planetary/UI/Symbols";
 import { compareMissions } from "../Planetary/data/ordering";
 import { ScreenAction } from "../ui/ScreenAction";
@@ -18,8 +22,14 @@ interface SaltoScreenProps {
 
 const BACK_ICON = (
   <svg
-    width="15" height="15" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
+    width="15"
+    height="15"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
     aria-hidden="true"
   >
     <path d="M19 12H5M12 19l-7-7 7-7" />
@@ -55,9 +65,7 @@ export const SaltoScreen: React.FC<SaltoScreenProps> = ({
   // the section: focusing the whole screen forces a costly focusable-area/layout
   // flush (~100ms on low-end machines). The back action is the first tab stop.
   useEffect(() => {
-    screenRef.current
-      ?.querySelector<HTMLElement>(".salto__back")
-      ?.focus({ preventScroll: true });
+    screenRef.current?.querySelector<HTMLElement>(".salto__back")?.focus({ preventScroll: true });
   }, []);
 
   const techGroups = useMemo(() => {
@@ -109,8 +117,7 @@ export const SaltoScreen: React.FC<SaltoScreenProps> = ({
       .sort(compareMissions);
   }, [activeArea, activeTech, missions, query]);
 
-  const hasFilters =
-    activeArea !== "all" || activeTech !== "all" || query.trim().length > 0;
+  const hasFilters = activeArea !== "all" || activeTech !== "all" || query.trim().length > 0;
 
   const clearFilters = () => {
     setActiveArea("all");
@@ -119,11 +126,7 @@ export const SaltoScreen: React.FC<SaltoScreenProps> = ({
   };
 
   return (
-    <section
-      ref={screenRef}
-      className="salto"
-      aria-label={t.salto.ariaLabel}
-    >
+    <section ref={screenRef} className="salto" aria-label={t.salto.ariaLabel}>
       <header className="salto__header">
         <ScreenAction
           className="salto__back"
@@ -139,9 +142,7 @@ export const SaltoScreen: React.FC<SaltoScreenProps> = ({
           </h2>
         </div>
 
-        <div className="salto__count">
-          {isLoading ? "..." : t.salto.projects(missions.length)}
-        </div>
+        <div className="salto__count">{isLoading ? "..." : t.salto.projects(missions.length)}</div>
       </header>
 
       <div className="salto__toolbar">
@@ -184,10 +185,7 @@ export const SaltoScreen: React.FC<SaltoScreenProps> = ({
 
         <label className="salto__tech-select">
           <span className="salto__filter-label">{t.salto.technologyLabel}</span>
-          <select
-            value={activeTech}
-            onChange={(event) => setActiveTech(event.target.value)}
-          >
+          <select value={activeTech} onChange={(event) => setActiveTech(event.target.value)}>
             <option value="all">{t.salto.allTechnologies}</option>
             {techGroups.map((group) => (
               <optgroup key={group.category} label={group.label}>
@@ -239,9 +237,7 @@ export const SaltoScreen: React.FC<SaltoScreenProps> = ({
           <main className="salto__results">
             <div className="salto__results-header">
               <div className="salto__results-count">
-                {isLoading
-                  ? t.salto.syncing
-                  : t.salto.projects(filteredMissions.length)}
+                {isLoading ? t.salto.syncing : t.salto.projects(filteredMissions.length)}
               </div>
 
               <div className="salto__results-tools">
@@ -256,11 +252,7 @@ export const SaltoScreen: React.FC<SaltoScreenProps> = ({
                     </button>
                   )}
                   {hasFilters && (
-                    <button
-                      type="button"
-                      className="salto__clear"
-                      onClick={clearFilters}
-                    >
+                    <button type="button" className="salto__clear" onClick={clearFilters}>
                       {t.salto.clearFilters}
                     </button>
                   )}

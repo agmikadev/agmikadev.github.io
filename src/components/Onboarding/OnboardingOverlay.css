@@ -16,7 +16,9 @@
   background: hsl(var(--surface-panel) / 96%);
   border: var(--border-width) solid hsl(var(--primary) / 38%);
   border-radius: var(--radius-lg);
-  box-shadow: 0 24px 70px hsl(var(--ink) / 65%), 0 0 35px hsl(var(--primary) / 8%);
+  box-shadow:
+    0 24px 70px hsl(var(--ink) / 65%),
+    0 0 35px hsl(var(--primary) / 8%);
   backdrop-filter: blur(var(--blur-lg));
   pointer-events: auto;
 }

@@ -47,11 +47,7 @@ function onKeyDown(event: KeyboardEvent) {
   top.handler();
 }
 
-export function useEscapeLayer(
-  active: boolean,
-  priority: number,
-  onEscape: () => void,
-) {
+export function useEscapeLayer(active: boolean, priority: number, onEscape: () => void) {
   const handlerRef = useRef(onEscape);
 
   useEffect(() => {

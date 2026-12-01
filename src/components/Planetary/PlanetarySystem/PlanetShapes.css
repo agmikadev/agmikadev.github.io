@@ -33,14 +33,19 @@
 .orbit__planet-visual[data-shape="hexagon"] {
   background-color: transparent;
   border-radius: 50%;
-  box-shadow: 0 0 15px var(--p-color), 0 0 30px var(--p-color);
+  box-shadow:
+    0 0 15px var(--p-color),
+    0 0 30px var(--p-color);
   animation: hex-spin 20s linear infinite;
 }
 
 .orbit__planet-visual[data-shape="hexagon"]::after {
   content: "";
   position: absolute;
-  top: 0; left: 0; width: 100%; height: 100%;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   background-color: var(--p-color);
   clip-path: polygon(25% 6.7%, 75% 6.7%, 100% 50%, 75% 93.3%, 25% 93.3%, 0% 50%);
   box-shadow: inset 0 0 10px hsl(var(--ink) / 50%);
@@ -86,15 +91,38 @@
 /* =========================================
    ANIMATIONS
    ========================================= */
-@keyframes sphere-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
-@keyframes hex-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes sphere-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+@keyframes hex-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
 
 @keyframes scan-spin-cw {
-  0% { transform: translate(-50%, -50%) rotateX(75deg) rotateX(0deg); }
-  100% { transform: translate(-50%, -50%) rotateX(75deg) rotateX(360deg); }
+  0% {
+    transform: translate(-50%, -50%) rotateX(75deg) rotateX(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotateX(75deg) rotateX(360deg);
+  }
 }
 
 @keyframes scan-spin-ccw {
-  0% { transform: translate(-50%, -50%) rotateX(65deg) rotateX(0deg); }
-  100% { transform: translate(-50%, -50%) rotateX(65deg) rotateX(-360deg); }
+  0% {
+    transform: translate(-50%, -50%) rotateX(65deg) rotateX(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotateX(65deg) rotateX(-360deg);
+  }
 }

@@ -10,9 +10,7 @@ interface ProjectViewToggleProps {
 }
 
 /** Cards/list switch shared by SALTO and the planet HUD. */
-export const ProjectViewToggle: React.FC<ProjectViewToggleProps> = ({
-  className,
-}) => {
+export const ProjectViewToggle: React.FC<ProjectViewToggleProps> = ({ className }) => {
   const { view, setView } = useProjectView();
   const { t } = useLocale();
 
@@ -45,16 +43,8 @@ export const ProjectViewToggle: React.FC<ProjectViewToggleProps> = ({
           value={option.value}
           className="view-toggle__item"
           data-view-option={option.value}
-          aria-label={
-            option.value === "cards"
-              ? t.projects.viewAsCards
-              : t.projects.viewAsList
-          }
-          title={
-            option.value === "cards"
-              ? t.projects.viewAsCards
-              : t.projects.viewAsList
-          }
+          aria-label={option.value === "cards" ? t.projects.viewAsCards : t.projects.viewAsList}
+          title={option.value === "cards" ? t.projects.viewAsCards : t.projects.viewAsList}
         >
           {option.icon}
           <span className="view-toggle__label">{option.label}</span>

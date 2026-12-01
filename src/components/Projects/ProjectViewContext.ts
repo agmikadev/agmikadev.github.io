@@ -30,9 +30,7 @@ export interface ProjectViewContextValue {
   setView: (view: ProjectView) => void;
 }
 
-export const ProjectViewContext = createContext<ProjectViewContextValue | null>(
-  null,
-);
+export const ProjectViewContext = createContext<ProjectViewContextValue | null>(null);
 
 export const useProjectView = (): ProjectViewContextValue => {
   const context = useContext(ProjectViewContext);

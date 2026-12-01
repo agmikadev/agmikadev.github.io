@@ -14,10 +14,7 @@ interface MissionsTabProps {
 const PlanetMissions: React.FC<{ planet: PlanetModel }> = ({ planet }) => {
   const missions = useMissions(planet.id);
   const { t } = useLocale();
-  const relevantMissions = useMemo(
-    () => [...missions].sort(compareMissions),
-    [missions],
-  );
+  const relevantMissions = useMemo(() => [...missions].sort(compareMissions), [missions]);
 
   return (
     <ProjectCollection

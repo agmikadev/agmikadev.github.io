@@ -100,18 +100,18 @@ Local Playwright runs use the installed Microsoft Edge; CI installs Chromium.
 
 ## Quality gates and testing
 
-| Script | What it runs | In CI |
-|---|---|---|
-| `npm run lint` | ESLint | yes |
-| `npm run lint:css` | Stylelint | yes |
-| `npm run check:tokens` | layout-dimension token guard | yes |
-| `npm run check:techs` | every canonical technology has a category | yes |
-| `npm run typecheck` | `tsc -b` for app, scripts and tests | yes |
-| `npm run worker:typecheck` | Worker TypeScript | yes |
-| `npm run d1:seed:check` | committed `worker/seed.sql` matches its sources | yes |
-| `npm test` | Vitest unit tests | yes |
-| `npm run test:visual` | full Playwright suite (local, incl. `@pixel`) | no |
-| `npm run test:e2e:ci` | Playwright minus `@pixel`, against `vite preview` | yes |
+| Script                     | What it runs                                      | In CI |
+| -------------------------- | ------------------------------------------------- | ----- |
+| `npm run lint`             | ESLint                                            | yes   |
+| `npm run lint:css`         | Stylelint                                         | yes   |
+| `npm run check:tokens`     | layout-dimension token guard                      | yes   |
+| `npm run check:techs`      | every canonical technology has a category         | yes   |
+| `npm run typecheck`        | `tsc -b` for app, scripts and tests               | yes   |
+| `npm run worker:typecheck` | Worker TypeScript                                 | yes   |
+| `npm run d1:seed:check`    | committed `worker/seed.sql` matches its sources   | yes   |
+| `npm test`                 | Vitest unit tests                                 | yes   |
+| `npm run test:visual`      | full Playwright suite (local, incl. `@pixel`)     | no    |
+| `npm run test:e2e:ci`      | Playwright minus `@pixel`, against `vite preview` | yes   |
 
 SALTO pixel baselines are `win32` files generated locally:
 

@@ -25,8 +25,14 @@ interface DashboardProps {
 
 const BACK_ICON = (
   <svg
-    width="15" height="15" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
+    width="15"
+    height="15"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
     aria-hidden="true"
   >
     <path d="M19 12H5M12 19l-7-7 7-7" />
@@ -79,7 +85,10 @@ export const Dashboard: React.FC<DashboardProps> = ({ planet, isFetched, onBack 
               </div>
               <div className="planet-hud__info">
                 <div className="planet-hud__kicker">{t.dashboard.sector(planetCodename)}</div>
-                <h1 className="planet-hud__title" style={{ "--planet-title-color": themeColor } as React.CSSProperties}>
+                <h1
+                  className="planet-hud__title"
+                  style={{ "--planet-title-color": themeColor } as React.CSSProperties}
+                >
                   <StarBurst size={22} /> {planetArea}
                 </h1>
                 <div className="planet-hud__debrief">
@@ -99,15 +108,15 @@ export const Dashboard: React.FC<DashboardProps> = ({ planet, isFetched, onBack 
 
           <div className="planet-hud__right">
             {isFetched && (
-              <Tabs
-                value={activeTab}
-                onValueChange={setActiveTab}
-                className="planet-hud__tabs"
-              >
+              <Tabs value={activeTab} onValueChange={setActiveTab} className="planet-hud__tabs">
                 <div className="planet-hud__tabs-header">
                   <TabsList>
-                    <TabsTrigger value="missions"><StarBurst size={14} /> {t.dashboard.projectsTab}</TabsTrigger>
-                    <TabsTrigger value="analytics"><StarBurst size={14} /> {t.dashboard.skillsTab}</TabsTrigger>
+                    <TabsTrigger value="missions">
+                      <StarBurst size={14} /> {t.dashboard.projectsTab}
+                    </TabsTrigger>
+                    <TabsTrigger value="analytics">
+                      <StarBurst size={14} /> {t.dashboard.skillsTab}
+                    </TabsTrigger>
                   </TabsList>
                   <div className="planet-hud__tabs-tools">
                     {!isBelt && (
@@ -124,18 +133,10 @@ export const Dashboard: React.FC<DashboardProps> = ({ planet, isFetched, onBack 
                 >
                   <div className="planet-hud__content">
                     <TabsContent value="missions">
-                      {isBelt ? (
-                        <MissionsTab variant="belt" />
-                      ) : (
-                        <MissionsTab planet={planet} />
-                      )}
+                      {isBelt ? <MissionsTab variant="belt" /> : <MissionsTab planet={planet} />}
                     </TabsContent>
                     <TabsContent value="analytics">
-                      {isBelt ? (
-                        <AnalyticsTab variant="belt" />
-                      ) : (
-                        <AnalyticsTab planet={planet} />
-                      )}
+                      {isBelt ? <AnalyticsTab variant="belt" /> : <AnalyticsTab planet={planet} />}
                     </TabsContent>
                   </div>
                 </div>

@@ -202,7 +202,9 @@
   background: var(--theme-color);
   color: hsl(var(--primary-foreground));
   border-color: var(--theme-color);
-  box-shadow: inset 0 0 10px hsl(var(--ink) / 50%), 0 0 10px var(--theme-color);
+  box-shadow:
+    inset 0 0 10px hsl(var(--ink) / 50%),
+    0 0 10px var(--theme-color);
 }
 
 .project-card__tag--button {
@@ -212,7 +214,9 @@
 
 .project-card__tag--button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px hsl(var(--ink) / 40%), 0 0 16px var(--theme-color);
+  box-shadow:
+    0 8px 24px hsl(var(--ink) / 40%),
+    0 0 16px var(--theme-color);
 }
 
 .project-card__tag--more {

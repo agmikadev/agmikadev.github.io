@@ -49,9 +49,7 @@ function allowedOrigins(env: Env): string[] {
     .map((origin) => origin.trim())
     .filter(Boolean);
 
-  return configured && configured.length > 0
-    ? configured
-    : DEFAULT_ALLOWED_ORIGINS;
+  return configured && configured.length > 0 ? configured : DEFAULT_ALLOWED_ORIGINS;
 }
 
 export function corsHeaders(request: Request, env: Env): Record<string, string> {
@@ -152,8 +150,7 @@ async function listMissions(
              ORDER BY m.featured DESC, m.sort_order ASC`;
     bindings.push(planet);
   } else {
-    query =
-      "SELECT * FROM missions WHERE is_belt = 0 ORDER BY featured DESC, sort_order ASC";
+    query = "SELECT * FROM missions WHERE is_belt = 0 ORDER BY featured DESC, sort_order ASC";
   }
 
   const statement = env.DB.prepare(query);
@@ -165,9 +162,9 @@ async function listMissions(
 }
 
 async function readVisitTotal(env: Env): Promise<number | null> {
-  const row = await env.DB.prepare(
-    "SELECT total FROM visit_counter WHERE id = 1",
-  ).first<{ total: number }>();
+  const row = await env.DB.prepare("SELECT total FROM visit_counter WHERE id = 1").first<{
+    total: number;
+  }>();
   return row?.total ?? null;
 }
 
@@ -220,9 +217,7 @@ async function handleVisits(request: Request, env: Env): Promise<Response> {
   }
 
   const path =
-    typeof body.path === "string" && body.path.startsWith("/")
-      ? body.path.slice(0, 200)
-      : "/";
+    typeof body.path === "string" && body.path.startsWith("/") ? body.path.slice(0, 200) : "/";
   const referrer =
     typeof body.referrer === "string"
       ? body.referrer.slice(0, 500)
@@ -234,13 +229,10 @@ async function handleVisits(request: Request, env: Env): Promise<Response> {
     env.DB.prepare(
       "INSERT INTO visits (path, referrer, country, user_agent) VALUES (?, ?, ?, ?)",
     ).bind(path, referrer, country, userAgent),
-    env.DB.prepare(
-      "UPDATE visit_counter SET total = total + 1 WHERE id = 1 RETURNING total",
-    ),
+    env.DB.prepare("UPDATE visit_counter SET total = total + 1 WHERE id = 1 RETURNING total"),
   ]);
 
-  const total =
-    (counter.results?.[0] as { total?: number } | undefined)?.total ?? null;
+  const total = (counter.results?.[0] as { total?: number } | undefined)?.total ?? null;
 
   return json(request, env, { total }, 201, {
     "Cache-Control": "no-store",
@@ -307,13 +299,9 @@ export default {
         const belt = url.searchParams.get("belt") === "1";
         const missions = await listMissions(env, belt ? "ai-belt" : planet);
 
-        return json(
-          request,
-          env,
-          { missions, count: missions.length, source: "d1" },
-          200,
-          { "Cache-Control": "public, max-age=60, s-maxage=300" },
-        );
+        return json(request, env, { missions, count: missions.length, source: "d1" }, 200, {
+          "Cache-Control": "public, max-age=60, s-maxage=300",
+        });
       }
 
       const missionMatch = url.pathname.match(/^\/v1\/missions\/([^/]+)$/);

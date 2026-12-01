@@ -1,23 +1,13 @@
 import { expect, test } from "@playwright/test";
-import {
-  bootstrap,
-  columnCount,
-  dynamicMasks,
-  openSalto,
-  switchProjectView,
-} from "./helpers";
+import { bootstrap, columnCount, dynamicMasks, openSalto, switchProjectView } from "./helpers";
 
 test.describe("project view switch", () => {
-  test("defaults to cards and keeps the chosen layout across screens", async ({
-    page,
-  }) => {
+  test("defaults to cards and keeps the chosen layout across screens", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 1000 });
     await bootstrap(page);
     await openSalto(page);
 
-    await expect(
-      page.locator('.project-collection[data-view="cards"]'),
-    ).toBeVisible();
+    await expect(page.locator('.project-collection[data-view="cards"]')).toBeVisible();
     await expect(page.locator(".project-card").first()).toBeVisible();
 
     await switchProjectView(page, "list");
@@ -26,21 +16,15 @@ test.describe("project view switch", () => {
     await page.reload();
     await page.locator(".console").waitFor();
     await openSalto(page);
-    await expect(
-      page.locator('.project-collection[data-view="list"]'),
-    ).toBeVisible();
+    await expect(page.locator('.project-collection[data-view="list"]')).toBeVisible();
 
     await switchProjectView(page, "cards");
-    await expect(
-      page.locator('.project-collection[data-view="cards"]'),
-    ).toBeVisible();
+    await expect(page.locator('.project-collection[data-view="cards"]')).toBeVisible();
   });
 });
 
 test.describe("SALTO case view", () => {
-  test("takes the whole results area and restores focus on Escape", async ({
-    page,
-  }) => {
+  test("takes the whole results area and restores focus on Escape", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 1000 });
     await bootstrap(page);
     await openSalto(page);
@@ -63,9 +47,7 @@ test.describe("SALTO case view", () => {
     await expect(page.locator(".project-card__expand").first()).toBeFocused();
   });
 
-  test("shows the impact line, architecture and decisions of a case", async ({
-    page,
-  }) => {
+  test("shows the impact line, architecture and decisions of a case", async ({ page }) => {
     await bootstrap(page);
     await openSalto(page);
 
@@ -96,9 +78,7 @@ test.describe("SALTO case view", () => {
     await expect(page.locator(".orbit__salto")).toBeVisible();
   });
 
-  test("returns focus to the sidebar case after closing SALTO", async ({
-    page,
-  }) => {
+  test("returns focus to the sidebar case after closing SALTO", async ({ page }) => {
     await bootstrap(page);
 
     await page.getByRole("button", { name: "Abrir case Hellz" }).click();
@@ -114,9 +94,7 @@ test.describe("SALTO case view", () => {
     ).toBeFocused();
   });
 
-  test("ranks flagship cases first and keeps archive work last", async ({
-    page,
-  }) => {
+  test("ranks flagship cases first and keeps archive work last", async ({ page }) => {
     await bootstrap(page);
     await openSalto(page);
 
@@ -126,10 +104,7 @@ test.describe("SALTO case view", () => {
     for (const name of ["Hellz", "SmartKitchen", "FootScout"]) {
       expect(firstThree).toContain(name);
     }
-    await expect(page.locator(".project-card").last()).toHaveAttribute(
-      "data-tier",
-      "archive",
-    );
+    await expect(page.locator(".project-card").last()).toHaveAttribute("data-tier", "archive");
   });
 
   test("caps the card grid at two columns on wide desktops", async ({ page }) => {
@@ -154,9 +129,7 @@ test.describe("SALTO case view", () => {
     await expect(page.locator(".project-case")).toHaveCount(0);
 
     await page.setViewportSize({ width: 844, height: 390 });
-    await expect
-      .poll(() => columnCount(page, ".project-collection--cards"))
-      .toBe(2);
+    await expect.poll(() => columnCount(page, ".project-collection--cards")).toBe(2);
 
     await page.locator(".project-card__expand").first().click();
     await expect(page.locator(".project-case")).toBeVisible();
@@ -165,9 +138,7 @@ test.describe("SALTO case view", () => {
 });
 
 test.describe("SALTO project disclosure", () => {
-  test("opens details from the title control and from the row body", async ({
-    page,
-  }) => {
+  test("opens details from the title control and from the row body", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 1000 });
     await bootstrap(page);
     await openSalto(page);

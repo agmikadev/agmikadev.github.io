@@ -165,24 +165,11 @@ export const cvProfile: CvProfile = {
     },
     {
       label: "Dados",
-      items: [
-        "PostgreSQL",
-        "Cloudflare D1",
-        "Supabase",
-        "Turso",
-        "Drizzle ORM",
-        "Sequelize",
-      ],
+      items: ["PostgreSQL", "Cloudflare D1", "Supabase", "Turso", "Drizzle ORM", "Sequelize"],
     },
     {
       label: "Infra & Deploy",
-      items: [
-        "Cloudflare Workers",
-        "Vercel",
-        "GitHub Pages",
-        "Docker",
-        "GitHub Actions",
-      ],
+      items: ["Cloudflare Workers", "Vercel", "GitHub Pages", "Docker", "GitHub Actions"],
     },
     {
       label: "Design",

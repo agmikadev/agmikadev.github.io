@@ -1,6 +1,6 @@
 // Certifique-se de que o CSS abaixo esteja no arquivo correto (ex: SideStrip.css)
 
-import avatarImg from '/angelo.webp';
+import avatarImg from "/angelo.webp";
 import { cvProfile } from "../../Cv/data/profile";
 import { useLocale } from "@/i18n/use-locale";
 import { LOCALE_LANG } from "@/i18n/locale";
@@ -10,7 +10,6 @@ export const AstronautHeader = () => {
 
   return (
     <div className="profile-header">
-
       {/* 1. O AVATAR (Centralizado e Compacto) */}
       <div className="avatar-wrapper">
         {/* Anel decorativo girando */}
@@ -36,12 +35,9 @@ export const AstronautHeader = () => {
 
       {/* 2. O BLOCO DE TEXTO (Nome + Função colados) */}
       <div className="header-text-block">
-        <h2 className="profile-name">
-          {cvProfile.name.toLocaleUpperCase(LOCALE_LANG[locale])}
-        </h2>
+        <h2 className="profile-name">{cvProfile.name.toLocaleUpperCase(LOCALE_LANG[locale])}</h2>
         <span className="profile-role">{t.profileHeader.role}</span>
       </div>
-
     </div>
   );
 };

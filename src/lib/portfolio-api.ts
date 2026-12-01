@@ -1,12 +1,9 @@
 import type { MissionType } from "@/components/Planetary/data/MissionData";
 import { normalizeMissionList } from "@/lib/mission-guards";
 
-const DEFAULT_API_BASE =
-  "https://star-system-portfolio-api.agmikadesign.workers.dev";
+const DEFAULT_API_BASE = "https://star-system-portfolio-api.agmikadesign.workers.dev";
 
-const API_BASE = (
-  import.meta.env.VITE_PORTFOLIO_API_URL || DEFAULT_API_BASE
-).replace(/\/$/, "");
+const API_BASE = (import.meta.env.VITE_PORTFOLIO_API_URL || DEFAULT_API_BASE).replace(/\/$/, "");
 
 const REQUEST_TIMEOUT_MS = 3500;
 
@@ -74,9 +71,7 @@ export async function loadMissions(
   if (!options.force && missionsInflight) return missionsInflight;
 
   const cacheBust = options.force ? `&t=${Date.now()}` : "";
-  const pending = request<MissionsResponse>(
-    `/v1/missions?v=${DATA_VERSION}${cacheBust}`,
-  )
+  const pending = request<MissionsResponse>(`/v1/missions?v=${DATA_VERSION}${cacheBust}`)
     .then((data) => normalizeMissionList(data?.missions))
     .then((list) => {
       if (list) missionsCache = list;

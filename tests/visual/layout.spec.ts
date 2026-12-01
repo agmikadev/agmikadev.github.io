@@ -19,9 +19,7 @@ for (const viewport of VIEWPORTS) {
   test.describe(`layout @ ${viewport.width}`, () => {
     test.use({ viewport });
 
-    test("orbit keeps the console chrome and the sun visible", async ({
-      page,
-    }) => {
+    test("orbit keeps the console chrome and the sun visible", async ({ page }) => {
       await bootstrap(page);
 
       const body = await measureBox(page, ".console__body");
@@ -52,16 +50,12 @@ for (const viewport of VIEWPORTS) {
       }
     });
 
-    test("SALTO index adapts columns and technology navigation", async ({
-      page,
-    }) => {
+    test("SALTO index adapts columns and technology navigation", async ({ page }) => {
       await bootstrap(page);
       await openSalto(page);
 
       expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
-      expect(await horizontalOverflow(page, ".salto__list")).toBeLessThanOrEqual(
-        0,
-      );
+      expect(await horizontalOverflow(page, ".salto__list")).toBeLessThanOrEqual(0);
       await expect(page.locator(".salto__back")).toBeVisible();
 
       if (viewport.width <= 768) {
@@ -69,17 +63,11 @@ for (const viewport of VIEWPORTS) {
         expect(back).not.toBeNull();
         expect(back!.width).toBeGreaterThanOrEqual(44);
         expect(back!.height).toBeGreaterThanOrEqual(44);
-        await expect(
-          page.locator(".salto__back .screen-action__label"),
-        ).toBeHidden();
+        await expect(page.locator(".salto__back .screen-action__label")).toBeHidden();
       }
 
-      const cardColumns = await columnCount(
-        page,
-        ".salto .project-collection--cards",
-      );
-      const expectedCardColumns =
-        viewport.width > 768 ? 2 : 1;
+      const cardColumns = await columnCount(page, ".salto .project-collection--cards");
+      const expectedCardColumns = viewport.width > 768 ? 2 : 1;
       expect(cardColumns).toBe(expectedCardColumns);
 
       await switchProjectView(page, "list");
@@ -88,9 +76,7 @@ for (const viewport of VIEWPORTS) {
       expect(columns).toBe(expectedColumns);
 
       await switchProjectView(page, "cards");
-      expect(await horizontalOverflow(page, ".salto__list")).toBeLessThanOrEqual(
-        0,
-      );
+      expect(await horizontalOverflow(page, ".salto__list")).toBeLessThanOrEqual(0);
       await expect(page.locator(".project-card").first()).toBeVisible();
 
       if (viewport.width >= 1280) {
@@ -113,9 +99,7 @@ for (const viewport of VIEWPORTS) {
         expect(back).not.toBeNull();
         expect(back!.width).toBeGreaterThanOrEqual(44);
         expect(back!.height).toBeGreaterThanOrEqual(44);
-        await expect(
-          page.locator(".planet-hud__back .screen-action__label"),
-        ).toBeHidden();
+        await expect(page.locator(".planet-hud__back .screen-action__label")).toBeHidden();
       }
 
       const stage = await measureBox(page, ".console__stage");

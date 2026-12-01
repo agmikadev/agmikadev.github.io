@@ -13,8 +13,12 @@
 }
 
 @keyframes belt-flow {
-  from { stroke-dashoffset: 0; }
-  to { stroke-dashoffset: -20; }
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -20;
+  }
 }
 
 .orbit__belt-node {
@@ -22,6 +26,11 @@
 }
 
 @keyframes belt-pulse {
-  0%, 100% { opacity: 0.3; }
-  50% { opacity: 0.7; }
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.7;
+  }
 }

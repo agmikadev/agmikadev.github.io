@@ -6,11 +6,7 @@ interface TerminalTextProps {
   onComplete?: () => void;
 }
 
-export const TerminalText: React.FC<TerminalTextProps> = ({ 
-  text, 
-  speed = 30,
-  onComplete 
-}) => {
+export const TerminalText: React.FC<TerminalTextProps> = ({ text, speed = 30, onComplete }) => {
   const [displayedText, setDisplayedText] = useState("");
 
   useEffect(() => {
@@ -23,7 +19,7 @@ export const TerminalText: React.FC<TerminalTextProps> = ({
         currentIndex++;
       } else {
         clearInterval(interval);
-        if (onComplete) onComplete(); 
+        if (onComplete) onComplete();
       }
     }, speed);
 

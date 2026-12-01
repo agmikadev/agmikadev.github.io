@@ -71,14 +71,10 @@ export const CvPreview: React.FC<CvPreviewProps> = ({ missions, onClose }) => {
       aria-label={t.cv.dialogAria(cvProfile.name)}
     >
       <header className="cv-overlay__toolbar">
-        <div className="cv-overlay__title">
-          {t.cv.dialogTitle(cvProfile.name)}
-        </div>
+        <div className="cv-overlay__title">{t.cv.dialogTitle(cvProfile.name)}</div>
 
         <div className="cv-overlay__actions">
-          <span className="cv-overlay__hint">
-            {t.cv.hint}
-          </span>
+          <span className="cv-overlay__hint">{t.cv.hint}</span>
           <button
             ref={printRef}
             type="button"
@@ -88,12 +84,7 @@ export const CvPreview: React.FC<CvPreviewProps> = ({ missions, onClose }) => {
           >
             {ready ? t.cv.savePdf : t.cv.preparing}
           </button>
-          <button
-            ref={closeRef}
-            type="button"
-            className="cv-overlay__action"
-            onClick={onClose}
-          >
+          <button ref={closeRef} type="button" className="cv-overlay__action" onClick={onClose}>
             {t.cv.close}
           </button>
         </div>

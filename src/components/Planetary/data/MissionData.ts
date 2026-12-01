@@ -1,7 +1,4 @@
-import {
-  MISSION_PERSPECTIVES,
-  type MissionPerspectives,
-} from "./perspectives";
+import { MISSION_PERSPECTIVES, type MissionPerspectives } from "./perspectives";
 
 export interface MissionType {
   id: string;
@@ -53,8 +50,7 @@ const MISSIONS: MissionType[] = [
       "App em produção na Vercel com dados reais no D1 e auth no Neon; todas as telas leem e escrevem no banco.",
     aiWorkflow:
       "Leitura do Figma via MCP/REST, extração de tokens, auditoria de design e implementação assistida por IA.",
-    impactMetric:
-      "9 áreas funcionais · 4 perfis de acesso · em produção com dados reais",
+    impactMetric: "9 áreas funcionais · 4 perfis de acesso · em produção com dados reais",
     architecture: ["Next.js (Vercel)", "Better Auth", "Hono Worker + Zod", "Cloudflare D1"],
     decisions: [
       {
@@ -82,9 +78,7 @@ const MISSIONS: MissionType[] = [
       "Zod",
       "Vercel",
     ],
-    external_links: [
-      { label: "Live Demo", url: "https://smartkitchen-ui.vercel.app" },
-    ],
+    external_links: [{ label: "Live Demo", url: "https://smartkitchen-ui.vercel.app" }],
     imageUrl: "/projects/smartkitchen.webp",
     featured: true,
   },
@@ -110,8 +104,7 @@ const MISSIONS: MissionType[] = [
       "Painel em produção usado pela guilda, com dados append-only e rankings calculados no banco; cada jogador vê sua posição na própria classe.",
     aiWorkflow:
       "Pipeline de OCR com pré-processamento, whitelist de dígitos e validação humana antes de persistir; amostras reais usadas como harness de regressão.",
-    impactMetric:
-      "Em uso pela guilda: 160 jogadores ranqueados por classe e função",
+    impactMetric: "Em uso pela guilda: 160 jogadores ranqueados por classe e função",
     architecture: ["PWA React + Tesseract.js", "Supabase Auth", "Postgres (RLS + RPCs)", "Vercel"],
     decisions: [
       {
@@ -172,8 +165,7 @@ const MISSIONS: MissionType[] = [
       "Fazer o score refletir o que a divisão procura sem esconder a matemática; cada mudança de peso precisa ser explicável e comparável.",
     impact:
       "v1.0 + v1.1 em produção, com 20 planos concluídos e o fluxo observação → score → decisão fechado.",
-    impactMetric:
-      "v1.0 + v1.1 em produção · fluxo observação → score → decisão completo",
+    impactMetric: "v1.0 + v1.1 em produção · fluxo observação → score → decisão completo",
     architecture: ["React Router 7 (SSR)", "Zod + React Hook Form", "Turso / libSQL", "Vercel"],
     decisions: [
       {
@@ -226,8 +218,7 @@ const MISSIONS: MissionType[] = [
       "Manter pureza de tokens em todos os componentes sem engessar a evolução do sistema; cada novo componente precisa nascer do token, não do pixel.",
     impact:
       "Design system navegável e publicado, usado como referência viva de consistência visual e arquitetura de tokens.",
-    impactMetric:
-      "766 linhas de tokens · nenhum valor hardcoded nos componentes",
+    impactMetric: "766 linhas de tokens · nenhum valor hardcoded nos componentes",
     architecture: ["Tokens CSS + TS", "Primitives", "Atoms", "Organisms", "Docs interativas"],
     decisions: [
       {
@@ -236,14 +227,7 @@ const MISSIONS: MissionType[] = [
         tradeoff: "Todo componente novo exige criar ou reutilizar um token antes do pixel.",
       },
     ],
-    technologies: [
-      "React",
-      "TypeScript",
-      "Vite",
-      "CSS",
-      "Design Tokens",
-      "Vercel",
-    ],
+    technologies: ["React", "TypeScript", "Vite", "CSS", "Design Tokens", "Vercel"],
     external_links: [
       { label: "Live Demo", url: "https://ui-maga.vercel.app" },
       { label: "GitHub", url: "https://github.com/angelomikaa/UIMaga" },
@@ -302,8 +286,7 @@ const MISSIONS: MissionType[] = [
     summary:
       "Este site: um índice 3D de projetos com dois fluxos de navegação (órbita e índice expresso), conteúdo servido por uma API edge com fallback estático e um CV gerado dos mesmos dados.",
     planetIds: ["interactron", "nodeon", "logus-prime", "infra-x", "ai-belt"],
-    impactMetric:
-      "47 testes Playwright · layout validado em 4 larguras · bundle inicial de 374 KB",
+    impactMetric: "47 testes Playwright · layout validado em 4 larguras · bundle inicial de 374 KB",
     highlights: [
       "Linter de design tokens no CI: valores de layout fora de tokens.css bloqueiam o build",
       "Testes de layout (1440/1280/1024/768), teclado/foco, reduced motion e snapshots de pixel do índice",
@@ -315,17 +298,24 @@ const MISSIONS: MissionType[] = [
       "Manter uma cena 3D e uma metáfora espacial sem esconder o conteúdo: recrutadores precisam chegar a um case em um clique, e o site tem que funcionar se a API cair.",
     impact:
       "Site estático no GitHub Pages com conteúdo atualizável via D1 sem novo deploy, acessível por teclado e com movimento reduzido, protegido por gates de CI.",
-    architecture: ["React 19 + Vite (GitHub Pages)", "Cloudflare Worker", "D1", "Fallback estático em TypeScript"],
+    architecture: [
+      "React 19 + Vite (GitHub Pages)",
+      "Cloudflare Worker",
+      "D1",
+      "Fallback estático em TypeScript",
+    ],
     decisions: [
       {
         decision: "Conteúdo em D1 com o arquivo TypeScript como fonte de verdade e fallback",
         why: "O site nunca fica vazio: se o Worker falhar, o visitante vê o mesmo conteúdo estático.",
-        tradeoff: "Duas cópias do conteúdo para manter sincronizadas (resolvido com um gerador de seed).",
+        tradeoff:
+          "Duas cópias do conteúdo para manter sincronizadas (resolvido com um gerador de seed).",
       },
       {
         decision: "Testes visuais e de layout em vez de testes unitários de componente",
         why: "Os bugs reais deste projeto são de layout, foco e teclado, não de lógica pura.",
-        tradeoff: "Suite mais lenta e snapshots sensíveis ao sistema operacional (pixels só localmente).",
+        tradeoff:
+          "Suite mais lenta e snapshots sensíveis ao sistema operacional (pixels só localmente).",
       },
       {
         decision: "Tokens obrigatórios via linter próprio",
@@ -521,15 +511,8 @@ const MISSIONS: MissionType[] = [
       "Sistema funcional que reduziu significativamente o desperdício de material na indústria vidreira, gerando layouts de corte otimizados automaticamente.",
     aiWorkflow:
       "IA assistindo na seleção de heurísticas para o algoritmo de bin packing e validação de resultados. Análise preditiva para estimar desperdício antes do corte real. Debug automatizado de edge cases na lógica de otimização.",
-    technologies: [
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "Git",
-    ],
-    external_links: [
-      { label: "GitHub", url: "https://github.com/angelomikaa/MaxVidro" },
-    ],
+    technologies: ["HTML", "CSS", "JavaScript", "Git"],
+    external_links: [{ label: "GitHub", url: "https://github.com/angelomikaa/MaxVidro" }],
   },
 ];
 

@@ -13,10 +13,7 @@ interface ErrorBoundaryState {
  * Keeps an optional subtree (the lazy 3D planet, the CV preview) from taking
  * the whole console down when it fails to load or render.
  */
-export class ErrorBoundary extends React.Component<
-  ErrorBoundaryProps,
-  ErrorBoundaryState
-> {
+export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundaryState> {
   state: ErrorBoundaryState = { hasError: false };
 
   static getDerivedStateFromError(): ErrorBoundaryState {

@@ -24,9 +24,9 @@
   animation: fade-in 0.6s ease-out forwards;
 }
 
-.console__sidebar::-webkit-scrollbar { width: 0px; }
-
-
+.console__sidebar::-webkit-scrollbar {
+  width: 0px;
+}
 
 /* =========================================
    1. HEADER COMPACTO
@@ -273,8 +273,14 @@ SOCIALS
   font-size: var(--text-micro);
 }
 
-.info-row .label { color: hsl(var(--muted-foreground)); }
-.info-row .value { color: hsl(var(--hud-text-primary)); font-weight: 600; text-align: right; }
+.info-row .label {
+  color: hsl(var(--muted-foreground));
+}
+.info-row .value {
+  color: hsl(var(--hud-text-primary));
+  font-weight: 600;
+  text-align: right;
+}
 
 .status-active {
   display: inline-flex;
@@ -309,7 +315,9 @@ SOCIALS
   text-transform: uppercase;
 }
 
-.copyright { color: hsl(var(--foreground) / 15%); }
+.copyright {
+  color: hsl(var(--foreground) / 15%);
+}
 
 /* PT/EN switch in the sidebar footer */
 .locale-toggle {
@@ -405,6 +413,4 @@ SOCIALS
     height: auto;
     padding: var(--space-4);
   }
-
-
 }

@@ -40,15 +40,15 @@ npm run d1:seed:generate
 
 ## Endpoints
 
-| Método | Rota | Descrição |
-|---|---|---|
-| GET | `/health` | Health check |
-| GET | `/v1/missions` | Todos os projetos (planetas) |
-| GET | `/v1/missions?planet=interactron` | Filtra por área/planeta |
-| GET | `/v1/missions?belt=1` | Relatórios do cinturão de IA |
-| GET | `/v1/missions/:id` | Um projeto |
-| POST | `/v1/visits` | Registra uma sessão anônima |
-| GET | `/v1/stats` | Total de visitas e projetos |
+| Método | Rota                              | Descrição                    |
+| ------ | --------------------------------- | ---------------------------- |
+| GET    | `/health`                         | Health check                 |
+| GET    | `/v1/missions`                    | Todos os projetos (planetas) |
+| GET    | `/v1/missions?planet=interactron` | Filtra por área/planeta      |
+| GET    | `/v1/missions?belt=1`             | Relatórios do cinturão de IA |
+| GET    | `/v1/missions/:id`                | Um projeto                   |
+| POST   | `/v1/visits`                      | Registra uma sessão anônima  |
+| GET    | `/v1/stats`                       | Total de visitas e projetos  |
 
 O `POST /v1/visits` aceita:
 

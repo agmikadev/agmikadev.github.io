@@ -39,7 +39,8 @@ const NeuralMesh: React.FC<{ color: string; paused: boolean }> = ({ color, pause
     for (let i = 0; i < indices.length; i += 3) {
       const tri = [indices[i], indices[i + 1], indices[i + 2]];
       for (let j = 0; j < 3; j++) {
-        const a = tri[j], b = tri[(j + 1) % 3];
+        const a = tri[j],
+          b = tri[(j + 1) % 3];
         const key = Math.min(a, b) + "-" + Math.max(a, b);
         if (!set.has(key)) {
           set.add(key);
@@ -63,7 +64,10 @@ const NeuralMesh: React.FC<{ color: string; paused: boolean }> = ({ color, pause
   const nodeGeo = useMemo(() => new THREE.SphereGeometry(0.06, 8, 8), []);
   const nodeMat = useMemo(() => new THREE.MeshBasicMaterial({ color }), [color]);
   const pulseGeo = useMemo(() => new THREE.SphereGeometry(0.12, 8, 8), []);
-  const pulseMat = useMemo(() => new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.3 }), [color]);
+  const pulseMat = useMemo(
+    () => new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.3 }),
+    [color],
+  );
 
   const dummy = useMemo(() => new THREE.Object3D(), []);
 
@@ -162,9 +166,9 @@ const PlanetMesh: React.FC<{ planet: PlanetModel; paused: boolean }> = ({ planet
   const ring1MeshRef = useRef<THREE.Mesh>(null);
   const ring2MeshRef = useRef<THREE.Mesh>(null);
 
-  const isAIBelt = planet.shape === 'belt';
-  const isSolidHexagon = planet.shape === 'hexagon';
-  const isWireframeVariant = planet.variant === 'wireframe';
+  const isAIBelt = planet.shape === "belt";
+  const isSolidHexagon = planet.shape === "hexagon";
+  const isWireframeVariant = planet.variant === "wireframe";
 
   const baseRadius = 1.5;
 
@@ -203,10 +207,7 @@ const PlanetMesh: React.FC<{ planet: PlanetModel; paused: boolean }> = ({ planet
 
   return (
     <group>
-      <mesh
-        ref={coreMeshRef}
-        rotation={isSolidHexagon ? [Math.PI / 2, 0, 0] : [0, 0, 0]}
-      >
+      <mesh ref={coreMeshRef} rotation={isSolidHexagon ? [Math.PI / 2, 0, 0] : [0, 0, 0]}>
         {renderCoreGeometry()}
         <meshStandardMaterial
           color={planet.color}
@@ -237,7 +238,7 @@ const PlanetMesh: React.FC<{ planet: PlanetModel; paused: boolean }> = ({ planet
 };
 
 export const Planet3D: React.FC<Planet3DProps> = ({ planet }) => {
-  const isAIBelt = planet.shape === 'belt';
+  const isAIBelt = planet.shape === "belt";
   const prefersReducedMotion = usePrefersReducedMotion();
 
   return (
@@ -248,7 +249,9 @@ export const Planet3D: React.FC<Planet3DProps> = ({ planet }) => {
         frameloop={prefersReducedMotion ? "demand" : "always"}
       >
         <ambientLight intensity={0.5} />
-        {!isAIBelt && <directionalLight position={[5, 5, 5]} intensity={1.5} color={planet.color} />}
+        {!isAIBelt && (
+          <directionalLight position={[5, 5, 5]} intensity={1.5} color={planet.color} />
+        )}
         {!isAIBelt && <pointLight position={[-5, -5, -5]} intensity={0.5} color="white" />}
 
         {isAIBelt ? (
@@ -263,11 +266,7 @@ export const Planet3D: React.FC<Planet3DProps> = ({ planet }) => {
           autoRotateSpeed={0.5}
         />
         <Environment resolution={64}>
-          <Lightformer
-            intensity={2}
-            position={[0, 5, -5]}
-            scale={[10, 5, 1]}
-          />
+          <Lightformer intensity={2} position={[0, 5, -5]} scale={[10, 5, 1]} />
           <Lightformer
             intensity={1}
             position={[-5, 0, 0]}

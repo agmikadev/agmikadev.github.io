@@ -7,9 +7,7 @@ interface ExternalLinkIconProps {
 }
 
 /** Decorative arrow that marks a link as opening outside the portfolio. */
-export const ExternalLinkIcon: React.FC<ExternalLinkIconProps> = ({
-  className,
-}) => (
+export const ExternalLinkIcon: React.FC<ExternalLinkIconProps> = ({ className }) => (
   <svg
     className={cn("external-link-icon", className)}
     viewBox="0 0 24 24"

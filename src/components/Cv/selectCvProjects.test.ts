@@ -42,12 +42,7 @@ describe("selectCvProjects", () => {
       m({
         id: "full-stack",
         year: "2025",
-        technologies: [
-          "React",
-          "Node.js",
-          "PostgreSQL",
-          "Cloudflare Workers",
-        ],
+        technologies: ["React", "Node.js", "PostgreSQL", "Cloudflare Workers"],
       }),
     ];
 

@@ -51,7 +51,7 @@ export const ProjectCollection: React.FC<ProjectCollectionProps> = ({
   // grid takes over without an effect or a second render pass.
   const activeCase =
     caseState && missions.some((mission) => mission.id === caseState.id)
-      ? missions.find((mission) => mission.id === caseState.id) ?? caseState
+      ? (missions.find((mission) => mission.id === caseState.id) ?? caseState)
       : null;
 
   const openCase = useCallback((mission: ProjectData) => {

@@ -27,10 +27,7 @@ function objectOrUndefined(value: unknown): MissionPerspectives | undefined {
   return isRecord(value) ? (value as MissionPerspectives) : undefined;
 }
 
-function normalizeLinks(
-  value: unknown,
-  protocols: string[],
-): { label: string; url: string }[] {
+function normalizeLinks(value: unknown, protocols: string[]): { label: string; url: string }[] {
   if (!Array.isArray(value)) return [];
 
   const links: { label: string; url: string }[] = [];
@@ -53,11 +50,7 @@ function normalizeDecisions(
   for (const item of value) {
     if (!isRecord(item)) continue;
     const { decision, why, tradeoff } = item;
-    if (
-      !isNonEmptyString(decision) ||
-      !isNonEmptyString(why) ||
-      !isNonEmptyString(tradeoff)
-    ) {
+    if (!isNonEmptyString(decision) || !isNonEmptyString(why) || !isNonEmptyString(tradeoff)) {
       continue;
     }
     decisions.push({ decision, why, tradeoff });
@@ -70,10 +63,7 @@ function normalizeArchitecture(value: unknown): string[] | undefined {
   return nodes.length >= 2 ? nodes : undefined;
 }
 
-function applyCaseExtras(
-  mission: MissionType,
-  value: UnknownRecord,
-): void {
+function applyCaseExtras(mission: MissionType, value: UnknownRecord): void {
   const impactMetric = stringOrUndefined(value.impactMetric);
   if (impactMetric !== undefined) mission.impactMetric = impactMetric;
 

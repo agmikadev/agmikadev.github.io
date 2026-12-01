@@ -38,7 +38,8 @@
   align-items: center;
   gap: var(--space-3);
   color: var(--planet-title-color, hsl(var(--hud-text-primary)));
-  text-shadow: 0 0 14px color-mix(in srgb, var(--planet-title-color, hsl(var(--hud-text-primary))) 45%, transparent);
+  text-shadow: 0 0 14px
+    color-mix(in srgb, var(--planet-title-color, hsl(var(--hud-text-primary))) 45%, transparent);
 }
 
 /* --- PLANET KICKER --- */

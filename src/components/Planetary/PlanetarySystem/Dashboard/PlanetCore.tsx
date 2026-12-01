@@ -86,9 +86,7 @@ const CATEGORY_TO_BUCKET: Record<string, CoreBucketId> = {
 
 /** Techs that exist in the SALTO index, so a chip never opens an empty filter. */
 const LISTED_TECHNOLOGIES = new Set(
-  MISSION_ARCHIVE.flatMap((mission) =>
-    canonicalTechList(mission.technologies),
-  ),
+  MISSION_ARCHIVE.flatMap((mission) => canonicalTechList(mission.technologies)),
 );
 
 interface CoreTool {
@@ -104,10 +102,7 @@ interface CoreGroup {
   tools: CoreTool[];
 }
 
-const buildGroups = (
-  tools: PlanetTool[],
-  labels: Record<CoreBucketId, string>,
-): CoreGroup[] => {
+const buildGroups = (tools: PlanetTool[], labels: Record<CoreBucketId, string>): CoreGroup[] => {
   const groups = new Map<CoreBucketId, CoreTool[]>();
   const seen = new Set<string>();
 
@@ -202,9 +197,7 @@ export const PlanetCore: React.FC<PlanetCoreProps> = ({
                 ),
               )}
               {groupIndex === 0 && (
-                <span className="planet-core__rest">
-                  +{uniqueCount - group.tools.length}
-                </span>
+                <span className="planet-core__rest">+{uniqueCount - group.tools.length}</span>
               )}
             </div>
           </div>

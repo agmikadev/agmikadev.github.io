@@ -33,16 +33,12 @@ const ProjectRowComponent: React.FC<ProjectRowProps> = ({
   const challenges = perspective?.challenges ?? mission.challenges;
   const impact = perspective?.impact ?? mission.impact;
   const aiWorkflow = perspective?.aiWorkflow ?? mission.aiWorkflow;
-  const technologies = canonicalTechList(
-    perspective?.technologies ?? mission.technologies,
-  );
+  const technologies = canonicalTechList(perspective?.technologies ?? mission.technologies);
   const visibleTechnologies = technologies.slice(0, 5);
   const hiddenCount = technologies.length - visibleTechnologies.length;
   const handleTechClick =
     onTechClick ??
-    (navigation
-      ? (technology: string) => navigation.openSalto(technology)
-      : undefined);
+    (navigation ? (technology: string) => navigation.openSalto(technology) : undefined);
 
   const toggleExpanded = () => setExpanded((current) => !current);
 
@@ -110,9 +106,7 @@ const ProjectRowComponent: React.FC<ProjectRowProps> = ({
 
         <div className="project-row__techs">
           {visibleTechnologies.map(renderTech)}
-          {hiddenCount > 0 && (
-            <span className="project-row__more">+{hiddenCount}</span>
-          )}
+          {hiddenCount > 0 && <span className="project-row__more">+{hiddenCount}</span>}
         </div>
 
         <div className="project-row__actions">
@@ -137,9 +131,7 @@ const ProjectRowComponent: React.FC<ProjectRowProps> = ({
       {expanded && (
         <div className="project-row__details" id={detailsId}>
           <div className="project-row__detail">
-            <span className="project-row__detail-label">
-              {t.projects.built}
-            </span>
+            <span className="project-row__detail-label">{t.projects.built}</span>
             <ul className="project-row__highlights">
               {highlights.slice(0, 4).map((highlight, index) => (
                 <li key={index}>{highlight}</li>
@@ -166,9 +158,7 @@ const ProjectRowComponent: React.FC<ProjectRowProps> = ({
 
           <div className="project-row__detail project-row__stack">
             <span className="project-row__detail-label">{t.projects.fullStack}</span>
-            <div className="project-row__techs">
-              {technologies.map(renderTech)}
-            </div>
+            <div className="project-row__techs">{technologies.map(renderTech)}</div>
           </div>
         </div>
       )}

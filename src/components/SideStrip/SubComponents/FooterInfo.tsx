@@ -32,16 +32,14 @@ export const FooterInfo = () => {
 
   return (
     <div className="profile-footer">
-      
       {/* GRID DE DADOS TÉCNICOS */}
       <div className="info-grid">
-        
         {/* Localização */}
         <div className="info-row">
           <span className="label">{t.footer.location}</span>
           <span className="value">{cvProfile.contact.location}</span>
         </div>
-        
+
         {/* Status com Ponto Piscante */}
         <div className="info-row">
           <span className="label">{t.footer.status}</span>
@@ -58,7 +56,7 @@ export const FooterInfo = () => {
             {visitCount == null ? "—" : String(visitCount).padStart(4, "0")}
           </span>
         </div>
-        
+
         {/* 1. SOCIAL ROW (Horizontal Icons) */}
         <div className="social-row">
           {SOCIALS.map((social) => {
@@ -76,9 +74,7 @@ export const FooterInfo = () => {
                 <svg viewBox="0 0 24 24" fill="currentColor">
                   <path d={social.icon} />
                 </svg>
-                {opensExternalSite && (
-                  <ExternalLinkIcon className="social-icon-btn__external" />
-                )}
+                {opensExternalSite && <ExternalLinkIcon className="social-icon-btn__external" />}
               </a>
             );
           })}
@@ -121,7 +117,6 @@ export const FooterInfo = () => {
           © 2026 {cvProfile.name.toLocaleUpperCase(LOCALE_LANG[locale])}
         </div>
       </div>
-      
     </div>
   );
 };

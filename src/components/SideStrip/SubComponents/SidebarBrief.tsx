@@ -38,14 +38,10 @@ export const SidebarBrief: React.FC = () => {
                   type="button"
                   className="sidebar-brief__case"
                   data-case-id={featuredCase.id}
-                  onClick={() =>
-                    navigation.openSalto("all", { caseId: featuredCase.id })
-                  }
+                  onClick={() => navigation.openSalto("all", { caseId: featuredCase.id })}
                   aria-label={t.sidebarBrief.openCase(featuredCase.label)}
                 >
-                  <span className="sidebar-brief__case-title">
-                    {featuredCase.label}
-                  </span>
+                  <span className="sidebar-brief__case-title">{featuredCase.label}</span>
                   <span className="sidebar-brief__case-hint">
                     {t.sidebarBrief.caseHints[featuredCase.id]}
                   </span>

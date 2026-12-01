@@ -53,9 +53,7 @@ export const PlanetarySystem: React.FC<PlanetarySystemProps> = ({
 
   // --- REFS ---
   const containerRef = useRef<HTMLDivElement>(null);
-  const lastTriggerRef = useRef<
-    { type: "planet"; id: string } | { type: "belt" } | null
-  >(null);
+  const lastTriggerRef = useRef<{ type: "planet"; id: string } | { type: "belt" } | null>(null);
   const keyboardOpenedRef = useRef(false);
   const planetNodesRef = useRef<(HTMLDivElement | null)[]>([]);
   const containerWidthRef = useRef<number>(0);
@@ -126,9 +124,7 @@ export const PlanetarySystem: React.FC<PlanetarySystemProps> = ({
         }
       });
 
-      const pathData = points
-        .map((p, i) => `${i === 0 ? "M" : "L"} ${p.x} ${p.y}`)
-        .join(" ");
+      const pathData = points.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x} ${p.y}`).join(" ");
       const closedPath = `${pathData} Z`;
       if (svgHitboxRef.current) svgHitboxRef.current.setAttribute("d", closedPath);
 
@@ -179,16 +175,12 @@ export const PlanetarySystem: React.FC<PlanetarySystemProps> = ({
 
     const frame = requestAnimationFrame(() => {
       if (trigger.type === "belt") {
-        document
-          .querySelector<SVGElement>(".orbit__belt-hitbox")
-          ?.focus({ preventScroll: true });
+        document.querySelector<SVGElement>(".orbit__belt-hitbox")?.focus({ preventScroll: true });
         return;
       }
 
       document
-        .querySelector<HTMLElement>(
-          `.orbit__planet[data-planet-id="${CSS.escape(trigger.id)}"]`,
-        )
+        .querySelector<HTMLElement>(`.orbit__planet[data-planet-id="${CSS.escape(trigger.id)}"]`)
         ?.focus({ preventScroll: true });
     });
 
@@ -204,9 +196,7 @@ export const PlanetarySystem: React.FC<PlanetarySystemProps> = ({
     keyboardOpenedRef.current = false;
 
     const frame = requestAnimationFrame(() => {
-      document
-        .querySelector<HTMLElement>(".planet-hud__back")
-        ?.focus({ preventScroll: true });
+      document.querySelector<HTMLElement>(".planet-hud__back")?.focus({ preventScroll: true });
     });
 
     return () => cancelAnimationFrame(frame);
@@ -214,9 +204,7 @@ export const PlanetarySystem: React.FC<PlanetarySystemProps> = ({
 
   const openPlanet = (planet: PlanetModel, keyboard: boolean) => {
     lastTriggerRef.current =
-      planet.shape === "belt"
-        ? { type: "belt" }
-        : { type: "planet", id: planet.id };
+      planet.shape === "belt" ? { type: "belt" } : { type: "planet", id: planet.id };
     keyboardOpenedRef.current = keyboard;
     onSelectPlanet(planet);
     setHoveredPlanetId(null);
@@ -231,67 +219,68 @@ export const PlanetarySystem: React.FC<PlanetarySystemProps> = ({
       {isBeltHovered && beltPlanet && !selectedPlanet && (
         <div
           className="orbit__label orbit__label--tooltip"
-          style={{
-            "--tooltip-x": `${mousePos.x + 15}px`,
-            "--tooltip-y": `${mousePos.y + 15}px`,
-            "--tooltip-color": beltPlanet.color,
-          } as React.CSSProperties}
+          style={
+            {
+              "--tooltip-x": `${mousePos.x + 15}px`,
+              "--tooltip-y": `${mousePos.y + 15}px`,
+              "--tooltip-color": beltPlanet.color,
+            } as React.CSSProperties
+          }
         >
           {beltPlanet.area}
         </div>
       )}
 
       {selectedPlanet ? (
-        <Dashboard
-          planet={selectedPlanet}
-          isFetched={isFetched}
-          onBack={closeDashboard}
-        />
+        <Dashboard planet={selectedPlanet} isFetched={isFetched} onBack={closeDashboard} />
       ) : (
         <>
-        {onOpenSalto && (
-          <ScreenAction
-            className="orbit__salto"
-            label={t.orbit.salto}
-            hint={t.orbit.saltoHint}
-            onClick={onOpenSalto}
-            ariaLabel={t.orbit.saltoAria}
-            title={t.orbit.saltoTitle}
-            icon={
-              <svg
-                width="15" height="15" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M13 2 4.5 13.5H11l-1 8.5L19.5 10H13l0-8Z" />
-              </svg>
-            }
-          />
-        )}
+          {onOpenSalto && (
+            <ScreenAction
+              className="orbit__salto"
+              label={t.orbit.salto}
+              hint={t.orbit.saltoHint}
+              onClick={onOpenSalto}
+              ariaLabel={t.orbit.saltoAria}
+              title={t.orbit.saltoTitle}
+              icon={
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M13 2 4.5 13.5H11l-1 8.5L19.5 10H13l0-8Z" />
+                </svg>
+              }
+            />
+          )}
 
-        <svg
-          className="orbit__svg"
-          preserveAspectRatio="none"
-        >
+          <svg className="orbit__svg" preserveAspectRatio="none">
             {physicalPlanets.map((p) => {
               const isHovered = hoveredPlanetId === p.id;
               const radius = p.orbitSize * CONFIG.orbitScale;
               return (
-          <ellipse
-              key={`orbit-${p.id}`}
-              cx={`${CONFIG.centerX}%`}
-              cy={`${CONFIG.centerY}%`}
-              rx={`${radius}%`}
-              ry={`${radius}%`}
-              fill="none"
-              stroke={isHovered ? p.color : undefined}
-              style={{
-                stroke: isHovered ? p.color : "hsl(var(--hairline) / 8%)",
-              }}
-              strokeWidth={isHovered ? 2 : 1}
-              strokeOpacity={isHovered ? 1 : 0.5}
-              className="orbit__ellipse"
-            />
+                <ellipse
+                  key={`orbit-${p.id}`}
+                  cx={`${CONFIG.centerX}%`}
+                  cy={`${CONFIG.centerY}%`}
+                  rx={`${radius}%`}
+                  ry={`${radius}%`}
+                  fill="none"
+                  stroke={isHovered ? p.color : undefined}
+                  style={{
+                    stroke: isHovered ? p.color : "hsl(var(--hairline) / 8%)",
+                  }}
+                  strokeWidth={isHovered ? 2 : 1}
+                  strokeOpacity={isHovered ? 1 : 0.5}
+                  className="orbit__ellipse"
+                />
               );
             })}
 
@@ -303,28 +292,28 @@ export const PlanetarySystem: React.FC<PlanetarySystemProps> = ({
                   isHovered={isBeltActive}
                   beltColor={beltPlanet.color}
                 />
-        <path
-          tabIndex={0}
-          role="button"
-          aria-label={t.orbit.openBeltAria(beltPlanet.area, beltPlanet.name)}
-          onKeyDown={(e) => {
-            if (e.key !== "Enter" && e.key !== " ") return;
-            e.preventDefault();
-            openPlanet(beltPlanet, true);
-          }}
-          ref={svgHitboxRef}
-          fill="none"
-          stroke="transparent"
-          strokeWidth="30"
-          strokeLinejoin="bevel"
-          className="orbit__belt-hitbox"
-          onMouseMove={(e) => setMousePos({ x: e.clientX, y: e.clientY })}
-          onMouseEnter={() => setHoveredPlanetId(beltPlanet.id)}
-          onMouseLeave={() => setHoveredPlanetId(null)}
-          onFocus={() => setBeltFocused(true)}
-          onBlur={() => setBeltFocused(false)}
-          onClick={() => openPlanet(beltPlanet, false)}
-        />
+                <path
+                  tabIndex={0}
+                  role="button"
+                  aria-label={t.orbit.openBeltAria(beltPlanet.area, beltPlanet.name)}
+                  onKeyDown={(e) => {
+                    if (e.key !== "Enter" && e.key !== " ") return;
+                    e.preventDefault();
+                    openPlanet(beltPlanet, true);
+                  }}
+                  ref={svgHitboxRef}
+                  fill="none"
+                  stroke="transparent"
+                  strokeWidth="30"
+                  strokeLinejoin="bevel"
+                  className="orbit__belt-hitbox"
+                  onMouseMove={(e) => setMousePos({ x: e.clientX, y: e.clientY })}
+                  onMouseEnter={() => setHoveredPlanetId(beltPlanet.id)}
+                  onMouseLeave={() => setHoveredPlanetId(null)}
+                  onFocus={() => setBeltFocused(true)}
+                  onBlur={() => setBeltFocused(false)}
+                  onClick={() => openPlanet(beltPlanet, false)}
+                />
               </>
             )}
           </svg>
@@ -332,53 +321,59 @@ export const PlanetarySystem: React.FC<PlanetarySystemProps> = ({
           {physicalPlanets.map((p, i) => {
             const planet = localizedById.get(p.id) ?? p;
             return (
-            <div
-              key={p.id}
-              role="button"
-              tabIndex={0}
-              data-planet-id={p.id}
-              aria-label={t.orbit.openAreaAria(planet.area)}
-              onKeyDown={(e) => {
-                if (e.key !== "Enter" && e.key !== " ") return;
-                e.preventDefault();
-                openPlanet(planet, true);
-              }}
-              className="orbit__planet"
-              ref={(el) => {
-                planetNodesRef.current[i] = el;
-              }}
-              onClick={() => openPlanet(planet, false)}
-              onMouseEnter={() => setHoveredPlanetId(p.id)}
-              onMouseLeave={() => setHoveredPlanetId(null)}
-        style={{
-          "--p-color": p.color,
-          "--p-size": `${p.size * 2}px`,
-        } as React.CSSProperties}
-            >
-              <div className="orbit__planet-visual" data-shape={p.shape} />
-              {p.hasAI && (
-                <>
-                  <div className="orbit__ai-ring orbit__ai-ring--outer" />
-                  <div className="orbit__ai-ring orbit__ai-ring--inner" />
-                </>
-              )}
               <div
-                className={`orbit__label orbit__label--area ${hoveredPlanetId === p.id ? "orbit__label--hovered" : ""}`}
-                style={{ "--p-color": p.color } as React.CSSProperties}
+                key={p.id}
+                role="button"
+                tabIndex={0}
+                data-planet-id={p.id}
+                aria-label={t.orbit.openAreaAria(planet.area)}
+                onKeyDown={(e) => {
+                  if (e.key !== "Enter" && e.key !== " ") return;
+                  e.preventDefault();
+                  openPlanet(planet, true);
+                }}
+                className="orbit__planet"
+                ref={(el) => {
+                  planetNodesRef.current[i] = el;
+                }}
+                onClick={() => openPlanet(planet, false)}
+                onMouseEnter={() => setHoveredPlanetId(p.id)}
+                onMouseLeave={() => setHoveredPlanetId(null)}
+                style={
+                  {
+                    "--p-color": p.color,
+                    "--p-size": `${p.size * 2}px`,
+                  } as React.CSSProperties
+                }
               >
-                <span className="orbit__label-name">{planet.area}</span>
-                <span className="orbit__label-code">{p.name}</span>
+                <div className="orbit__planet-visual" data-shape={p.shape} />
+                {p.hasAI && (
+                  <>
+                    <div className="orbit__ai-ring orbit__ai-ring--outer" />
+                    <div className="orbit__ai-ring orbit__ai-ring--inner" />
+                  </>
+                )}
+                <div
+                  className={`orbit__label orbit__label--area ${hoveredPlanetId === p.id ? "orbit__label--hovered" : ""}`}
+                  style={{ "--p-color": p.color } as React.CSSProperties}
+                >
+                  <span className="orbit__label-name">{planet.area}</span>
+                  <span className="orbit__label-code">{p.name}</span>
+                </div>
               </div>
-            </div>
             );
           })}
 
           <div className="orbit__sun" />
 
           <div className="orbit__caption" aria-hidden="true">
-            <span><strong>{t.orbit.captionAreasLabel}</strong> {t.orbit.captionAreas}</span>
+            <span>
+              <strong>{t.orbit.captionAreasLabel}</strong> {t.orbit.captionAreas}
+            </span>
             <span className="orbit__caption-sep">/</span>
-            <span><strong>{t.orbit.captionBeltLabel}</strong> {t.orbit.captionBelt}</span>
+            <span>
+              <strong>{t.orbit.captionBeltLabel}</strong> {t.orbit.captionBelt}
+            </span>
           </div>
         </>
       )}

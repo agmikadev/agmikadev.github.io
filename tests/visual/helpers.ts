@@ -1,7 +1,6 @@
 import { expect, type Locator, type Page } from "@playwright/test";
 
-export const API_PATTERN =
-  /star-system-portfolio-api\.agmikadesign\.workers\.dev/;
+export const API_PATTERN = /star-system-portfolio-api\.agmikadesign\.workers\.dev/;
 
 /**
  * Boots the console with deterministic content:
@@ -22,10 +21,9 @@ export async function bootstrap(page: Page): Promise<void> {
 
   await page.goto("/");
   await expect(page.locator(".console")).toBeVisible();
-  await expect(page.locator(".console__header")).toContainText(
-    "Escolha uma área",
-    { timeout: 15_000 },
-  );
+  await expect(page.locator(".console__header")).toContainText("Escolha uma área", {
+    timeout: 15_000,
+  });
 }
 
 /** Regions that change between runs: the visit counter. */
@@ -36,9 +34,7 @@ export function dynamicMasks(page: Page): Locator[] {
 export async function openSalto(page: Page): Promise<void> {
   await page.locator(".orbit__salto").click();
   await expect(page.locator(".salto")).toBeVisible();
-  await expect(page.locator(".salto__results-count")).not.toContainText(
-    "SINCRONIZANDO",
-  );
+  await expect(page.locator(".salto__results-count")).not.toContainText("SINCRONIZANDO");
   await expect(page.locator(".project-collection").first()).toBeVisible();
   await expect(page.locator(".project-card, .project-row").first()).toBeVisible();
   await page.waitForFunction(() =>
@@ -52,19 +48,13 @@ export async function openSalto(page: Page): Promise<void> {
 }
 
 /** SALTO and the planet HUD default to cards; this switches to the list layout. */
-export async function switchProjectView(
-  page: Page,
-  view: "cards" | "list",
-): Promise<void> {
+export async function switchProjectView(page: Page, view: "cards" | "list"): Promise<void> {
   await page.locator(`.view-toggle__item[data-view-option="${view}"]`).click();
   await expect(page.locator(`.project-collection[data-view="${view}"]`)).toBeVisible();
 }
 
 export async function openPlanet(page: Page, area: string): Promise<void> {
-  const planet = page
-    .locator(".orbit__planet")
-    .filter({ hasText: area })
-    .first();
+  const planet = page.locator(".orbit__planet").filter({ hasText: area }).first();
 
   await planet.focus();
   await planet.press("Enter");
@@ -76,10 +66,7 @@ export interface Box {
   height: number;
 }
 
-export async function measureBox(
-  page: Page,
-  selector: string,
-): Promise<Box | null> {
+export async function measureBox(page: Page, selector: string): Promise<Box | null> {
   return page.evaluate((target) => {
     const element = document.querySelector(target);
     if (!element) return null;
@@ -88,20 +75,14 @@ export async function measureBox(
   }, selector);
 }
 
-export async function horizontalOverflow(
-  page: Page,
-  selector = "html",
-): Promise<number> {
+export async function horizontalOverflow(page: Page, selector = "html"): Promise<number> {
   return page.evaluate((target) => {
     const element = document.querySelector(target);
     return element ? element.scrollWidth - element.clientWidth : 0;
   }, selector);
 }
 
-export async function columnCount(
-  page: Page,
-  selector: string,
-): Promise<number> {
+export async function columnCount(page: Page, selector: string): Promise<number> {
   return page.evaluate((target) => {
     const element = document.querySelector(target);
     if (!element) return 0;

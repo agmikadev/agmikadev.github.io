@@ -202,7 +202,9 @@ a:focus:not(:focus-visible) {
 }
 
 @media (max-width: 60rem) {
-  html, body, #root {
+  html,
+  body,
+  #root {
     overflow-x: hidden;
   }
 }

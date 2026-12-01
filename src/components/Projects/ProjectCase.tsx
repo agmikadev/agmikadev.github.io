@@ -50,15 +50,11 @@ export const ProjectCase: React.FC<ProjectCaseProps> = ({
   const challenges = perspective?.challenges ?? mission.challenges;
   const impact = perspective?.impact ?? mission.impact;
   const aiWorkflow = perspective?.aiWorkflow ?? mission.aiWorkflow;
-  const technologies = canonicalTechList(
-    perspective?.technologies ?? mission.technologies,
-  );
+  const technologies = canonicalTechList(perspective?.technologies ?? mission.technologies);
   const titleId = `project-case-title-${mission.id}`;
   const handleTechClick =
     onTechClick ??
-    (navigation
-      ? (technology: string) => navigation.openSalto(technology)
-      : undefined);
+    (navigation ? (technology: string) => navigation.openSalto(technology) : undefined);
 
   useEffect(() => {
     backRef.current?.focus({ preventScroll: true });
@@ -212,9 +208,7 @@ export const ProjectCase: React.FC<ProjectCaseProps> = ({
 
         {aiWorkflow && (
           <section className="project-case__section project-case__section--ai">
-            <h3 className="project-case__label project-case__label--ai">
-              AI WORKFLOW
-            </h3>
+            <h3 className="project-case__label project-case__label--ai">AI WORKFLOW</h3>
             <p className="project-case__text">{aiWorkflow}</p>
           </section>
         )}

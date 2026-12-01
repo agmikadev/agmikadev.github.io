@@ -1,2 +1,2 @@
-export {AstronautHeader} from "./AstronautHeader";
-export {FooterInfo} from "./FooterInfo";
+export { AstronautHeader } from "./AstronautHeader";
+export { FooterInfo } from "./FooterInfo";

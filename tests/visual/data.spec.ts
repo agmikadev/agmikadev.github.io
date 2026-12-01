@@ -33,10 +33,9 @@ async function bootstrapWithApi(page: Page, handler: ApiHandler): Promise<void> 
 
   await page.goto("/");
   await expect(page.locator(".console")).toBeVisible();
-  await expect(page.locator(".console__header")).toContainText(
-    "Escolha uma área",
-    { timeout: 15_000 },
-  );
+  await expect(page.locator(".console__header")).toContainText("Escolha uma área", {
+    timeout: 15_000,
+  });
 }
 
 async function fulfillJson(route: Route, json: unknown): Promise<void> {
@@ -63,9 +62,7 @@ function remoteMission(title: string) {
 }
 
 test.describe("D1 content API", () => {
-  test("drops malformed rows instead of crashing the screen", async ({
-    page,
-  }) => {
+  test("drops malformed rows instead of crashing the screen", async ({ page }) => {
     const pageErrors: string[] = [];
     page.on("pageerror", (error) => pageErrors.push(error.message));
 

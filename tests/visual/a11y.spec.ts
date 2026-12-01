@@ -4,9 +4,7 @@ import { API_PATTERN, bootstrap, openPlanet, openSalto } from "./helpers";
 test.use({ reducedMotion: "no-preference" });
 
 test.describe("keyboard navigation", () => {
-  test("the AI belt is tabbable, opens with Enter and restores focus", async ({
-    page,
-  }) => {
+  test("the AI belt is tabbable, opens with Enter and restores focus", async ({ page }) => {
     await bootstrap(page);
 
     const belt = page.locator(".orbit__belt-hitbox");
@@ -36,9 +34,7 @@ test.describe("keyboard navigation", () => {
     await expect(page.locator(".planet-hud .project-card")).toHaveCount(5);
   });
 
-  test("a planet opens with Enter and Escape restores focus", async ({
-    page,
-  }) => {
+  test("a planet opens with Enter and Escape restores focus", async ({ page }) => {
     await bootstrap(page);
 
     const planet = page.locator('.orbit__planet[data-planet-id="interactron"]');
@@ -55,9 +51,7 @@ test.describe("keyboard navigation", () => {
     await expect(planet).toBeFocused();
   });
 
-  test("SALTO closes with Escape and restores focus to its trigger", async ({
-    page,
-  }) => {
+  test("SALTO closes with Escape and restores focus to its trigger", async ({ page }) => {
     await bootstrap(page);
 
     const trigger = page.locator(".orbit__salto");
@@ -72,9 +66,7 @@ test.describe("keyboard navigation", () => {
     await expect(trigger).toBeFocused();
   });
 
-  test("Escape closes the CV before the project case behind it", async ({
-    page,
-  }) => {
+  test("Escape closes the CV before the project case behind it", async ({ page }) => {
     await bootstrap(page);
     await openSalto(page);
 
@@ -94,9 +86,7 @@ test.describe("keyboard navigation", () => {
     await expect(page.locator(".salto")).toBeVisible();
   });
 
-  test("Escape closes the CV without closing the planet HUD", async ({
-    page,
-  }) => {
+  test("Escape closes the CV without closing the planet HUD", async ({ page }) => {
     await bootstrap(page);
     await openPlanet(page, "FRONT-END");
 
@@ -109,9 +99,7 @@ test.describe("keyboard navigation", () => {
     await expect(page.locator(".planet-hud")).toBeVisible();
   });
 
-  test("Escape in a non-empty search box keeps SALTO open", async ({
-    page,
-  }) => {
+  test("Escape in a non-empty search box keeps SALTO open", async ({ page }) => {
     await bootstrap(page);
     await openSalto(page);
 
@@ -122,9 +110,7 @@ test.describe("keyboard navigation", () => {
     await expect(page.locator(".salto")).toBeVisible();
   });
 
-  test("SALTO opened from a HUD restores focus to the HUD back control", async ({
-    page,
-  }) => {
+  test("SALTO opened from a HUD restores focus to the HUD back control", async ({ page }) => {
     await bootstrap(page);
     await openPlanet(page, "FRONT-END");
 
@@ -138,9 +124,7 @@ test.describe("keyboard navigation", () => {
 });
 
 test.describe("external link affordance", () => {
-  test("external links show an arrow and announce the new tab", async ({
-    page,
-  }) => {
+  test("external links show an arrow and announce the new tab", async ({ page }) => {
     await bootstrap(page);
 
     const socials = page.locator('.social-icon-btn[target="_blank"]');
@@ -160,22 +144,15 @@ test.describe("external link affordance", () => {
     await expect(email.locator(".social-icon-btn__external")).toHaveCount(0);
 
     await openSalto(page);
-    const projectLinks = page.locator(
-      ".salto .project-card__link, .salto .project-row__link",
-    );
+    const projectLinks = page.locator(".salto .project-card__link, .salto .project-row__link");
     expect(await projectLinks.count()).toBeGreaterThan(0);
     await expect(projectLinks.first().locator(".external-link-icon")).toHaveCount(1);
-    await expect(projectLinks.first()).toHaveAttribute(
-      "aria-label",
-      /abre em nova aba/,
-    );
+    await expect(projectLinks.first()).toHaveAttribute("aria-label", /abre em nova aba/);
   });
 });
 
 test.describe("onboarding keyboard dismissal", () => {
-  test("Escape hides the card and the choice persists after reload", async ({
-    page,
-  }) => {
+  test("Escape hides the card and the choice persists after reload", async ({ page }) => {
     await page.route(API_PATTERN, (route) => route.abort());
     await page.goto("/");
     await page.evaluate(() => localStorage.removeItem("hasSeenOnboarding:v2"));
@@ -211,16 +188,11 @@ test.describe("reduced motion", () => {
       await bootstrap(page);
 
       expect(
-        await page.evaluate(
-          () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-        ),
+        await page.evaluate(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches),
       ).toBe(true);
 
-      const planet = page.locator(
-        '.orbit__planet[data-planet-id="interactron"]',
-      );
-      const readTransform = () =>
-        planet.evaluate((element) => getComputedStyle(element).transform);
+      const planet = page.locator('.orbit__planet[data-planet-id="interactron"]');
+      const readTransform = () => planet.evaluate((element) => getComputedStyle(element).transform);
 
       await expect.poll(() => readTransform(), { timeout: 5000 }).not.toBe("none");
       const first = await readTransform();
@@ -233,9 +205,7 @@ test.describe("reduced motion", () => {
       expect(second).toBe(first);
     });
 
-    test("the AI belt renders its nodes under reduced motion", async ({
-      page,
-    }) => {
+    test("the AI belt renders its nodes under reduced motion", async ({ page }) => {
       const pageErrors: string[] = [];
       page.on("pageerror", (error) => pageErrors.push(error.message));
 
@@ -255,11 +225,8 @@ test.describe("reduced motion", () => {
     test("the orbit keeps moving", async ({ page }) => {
       await bootstrap(page);
 
-      const planet = page.locator(
-        '.orbit__planet[data-planet-id="interactron"]',
-      );
-      const readTransform = () =>
-        planet.evaluate((element) => getComputedStyle(element).transform);
+      const planet = page.locator('.orbit__planet[data-planet-id="interactron"]');
+      const readTransform = () => planet.evaluate((element) => getComputedStyle(element).transform);
 
       const first = await readTransform();
       await expect.poll(readTransform, { timeout: 5000 }).not.toBe(first);
