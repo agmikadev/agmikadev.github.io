@@ -1,7 +1,8 @@
-import React, { useCallback, useState, useEffect, useRef } from "react";
+import React, { useCallback, useState, useEffect, useMemo, useRef } from "react";
 import "./PlanetarySystem.css";
 import "./PlanetShapes.css";
 import { planets, type PlanetModel } from "../data/PlanetaryData";
+import { usePlanets } from "../data/hooks";
 import { Dashboard } from "./Dashboard/Dashboard";
 import { BeltNetwork, type BeltNetworkHandle } from "./BeltNetwork/BeltNetwork";
 import { ScreenAction } from "../../ui/ScreenAction";
@@ -17,7 +18,6 @@ const CONFIG = {
 };
 
 const PHYSICAL_PLANETS = planets.filter((planet) => planet.shape !== "belt");
-const BELT_PLANET = planets.find((planet) => planet.shape === "belt");
 const PLANET_IDS = PHYSICAL_PLANETS.map((planet) => planet.id);
 
 interface PlanetarySystemProps {
@@ -35,8 +35,15 @@ export const PlanetarySystem: React.FC<PlanetarySystemProps> = ({
 }) => {
   // --- DADOS ---
   const { t } = useLocale();
+  // Geometry stays on the module-level array; only text comes from the
+  // localized planets so the orbit loop never restarts on a language change.
+  const localizedPlanets = usePlanets();
+  const localizedById = useMemo(
+    () => new Map(localizedPlanets.map((planet) => [planet.id, planet])),
+    [localizedPlanets],
+  );
   const physicalPlanets = PHYSICAL_PLANETS;
-  const beltPlanet = BELT_PLANET;
+  const beltPlanet = localizedPlanets.find((planet) => planet.shape === "belt");
 
   // --- ESTADOS ---
   const [hoveredPlanetId, setHoveredPlanetId] = useState<string | null>(null);
@@ -322,23 +329,25 @@ export const PlanetarySystem: React.FC<PlanetarySystemProps> = ({
             )}
           </svg>
 
-          {physicalPlanets.map((p, i) => (
+          {physicalPlanets.map((p, i) => {
+            const planet = localizedById.get(p.id) ?? p;
+            return (
             <div
               key={p.id}
               role="button"
               tabIndex={0}
               data-planet-id={p.id}
-              aria-label={t.orbit.openAreaAria(p.area)}
+              aria-label={t.orbit.openAreaAria(planet.area)}
               onKeyDown={(e) => {
                 if (e.key !== "Enter" && e.key !== " ") return;
                 e.preventDefault();
-                openPlanet(p, true);
+                openPlanet(planet, true);
               }}
               className="orbit__planet"
               ref={(el) => {
                 planetNodesRef.current[i] = el;
               }}
-              onClick={() => openPlanet(p, false)}
+              onClick={() => openPlanet(planet, false)}
               onMouseEnter={() => setHoveredPlanetId(p.id)}
               onMouseLeave={() => setHoveredPlanetId(null)}
         style={{
@@ -357,11 +366,12 @@ export const PlanetarySystem: React.FC<PlanetarySystemProps> = ({
                 className={`orbit__label orbit__label--area ${hoveredPlanetId === p.id ? "orbit__label--hovered" : ""}`}
                 style={{ "--p-color": p.color } as React.CSSProperties}
               >
-                <span className="orbit__label-name">{p.area}</span>
+                <span className="orbit__label-name">{planet.area}</span>
                 <span className="orbit__label-code">{p.name}</span>
               </div>
             </div>
-          ))}
+            );
+          })}
 
           <div className="orbit__sun" />
 

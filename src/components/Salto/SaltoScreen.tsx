@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { planets } from "../Planetary/data/PlanetaryData";
-import { useAllMissions } from "../Planetary/data/hooks";
+import { useAllMissions, usePlanets } from "../Planetary/data/hooks";
 import { canonicalTechList, techCategory, TECH_CATEGORY_ORDER } from "../Planetary/data/technologies";
 import { StarBurst } from "../Planetary/UI/Symbols";
 import { compareMissions } from "../Planetary/data/ordering";
@@ -16,8 +15,6 @@ interface SaltoScreenProps {
   initialCaseId?: string;
   onBack: () => void;
 }
-
-const AREAS = planets.filter((planet) => planet.shape !== "belt");
 
 const BACK_ICON = (
   <svg
@@ -35,6 +32,8 @@ export const SaltoScreen: React.FC<SaltoScreenProps> = ({
   onBack,
 }) => {
   const { missions, isLoading } = useAllMissions();
+  const planets = usePlanets();
+  const areas = planets.filter((planet) => planet.shape !== "belt");
   const { view } = useProjectView();
   const { t } = useLocale();
   const [activeArea, setActiveArea] = useState<string>("all");
@@ -170,7 +169,7 @@ export const SaltoScreen: React.FC<SaltoScreenProps> = ({
             <ToggleGroupItem value="all" className="salto__area-filter">
               {t.salto.allAreas}
             </ToggleGroupItem>
-            {AREAS.map((area) => (
+            {areas.map((area) => (
               <ToggleGroupItem
                 key={area.id}
                 value={area.id}

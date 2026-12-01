@@ -8,7 +8,7 @@ import { OnboardingOverlay } from './Onboarding/OnboardingOverlay';
 import { SaltoScreen } from './Salto/SaltoScreen';
 import { SaltoNavigationContext } from './Salto/SaltoNavigationContext';
 import { ProjectViewProvider } from './Projects';
-import { planets } from './Planetary/data/PlanetaryData';
+import { usePlanets } from './Planetary/data/hooks';
 import type { PlanetModel } from './Planetary/data';
 import { ESCAPE_LAYER, useEscapeLayer } from '@/lib/use-escape-layer';
 import { useLocale } from '@/i18n/use-locale';
@@ -51,19 +51,28 @@ const goBackInHistory = () => {
 
 export const ConsoleShell: FC<ConsoleShellProps> = ({ children }) => {
   const { t } = useLocale();
+  const planets = usePlanets();
   const [screen, setScreen] = useState<Screen>('orbit');
-  const [selectedPlanet, setSelectedPlanet] = useState<PlanetModel | null>(null);
+  const [selectedPlanetState, setSelectedPlanetState] = useState<PlanetModel | null>(null);
   const [isFetched, setIsFetched] = useState(false);
   const [saltoTech, setSaltoTech] = useState('all');
   const [saltoCaseId, setSaltoCaseId] = useState<string | undefined>();
   const [saltoKey, setSaltoKey] = useState(0);
+  const selectedPlanet = useMemo(
+    () =>
+      selectedPlanetState
+        ? planets.find((item) => item.id === selectedPlanetState.id) ??
+          selectedPlanetState
+        : null,
+    [planets, selectedPlanetState],
+  );
   const previousScreenRef = useRef<Screen>(screen);
   const lastOpenCaseRef = useRef<string | null>(null);
 
   const applyHistoryState = useCallback((state: ConsoleHistoryState | null) => {
     if (!state) {
       setScreen('orbit');
-      setSelectedPlanet(null);
+      setSelectedPlanetState(null);
       setIsFetched(false);
       return;
     }
@@ -72,7 +81,7 @@ export const ConsoleShell: FC<ConsoleShellProps> = ({ children }) => {
     const planet = state.planetId
       ? planets.find((item) => item.id === state.planetId) ?? null
       : null;
-    setSelectedPlanet(planet);
+    setSelectedPlanetState(planet);
     setIsFetched(planet !== null);
 
     if (state.screen === 'salto') {
@@ -80,7 +89,7 @@ export const ConsoleShell: FC<ConsoleShellProps> = ({ children }) => {
       setSaltoCaseId(state.caseId);
       setSaltoKey((key) => key + 1);
     }
-  }, []);
+  }, [planets]);
 
   // Give the browser/system back gesture a history entry for each in-app
   // screen, so Back closes SALTO or the HUD instead of leaving the site.
@@ -110,12 +119,12 @@ export const ConsoleShell: FC<ConsoleShellProps> = ({ children }) => {
   const handleSelectPlanet = useCallback((planet: PlanetModel | null) => {
     if (planet) {
       pushHistoryState({ screen: 'orbit', planetId: planet.id });
-      setSelectedPlanet(planet);
+      setSelectedPlanetState(planet);
       setIsFetched(true);
       return;
     }
 
-    setSelectedPlanet(null);
+    setSelectedPlanetState(null);
     setIsFetched(false);
     goBackInHistory();
   }, []);

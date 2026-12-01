@@ -4,7 +4,7 @@ import { Card } from "../../UI/CardVariants";
 import { StarBurst } from "../../UI/Symbols";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import type { PlanetModel } from "../../data";
-import { BELT_TOOLS } from "../../data/BeltData";
+import { useBeltTools } from "../../data/hooks";
 import { ScreenAction } from "../../../ui/ScreenAction";
 import { ProjectViewToggle, useProjectView } from "../../../Projects";
 import { ErrorBoundary } from "../../../ErrorBoundary";
@@ -44,7 +44,8 @@ export const Dashboard: React.FC<DashboardProps> = ({ planet, isFetched, onBack 
   const planetType = isBelt ? planet.area : planet.type;
   const planetDescription = planet.description;
 
-  const coreTools = isBelt ? BELT_TOOLS : planet.tools;
+  const beltTools = useBeltTools();
+  const coreTools = isBelt ? beltTools : planet.tools;
   const coreStats = isBelt ? 0 : planet.stats.length;
   const coreHasAI = isBelt ? true : Boolean(planet.hasAI);
 

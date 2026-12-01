@@ -15,6 +15,7 @@
     "lint:css": "stylelint \"src/**/*.css\"",
     "check:tokens": "node scripts/check-tokens.mjs",
     "check:techs": "tsx scripts/check-techs.ts",
+    "check:en": "tsx scripts/check-en-content.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:visual": "playwright test",
