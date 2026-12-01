@@ -104,6 +104,14 @@ test.describe("English locale", () => {
     await page.locator('[data-case-trigger="hellz-dashboard-01"]').click();
     await expect(page.locator(".project-case")).toContainText("O QUE FOI FEITO");
 
+    // The language change must not break the history stack behind the screen:
+    // Escape closes the case, then JUMP (which pops history.state).
+    await page.keyboard.press("Escape");
+    await expect(page.locator(".project-case")).toHaveCount(0);
+    await page.keyboard.press("Escape");
+    await expect(page.locator(".salto")).toHaveCount(0);
+    await expect(page.locator(".orbit__salto")).toBeVisible();
+
     await page.reload();
     await expect(page.locator(".console")).toBeVisible();
     await expect(page.locator(".console__header")).toContainText(

@@ -68,6 +68,12 @@ export const ConsoleShell: FC<ConsoleShellProps> = ({ children }) => {
   );
   const previousScreenRef = useRef<Screen>(screen);
   const lastOpenCaseRef = useRef<string | null>(null);
+  // A locale change must localize the open planet without re-running the
+  // history bootstrap (which would rewrite history.state back to the orbit).
+  const planetsRef = useRef(planets);
+  useEffect(() => {
+    planetsRef.current = planets;
+  }, [planets]);
 
   const applyHistoryState = useCallback((state: ConsoleHistoryState | null) => {
     if (!state) {
@@ -79,7 +85,7 @@ export const ConsoleShell: FC<ConsoleShellProps> = ({ children }) => {
 
     setScreen(state.screen);
     const planet = state.planetId
-      ? planets.find((item) => item.id === state.planetId) ?? null
+      ? planetsRef.current.find((item) => item.id === state.planetId) ?? null
       : null;
     setSelectedPlanetState(planet);
     setIsFetched(planet !== null);
@@ -89,7 +95,7 @@ export const ConsoleShell: FC<ConsoleShellProps> = ({ children }) => {
       setSaltoCaseId(state.caseId);
       setSaltoKey((key) => key + 1);
     }
-  }, [planets]);
+  }, []);
 
   // Give the browser/system back gesture a history entry for each in-app
   // screen, so Back closes SALTO or the HUD instead of leaving the site.
