@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import type { PlanetTool } from "../../data/PlanetaryData";
 import { canonicalTech, canonicalTechList } from "../../data/technologies";
-import { MISSION_ARCHIVE } from "../../data/MissionData";
+import { useAllMissions } from "../../data/hooks";
 import { useSaltoNavigation } from "../../../Salto/SaltoNavigationContext";
 import { useLocale } from "@/i18n/use-locale";
 import "./PlanetCore.css";
@@ -84,11 +84,6 @@ const CATEGORY_TO_BUCKET: Record<string, CoreBucketId> = {
   skill: "skill",
 };
 
-/** Techs that exist in the SALTO index, so a chip never opens an empty filter. */
-const LISTED_TECHNOLOGIES = new Set(
-  MISSION_ARCHIVE.flatMap((mission) => canonicalTechList(mission.technologies)),
-);
-
 interface CoreTool {
   id: string;
   name: string;
@@ -102,7 +97,11 @@ interface CoreGroup {
   tools: CoreTool[];
 }
 
-const buildGroups = (tools: PlanetTool[], labels: Record<CoreBucketId, string>): CoreGroup[] => {
+const buildGroups = (
+  tools: PlanetTool[],
+  labels: Record<CoreBucketId, string>,
+  listedTechnologies: Set<string>,
+): CoreGroup[] => {
   const groups = new Map<CoreBucketId, CoreTool[]>();
   const seen = new Set<string>();
 
@@ -119,7 +118,7 @@ const buildGroups = (tools: PlanetTool[], labels: Record<CoreBucketId, string>):
       id: tool.id,
       name,
       canonical,
-      navigable: canonical !== null && LISTED_TECHNOLOGIES.has(canonical),
+      navigable: canonical !== null && listedTechnologies.has(canonical),
     });
     groups.set(bucket, entries);
   }
@@ -142,9 +141,17 @@ export const PlanetCore: React.FC<PlanetCoreProps> = ({
 }) => {
   const navigation = useSaltoNavigation();
   const { t } = useLocale();
+  const { missions } = useAllMissions();
   const [expanded, setExpanded] = useState(false);
   const groupsRef = useRef<HTMLDivElement>(null);
-  const groups = useMemo(() => buildGroups(tools, t.planetCore.buckets), [tools, t]);
+  const listedTechnologies = useMemo(
+    () => new Set(missions.flatMap((mission) => canonicalTechList(mission.technologies))),
+    [missions],
+  );
+  const groups = useMemo(
+    () => buildGroups(tools, t.planetCore.buckets, listedTechnologies),
+    [tools, t, listedTechnologies],
+  );
   const uniqueCount = useMemo(
     () => groups.reduce((total, group) => total + group.tools.length, 0),
     [groups],

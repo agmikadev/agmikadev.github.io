@@ -122,15 +122,17 @@ Every note in EXECUTION-NOTES.md was checked against the code:
 
 ## Backlog (verified, not planned — larger restructures, maintainer's call)
 
-- **Automated check for the AI-belt reduced-motion fix** (plan 013 shipped with a smoke test only, because WebGL readback is blank without `preserveDrawingBuffer`). Options: enable `preserveDrawingBuffer` only when a test flag is set, or expose the instance count/first matrix on a `data-*` attribute for the test. Small; worth doing before touching `Planet3D.tsx` again.
-- **`PlanetCore` tech filter reads the static `MISSION_ARCHIVE`**, not the D1-backed list (EXECUTION-NOTES 27), so a project added only in D1 would not appear in the HUD's tech index. Harmless while the static archive stays the source of truth.
-
 - **Move content data out of `components/Planetary/data`** to `src/content/` (consumed by 6 features; `src/lib/portfolio-api.ts` imports from components — inverted layering). Mechanical but wide; best after 011 and before 023.
 - **One module per project** (base record + perspectives together, perspective keys typed as `PlanetId`). Overlaps 022; revisit after it.
 - **Focus management via refs instead of cross-component BEM queries** (`ConsoleShell.tsx` → `.orbit__salto`, `PlanetarySystem.tsx` → `.planet-hud__back`, `SaltoScreen.tsx` → `.salto__back`). Covered by a11y tests today; refactor risk is in rAF timing.
 - **Planets as real `<button>`s** (now `div role="button"` and an SVG `path role="button"` for the belt). Touches the orbit loop's node refs and focus selectors.
 - **Tailwind used only by two shadcn primitives** (`input.tsx`, `toggle-group.tsx`) under a BEM + tokens codebase; either port them to BEM and drop Tailwind, or document "Tailwind = primitives only".
 - **Discriminated-union props** for `AnalyticsTab`/`MissionsTab` (`planet?` + `variant`), `TelemetryStat.value: number | string` coercions. Shrinks after 022.
+
+### Backlog completed (2026-12-01)
+
+- **AI-belt reduced-motion check** — `Planet3D` reports the node count and distinct instance-buffer translations on `data-belt-nodes` / `data-belt-node-positions`; the reduced-motion test asserts more than two nodes at more than one position (it fails if the matrices stay at the origin or the reporting effect disappears).
+- **`PlanetCore` D1-backed tech index** — the HUD builds its set of navigable technologies from `useAllMissions()` (D1 with static fallback) instead of the static archive; a mocked-API test opens the HUD and checks that a technology that exists only in the remote payload renders as a filter button.
 
 ## Findings considered and rejected
 

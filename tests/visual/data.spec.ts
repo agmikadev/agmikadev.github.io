@@ -1,5 +1,5 @@
 import { expect, test, type Page, type Request, type Route } from "@playwright/test";
-import { API_PATTERN, openSalto } from "./helpers";
+import { API_PATTERN, openPlanet, openSalto } from "./helpers";
 
 const CORS = {
   "access-control-allow-origin": "*",
@@ -126,6 +126,35 @@ test.describe("D1 content API", () => {
     await page.locator(".orbit__salto").click();
 
     await expect(page.getByText("Second Try")).toBeVisible();
+  });
+
+  test("the HUD tech index follows the D1-backed mission list", async ({ page }) => {
+    await bootstrapWithApi(page, async (route, request) => {
+      const url = request.url();
+      if (url.includes("/v1/visits")) return fulfillJson(route, { total: 1 });
+      if (url.includes("/v1/stats")) return fulfillJson(route, { visits: 1 });
+      if (isMissionRequest(url)) {
+        return fulfillJson(route, {
+          missions: [
+            {
+              id: "remote-stack",
+              title: "Remote Stack",
+              year: "2026",
+              role: "Desenvolvedor Full Stack",
+              summary: "Remote mission",
+              planetIds: ["interactron"],
+              technologies: ["Framer Motion"],
+            },
+          ],
+        });
+      }
+      return fulfillJson(route, { missions: [] });
+    });
+
+    await openPlanet(page, "FRONT-END");
+    await expect(
+      page.locator(".planet-core__tool--button", { hasText: "Framer Motion" }),
+    ).toHaveCount(1);
   });
 
   test("a failed force-reload keeps the good payload", async ({ page }) => {

@@ -141,6 +141,23 @@ updated as each plan finished.
     PT/EN switch, `check:en`, `format:check`, the i18n/content files and the
     token/colour rule; the stale "data cycler" mask reference was removed.
 
+## Post-reconciliation backlog (2026-12-01)
+
+31. **AI-belt reduced-motion check is now automated.** `Planet3D` reports the
+    instance-buffer node count and the number of distinct translations from the
+    layout effect that writes the matrices, via
+    `data-belt-nodes` / `data-belt-node-positions` on
+    `.planet-hud__planet-3d`. The reduced-motion test asserts `> 2` nodes at
+    `> 1` distinct position; removing the layout effect or leaving the matrices
+    at identity fails it. (The `react-hooks/immutability` rule forbids writing
+    `dataset` on the `gl` value returned by `useThree`, so the reporting callback
+    is owned by `Planet3D` and writes to its own wrapper element.)
+32. **The HUD tech index follows D1.** `PlanetCore` builds its navigable
+    technology set from `useAllMissions()` instead of the module-level
+    `MISSION_ARCHIVE`, so a technology that only exists in the remote payload
+    becomes a filter button. A mocked-API Playwright test covers it (verified to
+    fail when the set is forced empty).
+
 
 ## Plan 011 (English locale)
 
