@@ -29,30 +29,30 @@ Numbers are IDs, not order. Run in this sequence (items on one line are independ
 
 | Plan | Title | Priority | Effort | Depends on | Status |
 |------|-------|----------|--------|------------|--------|
-| 001 | [Serve a ~50 KB avatar instead of a 2 MB PNG](001-shrink-avatar-image.md) | P1 | S | — | TODO |
-| 002 | [Orbit loop through refs; fix reduced-motion collapse](002-orbit-loop-without-react-renders.md) | P1 | S–M | — | TODO |
-| 003 | [One Escape layer stack + focus after SALTO](003-single-escape-layer-stack.md) | P2 | M | 002 | TODO |
-| 004 | [Validate D1 payloads, stop caching failures](004-harden-d1-data-layer.md) | P1 | M | — | TODO |
-| 005 | [Rate-limit visits, O(1) counter, Worker typecheck in CI](005-harden-visit-counter-worker.md) | P1 | M | — | TODO |
-| 006 | [Lazy 3D + CV, no third-party HDR, no forced spinner](006-lazy-3d-and-offline-environment.md) | P1 | M | 002 | TODO |
-| 007 | [Case schema: impact line, decisions & trade-offs, architecture](007-case-study-schema.md) | P1 | M | 004, 005 | TODO |
-| 008 | [Recruiter-first landing: pitch + featured cases](008-recruiter-first-landing.md) | P1 | M | 001, 003, 007 | TODO |
-| 009 | [Project tiers: flagship / selected / archive](009-curate-project-tiers.md) | P2 | S–M | 007, 008 | TODO |
-| 010 | [Portfolio's own case as an engineering case study](010-portfolio-engineering-case.md) | P2 | S | 002, 004–007, 009, 014, 022 | TODO |
+| 001 | [Serve a ~50 KB avatar instead of a 2 MB PNG](001-shrink-avatar-image.md) | P1 | S | — | DONE |
+| 002 | [Orbit loop through refs; fix reduced-motion collapse](002-orbit-loop-without-react-renders.md) | P1 | S–M | — | DONE |
+| 003 | [One Escape layer stack + focus after SALTO](003-single-escape-layer-stack.md) | P2 | M | 002 | DONE |
+| 004 | [Validate D1 payloads, stop caching failures](004-harden-d1-data-layer.md) | P1 | M | — | DONE |
+| 005 | [Rate-limit visits, O(1) counter, Worker typecheck in CI](005-harden-visit-counter-worker.md) | P1 | M | — | DONE |
+| 006 | [Lazy 3D + CV, no third-party HDR, no forced spinner](006-lazy-3d-and-offline-environment.md) | P1 | M | 002 | DONE |
+| 007 | [Case schema: impact line, decisions & trade-offs, architecture](007-case-study-schema.md) | P1 | M | 004, 005 | DONE |
+| 008 | [Recruiter-first landing: pitch + featured cases](008-recruiter-first-landing.md) | P1 | M | 001, 003, 007 | DONE |
+| 009 | [Project tiers: flagship / selected / archive](009-curate-project-tiers.md) | P2 | S–M | 007, 008 | DONE |
+| 010 | [Portfolio's own case as an engineering case study](010-portfolio-engineering-case.md) | P2 | S | 002, 004–007, 009, 014, 022 | DONE |
 | 011 | [English version (UI, content, CV) with PT/EN switch](011-english-locale.md) | P1 | L | 007–010, 020–022, 024 | DONE |
-| 012 | [Patch flagged npm advisories](012-patch-vulnerable-dependencies.md) | P3 | S | — | TODO |
-| 013 | [AI-belt 3D: reduced-motion nodes + GPU waste](013-planet3d-gpu-and-reduced-motion.md) | P2 | S | 006 | TODO |
-| 014 | [Categorize every technology; CV ranking edge cases](014-tech-taxonomy-and-cv-ranking.md) | P3 | S | — | TODO |
-| 015 | [Self-host fonts](015-self-host-fonts.md) | P3 | S | 006 | TODO |
-| 016 | [Typecheck everything, pin Node, seed drift check](016-dx-baseline-and-seed-check.md) | P2 | S | — | TODO |
-| 017 | [Vitest unit tests for the logic visitors see](017-unit-tests-for-pure-logic.md) | P2 | M | 016 | TODO |
-| 018 | [CI on PRs, fail fast, test the production build](018-ci-pipeline.md) | P2 | M | 005, 016, 017 | TODO |
-| 019 | [Fix docs; English README with architecture](019-docs-english-readme.md) | P1/P2 | S–M | — | TODO |
-| 020 | [Identity and contacts from `cvProfile` only](020-single-source-identity.md) | P3 | S | 001, 003, 008 | TODO |
-| 021 | [Remove dead code, CSS, tokens; local favicon](021-remove-dead-code.md) | P2 | S–M | 008, 009, 022 | TODO |
-| 022 | [Model the AI belt once; belt projects as missions](022-unify-ai-belt-model.md) | P2 | L | 004, 007, 009, 014 | TODO |
+| 012 | [Patch flagged npm advisories](012-patch-vulnerable-dependencies.md) | P3 | S | — | DONE |
+| 013 | [AI-belt 3D: reduced-motion nodes + GPU waste](013-planet3d-gpu-and-reduced-motion.md) | P2 | S | 006 | DONE |
+| 014 | [Categorize every technology; CV ranking edge cases](014-tech-taxonomy-and-cv-ranking.md) | P3 | S | — | DONE |
+| 015 | [Self-host fonts](015-self-host-fonts.md) | P3 | S | 006 | DONE |
+| 016 | [Typecheck everything, pin Node, seed drift check](016-dx-baseline-and-seed-check.md) | P2 | S | — | DONE |
+| 017 | [Vitest unit tests for the logic visitors see](017-unit-tests-for-pure-logic.md) | P2 | M | 016 | DONE |
+| 018 | [CI on PRs, fail fast, test the production build](018-ci-pipeline.md) | P2 | M | 005, 016, 017 | DONE |
+| 019 | [Fix docs; English README with architecture](019-docs-english-readme.md) | P1/P2 | S–M | — | DONE |
+| 020 | [Identity and contacts from `cvProfile` only](020-single-source-identity.md) | P3 | S | 001, 003, 008 | DONE |
+| 021 | [Remove dead code, CSS, tokens; local favicon](021-remove-dead-code.md) | P2 | S–M | 008, 009, 022 | DONE |
+| 022 | [Model the AI belt once; belt projects as missions](022-unify-ai-belt-model.md) | P2 | L | 004, 007, 009, 014 | DONE |
 | 023 | [Prettier, one isolated format commit](023-format-once.md) | P3 | S | all | TODO |
-| 024 | [Colour tokens + raw-colour lint](024-color-tokens.md) | P3 | M | 021, 022 | TODO |
+| 024 | [Colour tokens + raw-colour lint](024-color-tokens.md) | P3 | M | 021, 022 | DONE |
 
 Status values: TODO | IN PROGRESS | DONE | BLOCKED (with one-line reason) | REJECTED (with one-line rationale)
 
