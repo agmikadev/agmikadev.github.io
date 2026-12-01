@@ -80,6 +80,19 @@ function applyCaseExtras(mission: MissionType, value: UnknownRecord): void {
   if (tier === "flagship" || tier === "selected" || tier === "archive") {
     mission.tier = tier;
   }
+
+  const caseImagePosition = normalizeObjectPosition(value.caseImagePosition);
+  if (caseImagePosition !== undefined) mission.caseImagePosition = caseImagePosition;
+}
+
+/** Accepts only `object-position` keywords and percentages, e.g. "center 72%". */
+export function normalizeObjectPosition(value: unknown): string | undefined {
+  if (typeof value !== "string") return undefined;
+  const position = value.trim();
+  const token = /^(left|right|center|top|bottom|\d{1,3}(\.\d+)?%)$/;
+  const parts = position.split(/\s+/);
+  if (parts.length > 2 || !parts.every((part) => token.test(part))) return undefined;
+  return position;
 }
 
 export function normalizeMission(value: unknown): MissionType | null {

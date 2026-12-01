@@ -14,6 +14,12 @@ export interface MissionType {
   technologies: string[];
   external_links?: { label: string; url: string }[];
   imageUrl?: string;
+  /**
+   * CSS `object-position` for the image in the full case view, whose wide
+   * banner crop would otherwise show only the top of the screenshot.
+   * Example: "center 72%".
+   */
+  caseImagePosition?: string;
   featured?: boolean;
   perspectives?: MissionPerspectives;
   /** One number-led line shown above the summary, e.g. "Used by 160 players". */
@@ -161,6 +167,7 @@ const MISSIONS: MissionType[] = [
     ],
     external_links: [{ label: "Live Demo", url: "https://hellzguild.vercel.app" }],
     imageUrl: "/projects/hellz.webp",
+    caseImagePosition: "center 80%",
     featured: true,
   },
   {

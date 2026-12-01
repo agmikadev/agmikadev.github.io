@@ -46,6 +46,7 @@ function missionRow(
     architecture: mission.architecture,
     codeLinks: mission.codeLinks,
     tier: mission.tier,
+    caseImagePosition: mission.caseImagePosition,
   })},
   ${sqlString(mission.imageUrl)},
   ${mission.featured ? 1 : 0},

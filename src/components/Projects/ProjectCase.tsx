@@ -147,6 +147,9 @@ export const ProjectCase: React.FC<ProjectCaseProps> = ({
             src={mission.imageUrl}
             alt={t.projects.imageAlt(mission.title)}
             decoding="async"
+            style={
+              mission.caseImagePosition ? { objectPosition: mission.caseImagePosition } : undefined
+            }
           />
         </div>
       )}
