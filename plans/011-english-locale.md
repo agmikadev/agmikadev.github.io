@@ -275,3 +275,14 @@ CLI text instead):
 - Every new mission needs an entry in `MISSIONS_EN`; add the Step 3 check to CI later (deferred).
 - English content does not come from D1; if D1 editing of English becomes important, move the overlay into the `extras` column (plan 007) as `extras.en`.
 - The maintainer should proofread the English cases — they are the first thing a US reviewer reads.
+
+## Execution record (reconciled 2026-12-01)
+
+Source: `plans/EXECUTION-NOTES.md`. Verified against HEAD `b98be8c`.
+
+- **Stale after plan 022 (deviation, accepted):** `useBeltModel()` / `localizeBeltModel()` cannot exist once `beltDataModel` is gone; implemented as `useBeltTools()` / `localizeBeltTools()` (localizes `BELT_TOOLS` descriptions), with the belt planet localized via `usePlanets()` and the `"ai-belt"` perspectives via `PERSPECTIVES_EN` — as this plan's dependency note anticipated. (Note 21)
+- **Lint constraint not anticipated:** `eslint-plugin-react-refresh` rejects a module exporting both a component and hooks, so the context lives in `src/i18n/locale-context.ts` and `useLocale()` in `src/i18n/use-locale.ts`; `LocaleProvider.tsx` exports only the component. (Note 22)
+- **Plan error:** `PlanetCore.tsx` was listed as a direct data importer; its only data import is `MISSION_ARCHIVE` for the tech filter list, and tool names arrive localized via `Dashboard`. No hook switch needed. (Note 27)
+- `check:en` is stricter than specified (also requires English telemetry `stats` labels; exits 1 on any gap). The `PT | EN` switch is a Radix `ToggleGroup type="single"`, which renders `role="radiogroup"`/`role="radio"` — tests select it with `getByRole("radio", { name: "Português" })`. Only the 1440 SALTO snapshot changed (all changed pixels inside `aside.console__sidebar`). (Notes 23–25)
+- **Product decision for the maintainer:** "Portal dos Egressos PPGTE-UFC" is titled "PPGTE-UFC Alumni Portal" in English. (Note 26)
+- Follow-up fix shipped after the plan: `fix(i18n): keep history.state stable when the locale changes` (`e791c62`).

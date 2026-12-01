@@ -274,3 +274,9 @@ tests that exercise the D1 path at all. Pattern: the routing approach in
   `normalizeMission`**, or it will be silently dropped. Plan 007 depends on this.
 - If content is ever edited directly in D1, the per-planet empty result now
   shows an empty planet instead of static data — intentional.
+
+## Execution record (reconciled 2026-12-01)
+
+Source: `plans/EXECUTION-NOTES.md`. Verified against HEAD `b98be8c`.
+
+- **Ordering conflict with plan 003 (deviation, accepted):** test 2 assumed one Escape closes the CV *and* SALTO (pre-003 behaviour). Plan 003 makes Escape close one layer. The executor made the test press Escape again only if SALTO is still open, so it covers the retry before and after 003. **Correct instruction for a re-run:** "close the CV with Escape, then press Escape until `.salto` has count 0, then reopen SALTO." (Note 3)

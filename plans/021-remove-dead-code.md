@@ -120,3 +120,11 @@ Do **not** download the svgrepo file. Point `index.html` at `/favicon.svg`.
 ## Maintenance notes
 
 - Consider a CI check for unused exports/files (e.g. `knip`) — deferred, needs config tuning.
+
+## Execution record (reconciled 2026-12-01)
+
+Source: `plans/EXECUTION-NOTES.md`. Verified against HEAD `b98be8c`.
+
+- **Plan error — `project-collection--cards` / `--list` are live:** `ProjectCollection.tsx` builds `project-collection--${mode}` and layout tests query `.project-collection--cards`. They were kept. **Lesson:** dead-selector checks must search template-literal fragments (`project-collection--`), not only full class names. (Note 13)
+- Token pruning needed two passes (51 tokens, then 3 that were only referenced by removed tokens); final check reports 0 unused. (Note 14)
+- `AGENTS.md` shadcn scope line updated to `Input`, `ToggleGroup` after `button.tsx` was removed. (Note 15)

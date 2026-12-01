@@ -164,3 +164,10 @@ inspect. Add a Playwright test: open the belt (keyboard: focus `.orbit__belt-hit
 
 - New AI-focused work = add `"ai-belt"` to a mission's `planetIds` + an `"ai-belt"` perspective. No separate report.
 - Remote D1: after deploying, run the seed (belt rows disappear; `?belt=1` serves from tagged missions).
+
+## Execution record (reconciled 2026-12-01)
+
+Source: `plans/EXECUTION-NOTES.md`. Verified against HEAD `b98be8c`.
+
+- Report → mission mapping (all verbatim, nothing overwritten): smartkitchen-01 and portal-egressos-01 got new `ai-belt` perspectives; hellz-dashboard-01, portfolio-01 and maxvidro-01 received only `aiWorkflow` from their reports. The belt description/area were byte-identical between `beltDataModel` and `planets`, so nothing was replaced. Only `BELT_TOOLS` remains. (Notes 11–12)
+- Verified on HEAD: `grep -rn "beltDataModel\|BeltMissionReport" src scripts worker/src` → no matches.

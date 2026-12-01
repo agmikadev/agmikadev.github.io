@@ -166,3 +166,9 @@ and off) open the AI belt: the icosahedron network with nodes at every vertex is
 
 - If nodes ever animate position, move the matrix writes back into `useFrame` for that mesh only.
 - Any `useMemo(() => new THREE.X())` in R3F code should have a matching dispose — check in review.
+
+## Execution record (reconciled 2026-12-01)
+
+Source: `plans/EXECUTION-NOTES.md`. Verified against HEAD `b98be8c`.
+
+- **Fallback path taken:** a WebGL canvas without `preserveDrawingBuffer` reads back blank via `toDataURL`, so the regression test is the plan's "canvas mounts without errors" smoke test; the fix itself was checked manually with an element screenshot (nodes at the icosahedron vertices under reduced motion). **Gap:** nothing automated would catch the nodes collapsing again — see the README backlog. (Note 9)

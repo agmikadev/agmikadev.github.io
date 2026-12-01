@@ -237,3 +237,10 @@ snapshot fails, STOP.
   chunk sizes in PRs touching the HUD.
 - Phase 5 still owns the root error boundary and 2D fallback; reuse
   `src/components/ErrorBoundary.tsx` there.
+
+## Execution record (reconciled 2026-12-01)
+
+Source: `plans/EXECUTION-NOTES.md`. Verified against HEAD `b98be8c`.
+
+- **Plan gap — barrel re-exports defeat the split (deviation, accepted):** `React.lazy` alone left Three in the entry chunk because `src/components/Planetary/PlanetarySystem/index.ts` and `.../Dashboard/index.ts` still had `export { Planet3D } from ...` (and `Planetary/index.ts` does `export *`). Removing those two re-export lines produced entry 374.9 kB / Planet3D 938.3 kB / CvPreview 11.2 kB. **Correct instruction:** Step 2 must also say "remove every `export ... from "./Planet3D"` / `export *` path that reaches it — `grep -rn "Planet3D" src --include=index.ts` → no matches". (Note 6)
+- Verified on HEAD: no barrel references `Planet3D`.

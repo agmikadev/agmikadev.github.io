@@ -101,3 +101,11 @@ Extend `scripts/check-tokens.mjs`: flag `#hex` and `rgb(a)(` literals in `src/**
 ## Maintenance notes
 
 - New colours: add a token first; the linter enforces it.
+
+## Execution record (reconciled 2026-12-01)
+
+Source: `plans/EXECUTION-NOTES.md`. Verified against HEAD `b98be8c`.
+
+- **Plan error — wrong colour equivalence:** this plan said `--hud-glow: 73 98% 50%` is the same green as `#a9fc03`. It is not: `#a9fc03` = `hsl(80 98% 50%)`; `--hud-glow` renders `#c6fc03`. Aliasing would have shifted every AI accent. `--color-ai` is defined as `80 98% 50%`. **Lesson:** colour-equivalence claims in plans must be computed, not eyeballed. (Note 16)
+- The two `#a9fc03` TS fallbacks (`BeltNetwork` default prop, `Planet3D` `AI_COLOR_FALLBACK`) are intentional, per Step 2. Surface triplets rounded to whole percentages; snapshots unchanged. (Notes 17–18)
+- **Process:** this plan's changes were left uncommitted by its run, with five raw literals still in `ProjectCard.css`; they were converted and committed (`52d5b3c`) at the start of plan 011. (Note 19)

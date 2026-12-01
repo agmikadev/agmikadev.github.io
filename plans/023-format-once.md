@@ -102,3 +102,10 @@ Add `npm run format:check` to the `checks` job (after lint).
 ## Maintenance notes
 
 - Tell contributors to run `git config blame.ignoreRevsFile .git-blame-ignore-revs`.
+
+## Execution record (reconciled 2026-12-01)
+
+Source: `plans/EXECUTION-NOTES.md`. Verified against HEAD `b98be8c`.
+
+- Formatting commit `825f1a2` is listed in `.git-blame-ignore-revs`. `BackIcon` is shared by `Dashboard` and `SaltoScreen` only; `ProjectCase` keeps its 14 px variant (not identical markup). Docs reconciled afterwards. (Notes 28–30)
+- Verified on HEAD: `npm run format:check` passes.

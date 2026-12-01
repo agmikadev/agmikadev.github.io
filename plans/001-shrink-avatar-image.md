@@ -154,3 +154,9 @@ that both screens still render.
   print size needs ~354×425 px, the sidebar only 112 px at DPR 2.
 - Plan 006 (recruiter-first landing) may reuse this avatar; it should import
   `/angelo.webp`.
+
+## Execution record (reconciled 2026-12-01)
+
+Source: `plans/EXECUTION-NOTES.md`. Verified against HEAD `b98be8c`.
+
+- **Plan error (no code impact):** the maintenance note says "Plan 006 (recruiter-first landing)"; the recruiter-first landing is **plan 008**. Plan 006 is lazy-loading. (Note 4)

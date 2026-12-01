@@ -124,3 +124,9 @@ and the stylesheet link. Keep the Worker preconnect.
 
 - Adding a weight means adding one import; check bundle size in the PR.
 - If plan 011 adds languages beyond pt/en, check that the needed subsets are included.
+
+## Execution record (reconciled 2026-12-01)
+
+Source: `plans/EXECUTION-NOTES.md`. Verified against HEAD `b98be8c`.
+
+- **Plan error — weight 800 does not exist (deviation, accepted):** Space Grotesk ships 300–700 only; `@fontsource/space-grotesk/800.css` does not exist and fails the build. Google Fonts was already returning only 400/700 for this family, so 800 was always synthesized from 700. Shipped imports: Space Grotesk 400/700, Inter 400/700, JetBrains Mono 400/700 (six). Snapshots unchanged. **Correct instruction:** check `ls node_modules/@fontsource/<family>/` before importing a weight. (Note 10)

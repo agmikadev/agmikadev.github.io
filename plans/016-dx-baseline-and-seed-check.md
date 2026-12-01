@@ -173,3 +173,10 @@ in `MissionData.ts`, rerun → exit 1 with the message; revert the edit; rerun �
 
 - Plan 018 wires `typecheck` and `d1:seed:check` into CI and reads Node from `.nvmrc`.
 - Prettier is deliberately deferred to plan 023, which runs last in one isolated commit listed in `.git-blame-ignore-revs`.
+
+## Execution record (reconciled 2026-12-01)
+
+Source: `plans/EXECUTION-NOTES.md`. Verified against HEAD `b98be8c`.
+
+- **Plan gap — module side effect:** Step 4 kept the write/check block at module top level, so importing `buildSeedSql` (plan 017) would write `worker/seed.sql`. The generator got an entry-point guard (`import.meta.url === pathToFileURL(process.argv[1]).href`) and `sqlString` is exported. CLI behaviour is unchanged. **Correct instruction:** Step 4 should have specified the guard. (Note 8)
+- `.nvmrc` = 22 while the maintainer machine runs Node 24.13 — expected; the plan forbids changing the machine's Node. (Note 2)

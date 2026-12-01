@@ -145,3 +145,10 @@ Ensure `worker/tsconfig.json` still typechecks: `npm --prefix worker run typeche
 
 - Plan 018 runs `npm test` in CI before Playwright.
 - New pure logic (e.g. plan 009's `compareMissions`, plan 004's `normalizeMission`) should get a co-located `*.test.ts`.
+
+## Execution record (reconciled 2026-12-01)
+
+Source: `plans/EXECUTION-NOTES.md`. Verified against HEAD `b98be8c`.
+
+- Relied on the entry-point guard added during plan 016 (see 016's execution record); without it, Step 5's STOP condition would have fired. (Note 8)
+- Verified on HEAD: `npx vitest run` → 5 files, 24 tests pass.
