@@ -68,23 +68,41 @@ export const MISSIONS_EN: Record<
     title: "Hellz — Guild Dashboard",
     role: "Full Stack Developer",
     summary:
-      "Stats dashboard for a Ragnarok Origin guild: screenshots become data through OCR, with ranking by class/role and authorization in RLS.",
+      "Stats dashboard for a Ragnarok Origin guild: screenshots become data through server-side OCR, class-and-role rankings are computed in Postgres, officers get an anti-cheat queue and access follows the guild role on Discord.",
     highlights: [
-      "Screenshot OCR with Tesseract.js and mandatory manual correction",
-      "Points and OVR calculated by class+role inside Postgres",
-      "Authorization in RLS and SECURITY DEFINER RPCs, with audit trails for officers",
-      "Cards by tier, rankings, war roster and audit tools",
-      "PWA with Vitest tests + OCR harness and a full CI pipeline",
+      "Server-side OCR (Node + Tesseract with a pinned model) behind an HMAC-signed Edge gateway; the browser reader stays as the fallback",
+      "Points and OVR by class+role computed in Postgres; authorization only in RLS and SECURITY DEFINER RPCs",
+      "Anti-cheat triage queue for officers, with per-stat flags and a recorded decision before validating",
+      "A custom Discord bot syncs the guild role with dashboard access through signed events",
+      "PIN login with bcrypt and server-side lockout; JWTs with key rotation by kid",
+      "140 append-only migrations with a canonical manifest, 217 test files and smoke runs against production",
     ],
     challenges:
-      "Turn inconsistent screenshots from 160 players into reliable data, without leaving authorization or rank calculation on the client.",
+      "Turn inconsistent screenshots from 160 players into reliable data and keep the ranking honest, without leaving authorization, rank math or OCR reading in the client's hands.",
     impact:
-      "Dashboard in production used by the guild, with append-only data and rankings computed in the database; each player sees their position within their own class.",
+      "Dashboard in production used by the guild: append-only data, rankings computed in the database, a public showcase of the best players per class and access that follows who is in the guild's Discord.",
     aiWorkflow:
-      "OCR pipeline with preprocessing, digit whitelist and human validation before persisting; real samples used as a regression harness.",
+      "Deterministic server-side OCR (sharp preprocessing, pinned Tesseract and model) with mandatory human correction; consented captures feed calibration and real samples form the regression harness.",
     impactMetric: "In use by the guild: 160 players ranked by class and role",
-    architecture: ["PWA React + Tesseract.js", "Supabase Auth", "Postgres (RLS + RPCs)", "Vercel"],
+    architecture: [
+      "React 19 + Tesseract.js (fallback)",
+      "Supabase Edge Functions",
+      "Server-side OCR (Vercel + HMAC)",
+      "Postgres (RLS + RPCs)",
+      "Discord bot (Fly.io)",
+    ],
     decisions: [
+      {
+        decision: "Server-side OCR with the browser reader as a fallback",
+        why: "A single deterministic reader with a pinned model gives the same result on any device.",
+        tradeoff:
+          "More infrastructure (Edge gateway, Vercel function, HMAC secret), and no failure may block a submission.",
+      },
+      {
+        decision: "A Discord bot that only watches the guild role and sends signed events",
+        why: "Dashboard access follows who is in the guild, with no manual registration.",
+        tradeoff: "One more process to host; by design, the bot holds no database key.",
+      },
       {
         decision: "Points, OVR and rankings calculated inside Postgres",
         why: "The client cannot be trusted; the rank must be the same for everyone.",
@@ -187,10 +205,11 @@ export const MISSIONS_EN: Record<
     role: "Frontend Engineering & Full Stack",
     summary:
       "This site: a 3D project index with two navigation flows (orbit and express index), content served by an edge API with a static fallback and a CV generated from the same data.",
-    impactMetric: "47 Playwright tests · layout validated at 4 widths · 374 KB initial bundle",
+    impactMetric: "54 Playwright + 24 Vitest tests · bilingual PT/EN · 417 KB initial bundle",
     highlights: [
-      "Design token linter in CI: layout values outside tokens.css block the build",
-      "Layout tests (1440/1280/1024/768), keyboard/focus, reduced motion and index pixel snapshots",
+      "CI on pull requests: lint, types, tokens, seed, Vitest and e2e against the production build",
+      "Bilingual PT/EN site: a typed overlay over the same ids, with a coverage check in CI",
+      "Design token linter: dimensions and colours outside tokens.css block the build",
       "Cloudflare Worker + D1 with a 3.5 s timeout and fallback to the static TypeScript file",
       "Orbit loop written straight to the DOM via refs — zero React renders per frame",
       "Three.js loaded on demand: it only downloads when a planet is opened",
@@ -212,9 +231,14 @@ export const MISSIONS_EN: Record<
         tradeoff: "Two copies of the content to keep in sync (solved with a seed generator).",
       },
       {
-        decision: "Visual and layout tests instead of component unit tests",
-        why: "The real bugs in this project are layout, focus and keyboard bugs, not pure logic.",
-        tradeoff: "A slower suite and OS-sensitive snapshots (pixels only locally).",
+        decision: "Layout and keyboard e2e tests as the base, with Vitest for pure logic",
+        why: "The real bugs in this project are layout, focus and keyboard bugs; the logic that decides what visitors see (CV, tags, perspectives) has unit tests.",
+        tradeoff: "A slower e2e suite and OS-sensitive pixel snapshots (they only run locally).",
+      },
+      {
+        decision: "English as a static overlay over the same content",
+        why: "D1 keeps serving Portuguese, and a field without a translation falls back to the original without breaking the page.",
+        tradeoff: "English text only changes with a new frontend deploy.",
       },
       {
         decision: "Mandatory tokens via a custom linter",
@@ -394,62 +418,66 @@ export const PERSPECTIVES_EN: Record<string, Record<string, Partial<MissionPersp
     interactron: {
       role: "Frontend Engineer",
       summary:
-        "React 19 dashboard with cards by tier, rankings, war roster and an upload/OCR correction flow.",
+        "React 19 dashboard with a public EAFC-style card showcase, class rankings, an OCR submission flow and an officer triage queue.",
       highlights: [
-        "Cards by tier and rankings by class/role",
-        "Screenshot upload with client-side OCR and manual correction",
-        "PWA and responsive layout",
+        "Public showcase of the best players per class, with a carousel and class picker",
+        "Screenshot submission with OCR and mandatory manual correction",
+        "Anti-cheat triage queue with per-stat flags and a quick validate action",
       ],
       challenges:
-        "Display complex rankings and an OCR flow with human correction without losing clarity.",
-      impact: "Dashboard used by the guild to track players and plan wars.",
+        "Display complex rankings, an OCR flow with human correction and an officer queue without losing clarity on a phone.",
+      impact: "Dashboard used by the guild to track players, validate submissions and plan wars.",
     },
     nodeon: {
       role: "Backend Engineer",
-      summary: "Postgres with RLS, SECURITY DEFINER RPCs and rank calculations in the database.",
+      summary:
+        "Postgres with RLS and SECURITY DEFINER RPCs, Edge Functions for login and OCR, and access synced with Discord.",
       highlights: [
-        "Authorization in RLS and SECURITY DEFINER functions",
-        "Points and OVR calculated by class+role in Postgres",
-        "Append-only data and audit trail",
+        "PIN login with bcrypt, server-side lockout and JWTs with key rotation by kid",
+        "Points and OVR by class+role computed in Postgres",
+        "Signed events from the Discord bot grant or revoke access",
       ],
-      challenges: "Ensure ranking and authorization live in the database, not the UI.",
-      impact: "Reliable, auditable data for rankings and war rosters.",
+      challenges: "Ensure ranking, authorization and access live on the server, not in the UI.",
+      impact: "Reliable, auditable data for rankings, validation and war rosters.",
     },
     "logus-prime": {
       role: "Data / OCR Engineer",
       summary:
-        "OCR pipeline that extracts stats from screenshots and validates gaps before persisting.",
+        "Deterministic server-side OCR that extracts 57 stats from screenshots and flags suspicious values before validation.",
       highlights: [
-        "Tesseract.js with regions and digit whitelist",
-        "Gap detection and mandatory manual correction",
+        "A single Node reader (sharp + Tesseract with a pinned model), with the browser as the fallback",
+        "Per-stat flags and anti-cheat rules reviewed by officers",
         "Harness with real samples for regression",
       ],
-      challenges: "Handle inconsistent screenshots and truncated fields without inventing data.",
+      challenges: "Handle inconsistent screenshots and out-of-range values without inventing data.",
       impact: "Data from about 160 players extracted with human validation.",
     },
     "infra-x": {
       role: "Deploy & QA",
-      summary: "CI with lint, types, migrations, guards and build; deploy on Vercel.",
+      summary:
+        "CI with lint, types, migrations manifest and build; deploy on Vercel, Edge Functions on Supabase and the bot on Fly.io.",
       highlights: [
-        "Full CI in GitHub Actions",
-        "Append-only migrations manifest",
-        "Smoke tests and post-deploy verification",
+        "140 append-only migrations with a canonical manifest and a repo-to-production drift check",
+        "Post-deploy gate for headers, bundle and functions",
+        "Discord bot in Docker on Fly.io",
       ],
-      challenges: "Keep migrations and schema in sync in a fast-moving project.",
-      impact: "Release gate with tests and deploy verification.",
+      challenges: "Keep migrations, schema and three runtimes in sync in a fast-moving project.",
+      impact: "Release gate with tests, production smoke runs and deploy verification.",
     },
     "ai-belt": {
       role: "AI / OCR Engineer",
-      summary: "OCR as an AI layer: preprocessing, extraction and human validation.",
+      summary:
+        "OCR as an AI layer: deterministic server-side reading, human correction and calibration with consented captures.",
       highlights: [
-        "Image preprocessing and whitelist",
+        "Pinned model and preprocessing for reproducible results",
         "Mandatory human correction before persisting",
-        "Regression harness with real samples",
+        "Consented capture vault with 90-day retention to calibrate the OCR",
       ],
-      challenges: "Avoid hallucinating data in an OCR pipeline.",
+      challenges:
+        "Avoid invented data in an OCR pipeline and improve reading without storing more than needed.",
       impact: "Vision pipeline reliable enough for rankings.",
       aiWorkflow:
-        "OCR + preprocessing + human validation; the pipeline was iterated with real samples and automated extraction tests.",
+        "Deterministic server-side reading + consented captures for calibration; the reader was iterated with real samples, a 57-field proof grid and automated extraction tests.",
     },
   },
 
@@ -572,7 +600,7 @@ export const PERSPECTIVES_EN: Record<string, Record<string, Partial<MissionPersp
       summary: "Canonical technology taxonomy and deterministic seed.",
       highlights: [
         "Normalized aliases (React 19 → React)",
-        "37 technologies grouped by category",
+        "46 canonical technologies by category, checked in CI",
         "Seed generated from the TypeScript source",
       ],
       challenges: "Avoid duplicate tags and keep technology navigation consistent.",
@@ -581,8 +609,12 @@ export const PERSPECTIVES_EN: Record<string, Record<string, Partial<MissionPersp
     "infra-x": {
       role: "Deploy",
       summary: "GitHub Pages, GitHub Actions and a Worker on Cloudflare.",
-      highlights: ["SPA deploy on GitHub Pages", "Worker + D1 on Cloudflare", "Build with Vite"],
-      challenges: "Keep the site static and the API separate.",
+      highlights: [
+        "SPA deploy on GitHub Pages after CI",
+        "Worker + D1 on Cloudflare, with versioned migrations and seed",
+        "E2e against the production build on every pull request",
+      ],
+      challenges: "Keep the site static, the API separate and the deploy protected by gates.",
       impact: "Portfolio published with zero infrastructure cost.",
     },
     "ai-belt": {

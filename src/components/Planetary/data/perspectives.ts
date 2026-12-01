@@ -121,67 +121,74 @@ export const MISSION_PERSPECTIVES: Record<string, MissionPerspectives> = {
     interactron: {
       role: "Frontend Engineer",
       summary:
-        "Painel React 19 com cards por tier, rankings, escalação de guerra e fluxo de upload/correção de OCR.",
+        "Painel React 19 com showcase público em cards estilo EAFC, rankings por classe, fluxo de envio com OCR e fila de triagem para oficiais.",
       highlights: [
-        "Cards por tier e rankings por classe/função",
-        "Upload de screenshots com OCR no cliente e correção manual",
-        "PWA e layout responsivo",
+        "Showcase público dos melhores por classe, com carrossel e seletor de classe",
+        "Envio de screenshots com OCR e correção manual obrigatória",
+        "Fila de triagem antifraude com flags por stat e ação rápida de validar",
       ],
       challenges:
-        "Exibir rankings complexos e um fluxo de OCR com correção humana sem perder clareza.",
-      impact: "Painel usado pela guilda para acompanhar jogadores e escalar guerras.",
+        "Exibir rankings complexos, um fluxo de OCR com correção humana e uma fila de oficiais sem perder clareza no celular.",
+      impact:
+        "Painel usado pela guilda para acompanhar jogadores, validar envios e escalar guerras.",
       technologies: ["React", "TypeScript", "Vite", "Tailwind CSS", "PWA"],
     },
     nodeon: {
       role: "Backend Engineer",
-      summary: "Postgres com RLS, RPCs SECURITY DEFINER e cálculos de rank no banco.",
+      summary:
+        "Postgres com RLS e RPCs SECURITY DEFINER, Edge Functions para login e OCR, e sincronização de acesso com o Discord.",
       highlights: [
-        "Autorização em RLS e funções SECURITY DEFINER",
-        "Cálculo de pontos e OVR por classe+função no Postgres",
-        "Dados append-only e trilha de auditoria",
+        "Login por PIN com bcrypt, bloqueio no servidor e JWT com rotação de chave por kid",
+        "Pontos e OVR por classe+função calculados no Postgres",
+        "Eventos assinados do bot do Discord liberam ou removem o acesso",
       ],
-      challenges: "Garantir que ranking e autorização vivam no banco, não na UI.",
-      impact: "Dados confiáveis e auditáveis para rankings e escalação.",
-      technologies: ["Supabase", "PostgreSQL"],
+      challenges: "Garantir que ranking, autorização e acesso vivam no servidor, não na UI.",
+      impact: "Dados confiáveis e auditáveis para rankings, validação e escalação.",
+      technologies: ["Supabase", "PostgreSQL", "Node.js", "Discord.js"],
     },
     "logus-prime": {
       role: "Data / OCR Engineer",
       summary:
-        "Pipeline de OCR que extrai stats de screenshots e valida lacunas antes de persistir.",
+        "OCR determinístico no servidor que extrai 57 stats de screenshots e sinaliza valores suspeitos antes de validar.",
       highlights: [
-        "Tesseract.js com regiões e whitelist de dígitos",
-        "Detecção de lacunas e correção manual obrigatória",
+        "Leitor único em Node (sharp + Tesseract com modelo pinado), com o navegador como fallback",
+        "Flags por stat e regras antifraude revisadas por oficiais",
         "Harness com amostras reais para regressão",
       ],
-      challenges: "Lidar com screenshots inconsistentes e campos truncados sem inventar dados.",
+      challenges:
+        "Lidar com screenshots inconsistentes e valores fora do padrão sem inventar dados.",
       impact: "Dados de cerca de 160 jogadores extraídos com validação humana.",
-      technologies: ["Tesseract.js", "Vitest"],
+      technologies: ["Tesseract.js", "Node.js", "Vitest"],
     },
     "infra-x": {
       role: "Deploy & QA",
-      summary: "CI com lint, tipos, migrations, guards e build; deploy na Vercel.",
+      summary:
+        "CI com lint, tipos, manifesto de migrations e build; deploy na Vercel, Edge Functions no Supabase e bot no Fly.io.",
       highlights: [
-        "CI completo em GitHub Actions",
-        "Manifesto de migrations append-only",
-        "Smoke tests e verificação pós-deploy",
+        "140 migrations append-only com manifesto canônico e checagem de drift repo↔produção",
+        "Gate pós-deploy para headers, bundle e funções",
+        "Bot do Discord em Docker no Fly.io",
       ],
-      challenges: "Manter migrations e schema sincronizados em um projeto que evolui rápido.",
-      impact: "Release gate com testes e verificação de deploy.",
-      technologies: ["GitHub Actions", "Vercel", "Vitest", "Supabase"],
+      challenges:
+        "Manter migrations, schema e três ambientes de execução sincronizados num projeto que evolui rápido.",
+      impact: "Release gate com testes, smokes em produção e verificação de deploy.",
+      technologies: ["GitHub Actions", "Vercel", "Supabase", "Docker", "Fly.io"],
     },
     "ai-belt": {
       role: "AI / OCR Engineer",
-      summary: "OCR como camada de IA: pré-processamento, extração e validação humana.",
+      summary:
+        "OCR como camada de IA: leitura determinística no servidor, correção humana e calibração com capturas consentidas.",
       highlights: [
-        "Pré-processamento de imagens e whitelist",
+        "Modelo e pré-processamento pinados para resultados reproduzíveis",
         "Correção humana obrigatória antes de persistir",
-        "Harness de regressão com amostras reais",
+        "Cofre de capturas consentidas com retenção de 90 dias para calibrar o OCR",
       ],
-      challenges: "Evitar alucinação de dados em um pipeline de OCR.",
+      challenges:
+        "Evitar dados inventados num pipeline de OCR e melhorar a leitura sem guardar mais do que o necessário.",
       impact: "Pipeline de visão confiável o suficiente para rankings.",
       aiWorkflow:
-        "OCR + pré-processamento + validação humana; o pipeline foi iterado com amostras reais e testes automatizados de extração.",
-      technologies: ["Tesseract.js", "Vitest"],
+        "Leitura determinística no servidor + capturas consentidas para calibração; o leitor foi iterado com amostras reais, uma grade de prova de 57 campos e testes automatizados de extração.",
+      technologies: ["Tesseract.js", "Node.js", "Vitest"],
     },
   },
 
@@ -326,7 +333,7 @@ export const MISSION_PERSPECTIVES: Record<string, MissionPerspectives> = {
       summary: "Taxonomia canônica de tecnologias e seed determinístico.",
       highlights: [
         "Aliases normalizados (React 19 → React)",
-        "37 tecnologias agrupadas por categoria",
+        "46 tecnologias canônicas por categoria, com checagem no CI",
         "Seed gerado a partir da fonte TypeScript",
       ],
       challenges: "Evitar tags duplicadas e manter a navegação por tecnologia consistente.",
@@ -336,8 +343,12 @@ export const MISSION_PERSPECTIVES: Record<string, MissionPerspectives> = {
     "infra-x": {
       role: "Deploy",
       summary: "GitHub Pages, GitHub Actions e Worker na Cloudflare.",
-      highlights: ["Deploy SPA no GitHub Pages", "Worker + D1 na Cloudflare", "Build com Vite"],
-      challenges: "Manter o site estático e a API separada.",
+      highlights: [
+        "Deploy SPA no GitHub Pages depois do CI",
+        "Worker + D1 na Cloudflare, com migrations e seed versionados",
+        "E2e contra o build de produção em cada pull request",
+      ],
+      challenges: "Manter o site estático, a API separada e o deploy protegido por gates.",
       impact: "Portfólio publicado com custo zero de infraestrutura.",
       technologies: [
         "GitHub Pages",

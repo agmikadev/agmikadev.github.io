@@ -29,6 +29,7 @@ export const TECH_CATEGORY_BY_NAME: Record<string, TechCategory> = {
   "React Hook Form": "frontend",
 
   "Node.js": "backend",
+  "Discord.js": "backend",
   "Express.js": "backend",
   Hono: "backend",
   "Better Auth": "backend",
@@ -47,6 +48,7 @@ export const TECH_CATEGORY_BY_NAME: Record<string, TechCategory> = {
   "GitHub Pages": "infra",
   "GitHub Actions": "infra",
   Docker: "infra",
+  "Fly.io": "infra",
 
   Figma: "design",
   "Adobe Illustrator": "design",
@@ -123,6 +125,9 @@ const ALIASES: Record<string, string> = {
   "github pages": "GitHub Pages",
   "github actions": "GitHub Actions",
   docker: "Docker",
+  "fly.io": "Fly.io",
+  "discord.js": "Discord.js",
+  discordjs: "Discord.js",
   vite: "Vite",
   "rolldown-vite": "Vite",
   figma: "Figma",

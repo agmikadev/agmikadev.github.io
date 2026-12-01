@@ -89,24 +89,43 @@ const MISSIONS: MissionType[] = [
     year: "2026",
     role: "Desenvolvedor Full Stack",
     summary:
-      "Painel de estatísticas para uma guilda de Ragnarok Origin: screenshots viram dados via OCR, com ranking por classe/função e autorização em RLS.",
+      "Painel de estatísticas para uma guilda de Ragnarok Origin: screenshots viram dados por um OCR no servidor, o ranking por classe e função é calculado no Postgres, oficiais têm uma fila antifraude e o acesso acompanha o cargo da guilda no Discord.",
     planetIds: ["interactron", "nodeon", "logus-prime", "infra-x", "ai-belt"],
     highlights: [
-      "OCR de screenshots com Tesseract.js e correção manual obrigatória",
-      "Cálculo de pontos e OVR por classe+função dentro do Postgres",
-      "Autorização em RLS e RPCs SECURITY DEFINER, com auditoria para oficiais",
-      "Cards por tier, rankings, escalação de guerra e ferramentas de auditoria",
-      "PWA com testes Vitest + harness de OCR e CI completo",
+      "OCR no servidor (Node + Tesseract com modelo pinado) atrás de um gateway Edge assinado com HMAC; o leitor do navegador fica como fallback",
+      "Pontos e OVR por classe+função calculados no Postgres; autorização só em RLS e RPCs SECURITY DEFINER",
+      "Fila de triagem antifraude para oficiais, com flags por stat e decisão registrada antes de validar",
+      "Bot próprio do Discord sincroniza o cargo da guilda com o acesso ao painel por eventos assinados",
+      "Login por PIN com bcrypt e bloqueio no servidor; JWT com rotação de chave por kid",
+      "140 migrations append-only com manifesto canônico, 217 arquivos de teste e smokes contra o projeto em produção",
     ],
     challenges:
-      "Transformar screenshots inconsistentes de 160 jogadores em dados confiáveis, sem deixar autorização ou cálculo de rank no cliente.",
+      "Transformar screenshots inconsistentes de 160 jogadores em dados confiáveis e manter o ranking honesto, sem deixar autorização, cálculo de rank ou leitura do OCR nas mãos do cliente.",
     impact:
-      "Painel em produção usado pela guilda, com dados append-only e rankings calculados no banco; cada jogador vê sua posição na própria classe.",
+      "Painel em produção usado pela guilda: dados append-only, rankings calculados no banco, um showcase público dos melhores por classe e acesso que acompanha quem está no Discord da guilda.",
     aiWorkflow:
-      "Pipeline de OCR com pré-processamento, whitelist de dígitos e validação humana antes de persistir; amostras reais usadas como harness de regressão.",
+      "OCR determinístico no servidor (pré-processamento com sharp, Tesseract e modelo pinados) com correção humana obrigatória; capturas consentidas alimentam a calibração e amostras reais formam o harness de regressão.",
     impactMetric: "Em uso pela guilda: 160 jogadores ranqueados por classe e função",
-    architecture: ["PWA React + Tesseract.js", "Supabase Auth", "Postgres (RLS + RPCs)", "Vercel"],
+    architecture: [
+      "React 19 + Tesseract.js (fallback)",
+      "Supabase Edge Functions",
+      "OCR no servidor (Vercel + HMAC)",
+      "Postgres (RLS + RPCs)",
+      "Bot Discord (Fly.io)",
+    ],
     decisions: [
+      {
+        decision: "OCR no servidor com o leitor do navegador como fallback",
+        why: "Um único leitor determinístico, com modelo pinado, dá o mesmo resultado em qualquer aparelho.",
+        tradeoff:
+          "Mais infraestrutura (gateway Edge, função na Vercel, segredo HMAC), e nenhuma falha pode bloquear o envio.",
+      },
+      {
+        decision: "Bot do Discord que só observa o cargo da guilda e envia eventos assinados",
+        why: "O acesso ao painel acompanha quem está na guilda, sem cadastro manual.",
+        tradeoff:
+          "Um processo a mais para hospedar; por design, o bot não tem nenhuma chave do banco.",
+      },
       {
         decision: "Pontos, OVR e rankings calculados dentro do Postgres",
         why: "O cliente não é confiável; o rank precisa ser igual para todos.",
@@ -131,17 +150,16 @@ const MISSIONS: MissionType[] = [
       "Supabase",
       "PostgreSQL",
       "Tesseract.js",
+      "Node.js",
+      "Discord.js",
       "Vitest",
       "PWA",
+      "Docker",
+      "Fly.io",
+      "GitHub Actions",
       "Vercel",
     ],
-    external_links: [
-      { label: "Live Demo", url: "https://hellzguild.vercel.app" },
-      {
-        label: "GitHub",
-        url: "https://github.com/angelomikaa/HellzDashboard",
-      },
-    ],
+    external_links: [{ label: "Live Demo", url: "https://hellzguild.vercel.app" }],
     imageUrl: "/projects/hellz.webp",
     featured: true,
   },
@@ -286,10 +304,11 @@ const MISSIONS: MissionType[] = [
     summary:
       "Este site: um índice 3D de projetos com dois fluxos de navegação (órbita e índice expresso), conteúdo servido por uma API edge com fallback estático e um CV gerado dos mesmos dados.",
     planetIds: ["interactron", "nodeon", "logus-prime", "infra-x", "ai-belt"],
-    impactMetric: "47 testes Playwright · layout validado em 4 larguras · bundle inicial de 374 KB",
+    impactMetric: "54 testes Playwright + 24 Vitest · bilíngue PT/EN · bundle inicial de 417 KB",
     highlights: [
-      "Linter de design tokens no CI: valores de layout fora de tokens.css bloqueiam o build",
-      "Testes de layout (1440/1280/1024/768), teclado/foco, reduced motion e snapshots de pixel do índice",
+      "CI em pull requests: lint, tipos, tokens, seed, Vitest e e2e contra o build de produção",
+      "Site bilíngue PT/EN: overlay tipado sobre os mesmos ids, com checagem de cobertura no CI",
+      "Linter de design tokens: dimensões e cores fora de tokens.css bloqueiam o build",
       "Cloudflare Worker + D1 com timeout de 3,5 s e fallback para o arquivo TypeScript estático",
       "Loop orbital escrito direto no DOM via refs — zero renders React por frame",
       "Three.js carregado sob demanda: só baixa quando um planeta é aberto",
@@ -312,10 +331,15 @@ const MISSIONS: MissionType[] = [
           "Duas cópias do conteúdo para manter sincronizadas (resolvido com um gerador de seed).",
       },
       {
-        decision: "Testes visuais e de layout em vez de testes unitários de componente",
-        why: "Os bugs reais deste projeto são de layout, foco e teclado, não de lógica pura.",
+        decision: "Testes e2e de layout e teclado como base, com Vitest para a lógica pura",
+        why: "Os bugs reais deste projeto são de layout, foco e teclado; a lógica que decide o que o visitante vê (CV, tags, perspectivas) tem testes unitários.",
         tradeoff:
-          "Suite mais lenta e snapshots sensíveis ao sistema operacional (pixels só localmente).",
+          "Suite e2e mais lenta e snapshots de pixel sensíveis ao sistema operacional (só rodam localmente).",
+      },
+      {
+        decision: "Inglês como overlay estático sobre o mesmo conteúdo",
+        why: "O D1 continua servindo português, e um campo sem tradução cai para o original sem quebrar a página.",
+        tradeoff: "O texto em inglês só muda com um novo deploy do frontend.",
       },
       {
         decision: "Tokens obrigatórios via linter próprio",
@@ -335,6 +359,7 @@ const MISSIONS: MissionType[] = [
       "Cloudflare D1",
       "GitHub Pages",
       "Playwright",
+      "Vitest",
       "GitHub Actions",
     ],
     external_links: [
