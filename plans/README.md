@@ -51,7 +51,7 @@ Numbers are IDs, not order. Run in this sequence (items on one line are independ
 | 020 | [Identity and contacts from `cvProfile` only](020-single-source-identity.md) | P3 | S | 001, 003, 008 | DONE |
 | 021 | [Remove dead code, CSS, tokens; local favicon](021-remove-dead-code.md) | P2 | S–M | 008, 009, 022 | DONE |
 | 022 | [Model the AI belt once; belt projects as missions](022-unify-ai-belt-model.md) | P2 | L | 004, 007, 009, 014 | DONE |
-| 023 | [Prettier, one isolated format commit](023-format-once.md) | P3 | S | all | TODO |
+
 | 024 | [Colour tokens + raw-colour lint](024-color-tokens.md) | P3 | M | 021, 022 | DONE |
 
 Status values: TODO | IN PROGRESS | DONE | BLOCKED (with one-line reason) | REJECTED (with one-line rationale)
