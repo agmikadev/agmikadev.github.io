@@ -126,5 +126,59 @@ updated as each plan finished.
     percentage (`#030305` → `240 25% 2%`); snapshots and the full suite stayed
     unchanged, so no exact-decimals correction was needed.
 
+## Plan 011 (English locale)
+
+19. **Starting state: plan 024 was applied but uncommitted (Deviation).** The
+    working tree arrived with every plan-024 change staged only as local
+    modifications, and `src/components/Projects/ProjectCard.css` still used
+    five raw colour literals, so `npm run check:tokens` failed before plan 011
+    started. Plan 011's gates require that check to pass, so the leftover
+    literals were converted with the existing tokens (`--surface-deep`,
+    `--ink`, `--hairline`, `--primary / 12%`) and the whole plan-024 change set
+    was committed on its own (`style: route raw colours through tokens and lint
+    them`) before step 1. Nothing outside plan 024 was touched.
+20. **Drift check could not use `plans/README.md`.** Every status row,
+    including 001–010 and 024, still read `TODO` even though their commits are
+    on `main`. The check was done from `git log 23309ea..HEAD` and the code
+    itself (all of 007–010, 020–022 present). Only the 011 row is updated here;
+    the other rows were left untouched because rewriting them is outside this
+    plan's scope.
+21. **`useBeltModel()` does not exist any more (Deviation).** Step 3 still names
+    `useBeltModel()` and `localizeBeltModel()`, but plan 022 removed
+    `beltDataModel`. As the plan's own dependency note anticipates, the hook is
+    `useBeltTools()` / `localizeBeltTools()` (localizes `BELT_TOOLS`
+    descriptions); the belt planet is localized through `usePlanets()` and the
+    `"ai-belt"` perspectives through `PERSPECTIVES_EN`, exactly as the note
+    says.
+22. **Two extra i18n files.** `LocaleProvider.tsx` alone would have exported a
+    component and hooks from the same module, which
+    `eslint-plugin-react-refresh` rejects. The context lives in
+    `src/i18n/locale-context.ts` and `useLocale()` in
+    `src/i18n/use-locale.ts`; the provider keeps the component-only export.
+23. **`check:en` is slightly stricter than the step text.** It also reports a
+    missing English `stats` label for every planet telemetry row (a planet with
+    an untranslated skill label would otherwise pass) and exits 1 when
+    anything is missing. It prints `OK` on success, as the plan requires.
+24. **Only the 1440 SALTO snapshot changed.** The switch is below the fold in
+    the 768 capture, so that snapshot is byte-identical. The 1440 diff was
+    checked pixel-by-pixel: every changed pixel (>12/255 in any channel) falls
+    inside `aside.console__sidebar`, from the footer rows down; the global
+    background differs by ±1/255 between runs in both directions, which is
+    under Playwright's colour threshold and unrelated to this change.
+25. **The switch is a `radiogroup`.** Radix `ToggleGroup type="single"` renders
+    `role="radiogroup"` with `role="radio"` items, not buttons, so
+    `i18n.spec.ts` selects it with `getByRole("radio", { name: "Português" })`.
+    The accessible label is still the plan's "Idioma"/"Language" group name.
+26. **Portal `egressos` reads "alumni".** The Portuguese page is
+    "Portal dos Egressos PPGTE-UFC"; the English title is "PPGTE-UFC Alumni
+    Portal". Listed here because it is a product-name decision, not a literal
+    translation.
+27. **`PlanetCore.tsx` needed no hook switch.** It was listed among the direct
+    data importers, but its only data import is `MISSION_ARCHIVE` for the
+    technology filter list; tool names arrive localized through `Dashboard`.
+    The other five importers now read `usePlanets()` / `useBeltTools()`.
+
+
+
 
 

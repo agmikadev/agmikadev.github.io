@@ -39,7 +39,7 @@ Numbers are IDs, not order. Run in this sequence (items on one line are independ
 | 008 | [Recruiter-first landing: pitch + featured cases](008-recruiter-first-landing.md) | P1 | M | 001, 003, 007 | TODO |
 | 009 | [Project tiers: flagship / selected / archive](009-curate-project-tiers.md) | P2 | S–M | 007, 008 | TODO |
 | 010 | [Portfolio's own case as an engineering case study](010-portfolio-engineering-case.md) | P2 | S | 002, 004–007, 009, 014, 022 | TODO |
-| 011 | [English version (UI, content, CV) with PT/EN switch](011-english-locale.md) | P1 | L | 007–010, 020–022, 024 | TODO |
+| 011 | [English version (UI, content, CV) with PT/EN switch](011-english-locale.md) | P1 | L | 007–010, 020–022, 024 | DONE |
 | 012 | [Patch flagged npm advisories](012-patch-vulnerable-dependencies.md) | P3 | S | — | TODO |
 | 013 | [AI-belt 3D: reduced-motion nodes + GPU waste](013-planet3d-gpu-and-reduced-motion.md) | P2 | S | 006 | TODO |
 | 014 | [Categorize every technology; CV ranking edge cases](014-tech-taxonomy-and-cv-ranking.md) | P3 | S | — | TODO |
