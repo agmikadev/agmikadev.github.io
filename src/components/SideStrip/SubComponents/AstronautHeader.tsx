@@ -1,4 +1,4 @@
-// Certifique-se de que o CSS abaixo esteja no arquivo correto (ex: SideStrip.css)
+// Avatar styles live in SideStrip.css.
 
 import avatarImg from "/angelo.webp";
 import { cvProfile } from "../../Cv/data/profile";
@@ -10,12 +10,12 @@ export const AstronautHeader = () => {
 
   return (
     <div className="profile-header">
-      {/* 1. O AVATAR (Centralizado e Compacto) */}
+      {/* Avatar: circled photo + online ping */}
       <div className="avatar-wrapper">
-        {/* Anel decorativo girando */}
+        {/* Decorative rotating ring */}
         <div className="avatar-ring"></div>
 
-        {/* A Foto ou Iniciais */}
+        {/* Photo */}
         <div className="avatar-placeholder">
           <img
             src={avatarImg}
@@ -25,15 +25,13 @@ export const AstronautHeader = () => {
             height="56"
             decoding="async"
           />
-          {/* Fallback para quando não houver imagem */}
-          {/* <span className="initials">MA</span> */}
         </div>
 
-        {/* Indicador de Status Online */}
+        {/* Online indicator */}
         <span className="status-ping"></span>
       </div>
 
-      {/* 2. O BLOCO DE TEXTO (Nome + Função colados) */}
+      {/* Name + role */}
       <div className="header-text-block">
         <h2 className="profile-name">{cvProfile.name.toLocaleUpperCase(LOCALE_LANG[locale])}</h2>
         <span className="profile-role">{t.profileHeader.role}</span>

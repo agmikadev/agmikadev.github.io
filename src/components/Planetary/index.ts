@@ -1,5 +1,5 @@
-// Exporta tudo da pasta data
+// Re-export the data folder
 export * from "./data";
 
-// Exporta tudo da pasta planetarysystem
+// Re-export the planetary system
 export * from "./PlanetarySystem";

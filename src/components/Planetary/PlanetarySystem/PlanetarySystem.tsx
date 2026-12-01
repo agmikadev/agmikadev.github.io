@@ -33,7 +33,7 @@ export const PlanetarySystem: React.FC<PlanetarySystemProps> = ({
   isFetched,
   onOpenSalto,
 }) => {
-  // --- DADOS ---
+  // --- DATA ---
   const { t } = useLocale();
   // Geometry stays on the module-level array; only text comes from the
   // localized planets so the orbit loop never restarts on a language change.
@@ -45,7 +45,7 @@ export const PlanetarySystem: React.FC<PlanetarySystemProps> = ({
   const physicalPlanets = PHYSICAL_PLANETS;
   const beltPlanet = localizedPlanets.find((planet) => planet.shape === "belt");
 
-  // --- ESTADOS ---
+  // --- STATE ---
   const [hoveredPlanetId, setHoveredPlanetId] = useState<string | null>(null);
   const [beltFocused, setBeltFocused] = useState(false);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });

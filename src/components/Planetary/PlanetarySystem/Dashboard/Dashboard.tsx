@@ -6,6 +6,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import type { PlanetModel } from "../../data";
 import { useBeltTools } from "../../data/hooks";
 import { ScreenAction } from "../../../ui/ScreenAction";
+import { BackIcon } from "../../../ui/BackIcon";
 import { ProjectViewToggle, useProjectView } from "../../../Projects";
 import { ErrorBoundary } from "../../../ErrorBoundary";
 import { PlanetCore } from "./PlanetCore";
@@ -23,21 +24,7 @@ interface DashboardProps {
   onBack?: () => void;
 }
 
-const BACK_ICON = (
-  <svg
-    width="15"
-    height="15"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2.5"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    <path d="M19 12H5M12 19l-7-7 7-7" />
-  </svg>
-);
+const BACK_ICON = <BackIcon />;
 
 export const Dashboard: React.FC<DashboardProps> = ({ planet, isFetched, onBack }) => {
   const { t } = useLocale();

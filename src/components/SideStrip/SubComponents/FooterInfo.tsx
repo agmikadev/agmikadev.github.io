@@ -1,4 +1,4 @@
-// Certifique-se de importar o CSS (SideStrip.css)
+// SideStrip.css is imported by SideStrip.tsx.
 import { useVisitCount } from "../../Planetary/data/hooks";
 import { ExternalLinkIcon } from "../../ui/ExternalLinkIcon";
 import { CvDownloadButton } from "../../Cv/CvDownloadButton";
@@ -7,7 +7,7 @@ import { useLocale } from "@/i18n/use-locale";
 import { LOCALE_LANG } from "@/i18n/locale";
 import { ToggleGroup, ToggleGroupItem } from "../../ui/toggle-group";
 
-// Configuração dos Links Sociais (URLs vêm do cvProfile)
+// Social links (URLs come from cvProfile)
 const SOCIALS = [
   {
     id: "github",

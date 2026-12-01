@@ -8,6 +8,7 @@ import {
 import { StarBurst } from "../Planetary/UI/Symbols";
 import { compareMissions } from "../Planetary/data/ordering";
 import { ScreenAction } from "../ui/ScreenAction";
+import { BackIcon } from "../ui/BackIcon";
 import { Input } from "../ui/input";
 import { ToggleGroup, ToggleGroupItem } from "../ui/toggle-group";
 import { ProjectCollection, ProjectViewToggle, useProjectView } from "../Projects";
@@ -20,21 +21,7 @@ interface SaltoScreenProps {
   onBack: () => void;
 }
 
-const BACK_ICON = (
-  <svg
-    width="15"
-    height="15"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2.5"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    <path d="M19 12H5M12 19l-7-7 7-7" />
-  </svg>
-);
+const BACK_ICON = <BackIcon />;
 
 export const SaltoScreen: React.FC<SaltoScreenProps> = ({
   initialTech = "all",
