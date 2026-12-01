@@ -19,6 +19,10 @@ de **IA & Agentic**. Os projetos são o conteúdo principal — a metáfora espa
   passar pelos planetas.
 - Tags de tecnologia são canônicas e clicáveis: clicar em `React` em um card
   abre o Salto já filtrado por React.
+- **Bilíngue:** o console, o conteúdo dos projetos, os textos dos planetas e o CV
+  alternam entre português e inglês pelo controle `PT | EN` no rodapé da sidebar.
+  O inglês é um overlay estático sobre os mesmos ids; o D1 continua servindo
+  português e campos sem tradução caem para o original.
 
 ### Perspectivas por planeta
 
@@ -61,8 +65,12 @@ src/
 │   ├── Onboarding/             # Cartão de primeira visita
 │   └── styles/                 # ConsoleShell.css, Console.css
 ├── curriculo/                  # Referência do CV em PDF (não entra no bundle)
+├── i18n/                      # Detecção de locale, provider e strings tipadas
 ├── lib/
-│   └── portfolio-api.ts        # Cliente do Worker com fallback estático
+│   ├── portfolio-api.ts       # Cliente do Worker com fallback estático
+│   ├── mission-guards.ts      # Normalizadores do payload remoto
+│   ├── use-escape-layer.ts    # Pilha ordenada de Escape
+│   └── color-tokens.ts        # Leitor de tokens para SVG/Three.js
 ├── styles/
 │   ├── tokens.css              # Primitivos, semânticos e layout/componente
 │   └── globals.css             # Base + ponte @theme do Tailwind
@@ -153,21 +161,23 @@ Guardrails locais e no CI:
 
 ```bash
 npm run lint            # ESLint (TS/React)
+npm run format:check    # Prettier
 npm run lint:css        # Stylelint
-npm run check:tokens    # impede dimensões cruas fora de tokens.css
+npm run check:tokens    # impede dimensões e cores cruas fora de tokens.css
 npm run check:techs     # exige categoria para toda tecnologia canônica
+npm run check:en        # exige inglês para missões, planetas e ferramentas
 npm run typecheck       # tsc -b (app, scripts, testes)
 npm test                # Vitest: lógica pura
-npm run test:visual     # Playwright: layout, a11y, CV, navegação e SALTO
+npm run test:visual     # Playwright: layout, a11y, CV, i18n, navegação e SALTO
 ```
 
 Os testes de layout rodam em 1440, 1280, 1024 e 768 e validam overflow,
 sidebar/sol, colunas do SALTO e o HUD do planeta. A suíte de acessibilidade
 cobre teclado (Tab/Enter/Space/Escape), restauração de foco no HUD e no SALTO,
 dispensa do onboarding e `prefers-reduced-motion` (órbita estática vs. animada).
-A regressão visual compara apenas a tela SALTO (1440 e 768), mascarando o data
-cycler e o contador de visitas. Localmente o Playwright usa o Microsoft Edge
-instalado (`channel: msedge`); os baselines são `win32` e ficam em
+A regressão visual compara apenas a tela SALTO (1440 e 768), mascarando o
+contador de visitas. Localmente o Playwright usa o Microsoft Edge instalado
+(`channel: msedge`); os baselines são `win32` e ficam em
 `tests/visual/salto.spec.ts-snapshots/`.
 
 Para atualizar os baselines depois de uma mudança visual intencional:
@@ -176,9 +186,10 @@ Para atualizar os baselines depois de uma mudança visual intencional:
 npm run test:visual:update
 ```
 
-O CI (`.github/workflows/ci.yml`, chamado pelo `deploy.yml`) roda lint, Stylelint,
-tokens, taxonomia de tecnologias, typecheck (app e Worker), checagem do seed e
-Vitest antes de rodar o Playwright contra o build de produção. A comparação de
+O CI (`.github/workflows/ci.yml`, chamado pelo `deploy.yml`) roda lint, Prettier,
+Stylelint, tokens, taxonomia de tecnologias, checagem do inglês, typecheck (app e
+Worker), checagem do seed e Vitest antes de rodar o Playwright contra o build de
+produção. A comparação de
 pixels fica local (`@pixel`) porque os snapshots dependem do sistema operacional.
 
 ## Conteúdo
@@ -186,10 +197,11 @@ pixels fica local (`@pixel`) porque os snapshots dependem do sistema operacional
 Os dados estáticos ficam em:
 
 - `src/components/Planetary/data/MissionData.ts` — projetos por área
-- `src/components/Planetary/data/BeltData.ts` — ferramentas e relatórios de IA
+- `src/components/Planetary/data/BeltData.ts` — ferramentas e proficiência da camada de IA
 - `src/components/Planetary/data/PlanetaryData.ts` — áreas, stack e proficiência
 - `src/components/Planetary/data/technologies.ts` — taxonomia canônica de tecnologias, aliases e categorias
 - `src/components/Planetary/data/perspectives.ts` — leitura por planeta de cada projeto multiárea
+- `src/components/Planetary/data/content.en.ts` — overlay em inglês de projetos, perspectivas, planetas e ferramentas
 
 O frontend busca o conteúdo no D1 e usa esses arquivos como fallback. Para
 atualizar o banco:

@@ -18,6 +18,8 @@ Both screens use the same project renderer (`src/components/Projects`): `Project
 
 **CV printable:** `BAIXAR CV` opens a print-ready A4 CV (`src/components/Cv`) in a light theme with the photo. The profile (contact, summary, experience, education, languages, curated skills) lives in `cvProfile`; projects are selected at click time from `loadMissions({ force: true })` (D1, static fallback) by full-stack breadth + recency, with a reserved niche slot and a compact "outros projetos" list. The preview is a portal outside the console, uses `window.print()` (browser "Salvar como PDF") and print CSS hides the app; there is no static `public/resume.pdf`.
 
+**Bilingual:** the console, project content, planet text and CV switch between Portuguese and English. The `PT | EN` control lives in the sidebar footer; the choice persists in `localStorage["locale:v1"]` and updates `document.documentElement.lang`. Portuguese is the default for `pt*` browsers; English content is a static overlay over the same ids, so D1 can keep serving Portuguese.
+
 Technology tags are canonical (see `src/components/Planetary/data/technologies.ts`); aliases like "React 19"/"React.js" fold into "React". Clicking a tech tag opens the Salto index filtered by that technology.
 
 **Per-planet perspectives:** multi-area projects carry a `perspectives` map keyed by planet id (see `src/components/Planetary/data/perspectives.ts`). The same project changes role, summary, highlights, challenge/impact and stack depending on the selected planet. In SALTO, an active area filter uses that area's perspective.
@@ -60,10 +62,11 @@ This project uses the Get Shit Done (GSD) workflow. All work must follow these r
 - **Three.js:** Pinned to 0.182.0 (do not upgrade without checking R3F/drei compatibility)
 - **React 19:** Required for @react-three/fiber v9
 - **Design tokens:** `src/styles/tokens.css` is the source of truth; `npm run check:tokens` blocks raw layout dimensions
-- **Quality gates:** `.github/workflows/ci.yml` runs `lint`, `lint:css`, `check:tokens`, `check:techs`, `typecheck`, the Worker typecheck, `d1:seed:check` and the Vitest suite, then the Playwright e2e suite (minus the OS-sensitive `@pixel` snapshots) against the production build; `npm run test:visual` covers layout (1440/1280/1024/768), keyboard/focus, reduced motion and SALTO pixel snapshots locally
+- **Quality gates:** `.github/workflows/ci.yml` runs `lint`, `format:check`, `lint:css`, `check:tokens`, `check:techs`, `check:en`, `typecheck`, the Worker typecheck, `d1:seed:check` and the Vitest suite, then the Playwright e2e suite (minus the OS-sensitive `@pixel` snapshots) against the production build; `npm run test:visual` covers layout (1440/1280/1024/768), keyboard/focus, reduced motion, i18n and SALTO pixel snapshots locally
 - **Keyboard contract:** belt and planets are buttons; keyboard-opened HUD focuses `← SISTEMA`; closing restores focus after the orbit remounts; Escape closes HUD and SALTO
 - **External links:** any link that opens another site uses `ExternalLinkIcon` and an `aria-label` ending in “(abre em nova aba)”; mailto links do not get the arrow
 - **Reduced motion:** `usePrefersReducedMotion` stops the orbit loop and 3D animation; CSS transitions are disabled
+- **i18n:** PT/EN via `src/i18n` (typed dictionary, `?lang=` → `locale:v1` → browser language). English project content is a static overlay (`src/components/Planetary/data/content.en.ts`); D1 keeps serving Portuguese and missing overlay fields fall through.
 - **shadcn scope:** primitives only (`Input`, `ToggleGroup`); HUD/3D styling stays in tokenized CSS
 
 ## Codebase Structure
@@ -84,12 +87,15 @@ src/
 │   ├── Onboarding/            # First-visit card
 │   └── styles/                # ConsoleShell.css, Console.css
 ├── curriculo/                 # Reference: latest CV PDF (not bundled)
-├── lib/portfolio-api.ts       # D1 client with timeout + static fallback
-├── styles/                    # tokens.css (source of truth) + globals.css (Tailwind bridge)
-├── App.tsx                    # Root wrapper
-├── App.css                    # Comment only: legacy app tokens were migrated to styles/globals.css
-├── index.css                  # Comment only: base rules were migrated to styles/globals.css
-└── main.tsx                   # Entry point
+├── i18n/                     # Locale detection, provider and typed strings
+├── lib/
+│   ├── portfolio-api.ts      # D1 client with timeout + static fallback
+│   ├── mission-guards.ts     # Remote payload normalizers
+│   ├── use-escape-layer.ts   # Ordered Escape stack
+│   └── color-tokens.ts       # Token reader for SVG/Three.js colour APIs
+├── styles/                   # tokens.css (source of truth) + globals.css (Tailwind bridge)
+├── App.tsx                   # Root wrapper
+└── main.tsx                  # Entry point
 
 worker/                        # Cloudflare Worker + D1 migrations/seed
 scripts/generate-d1-seed.ts    # Generates seed.sql from TypeScript data

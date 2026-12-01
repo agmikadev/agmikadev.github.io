@@ -126,6 +126,22 @@ updated as each plan finished.
     percentage (`#030305` → `240 25% 2%`); snapshots and the full suite stayed
     unchanged, so no exact-decimals correction was needed.
 
+## Plan 023 (formatting)
+
+28. **Formatting commit is `825f1a2`.** It is listed in `.git-blame-ignore-revs`;
+    the four Prettier config files and script are in the previous commit. The
+    full suite (53 Playwright tests) passed with zero snapshot updates after
+    formatting.
+29. **Shared back icon covers the identical pair only.** `BackIcon` is used by
+    `Dashboard` and `SaltoScreen` (both 15 px). `ProjectCase` keeps its 14 px SVG
+    because the plan allows sharing only when the markup is identical.
+30. **Docs were reconciled after 021/023.** `AGENTS.md` no longer lists the
+    deleted `App.css`/`index.css`, documents the bilingual flow, the i18n
+    constraint and the new gate list. `README.md`/`README.pt-BR.md` gained the
+    PT/EN switch, `check:en`, `format:check`, the i18n/content files and the
+    token/colour rule; the stale "data cycler" mask reference was removed.
+
+
 ## Plan 011 (English locale)
 
 19. **Starting state: plan 024 was applied but uncommitted (Deviation).** The
