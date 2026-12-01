@@ -1,9 +1,12 @@
-import React from "react";
+import React, { useMemo } from "react";
 import type { MissionType } from "../Planetary/data/MissionData";
 import { canonicalTechList } from "../Planetary/data/technologies";
+import { localizeMission } from "../Planetary/data/content.en";
 import { cvProfile, type CvProfile } from "./data/profile";
+import { cvProfileEn } from "./data/profile.en";
 import { selectCvProjects } from "./selectCvProjects";
 import { useLocale } from "@/i18n/use-locale";
+import { LOCALE_LANG } from "@/i18n/locale";
 import "./CvDocument.css";
 
 interface CvDocumentProps {
@@ -21,11 +24,16 @@ const formatLinkHost = (url: string): string => {
 
 const CvDocumentComponent: React.FC<CvDocumentProps> = ({
   missions,
-  profile = cvProfile,
+  profile: profileProp,
 }) => {
-  const { t } = useLocale();
-  const projects = selectCvProjects(missions, profile.projectSelection);
-  const updatedAt = new Intl.DateTimeFormat("pt-BR", {
+  const { locale, t } = useLocale();
+  const profile = profileProp ?? (locale === "pt" ? cvProfile : cvProfileEn);
+  const localizedMissions = useMemo(
+    () => missions.map((mission) => localizeMission(mission, locale)),
+    [locale, missions],
+  );
+  const projects = selectCvProjects(localizedMissions, profile.projectSelection);
+  const updatedAt = new Intl.DateTimeFormat(LOCALE_LANG[locale], {
     month: "long",
     year: "numeric",
   }).format(new Date());
