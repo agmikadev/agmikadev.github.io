@@ -273,8 +273,6 @@
     --text-initials: 1.1rem;
 
     --progress-height: 6px;
-    --spinner-size: 5rem;
-    --spinner-border-width: 3px;
     --tab-underline-offset: -0.5625rem;
     --sr-only-size: 1px;
 
@@ -294,7 +292,6 @@
     --z-orbit-planet-hover: 999;
     --z-orbit-tooltip: 9999;
     --z-overlay: 20000;
-    --z-loading: 30000;
 
     /* Breakpoints (documentation only â€” CSS vars do not work in media queries)
        mobile: 48rem / 768px

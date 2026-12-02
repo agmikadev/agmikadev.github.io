@@ -61,7 +61,7 @@ test.describe("SALTO case view", () => {
   test("opens a featured case directly from the sidebar", async ({ page }) => {
     await bootstrap(page);
 
-    await page.getByRole("button", { name: "Abrir case Hellz" }).click();
+    await page.getByRole("button", { name: /^Hellz,/ }).click();
 
     await expect(page.locator(".salto")).toBeVisible();
     const caseView = page.locator(".project-case");
@@ -81,7 +81,7 @@ test.describe("SALTO case view", () => {
   test("returns focus to the sidebar case after closing SALTO", async ({ page }) => {
     await bootstrap(page);
 
-    await page.getByRole("button", { name: "Abrir case Hellz" }).click();
+    await page.getByRole("button", { name: /^Hellz,/ }).click();
     await expect(page.locator(".project-case")).toBeVisible();
 
     await page.keyboard.press("Escape");

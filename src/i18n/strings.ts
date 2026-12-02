@@ -40,7 +40,6 @@ const pt = {
 
   sidebarBrief: {
     label: "CASES EM DESTAQUE",
-    openCase: (label: string) => `Abrir case ${label}`,
     caseHints: {
       "hellz-dashboard-01": "OCR + Postgres RLS · em uso",
       "smartkitchen-01": "Next.js + Worker/D1 · em produção",
@@ -137,7 +136,6 @@ const pt = {
   orbit: {
     salto: "SALTO",
     saltoHint: "ÍNDICE DE PROJETOS",
-    saltoAria: "Abrir índice de projetos (Salto)",
     saltoTitle: "Abrir índice de projetos",
     openBeltAria: (area: string, name: string) => `Abrir ${area} (${name})`,
     openAreaAria: (area: string) => `Abrir área ${area}`,
@@ -242,7 +240,6 @@ const en: Strings = {
 
   sidebarBrief: {
     label: "FEATURED CASES",
-    openCase: (label: string) => `Open ${label} case`,
     caseHints: {
       "hellz-dashboard-01": "OCR + Postgres RLS · in use",
       "smartkitchen-01": "Next.js + Worker/D1 · in production",
@@ -339,7 +336,6 @@ const en: Strings = {
   orbit: {
     salto: "LEAP",
     saltoHint: "PROJECT INDEX",
-    saltoAria: "Open project index (Leap)",
     saltoTitle: "Open project index",
     openBeltAria: (area: string, name: string) => `Open ${area} (${name})`,
     openAreaAria: (area: string) => `Open ${area} area`,

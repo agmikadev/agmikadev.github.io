@@ -37,9 +37,60 @@
       href="https://star-system-portfolio-api.agmikadesign.workers.dev"
       crossorigin
     />
+    <!--
+      Pre-JS loading screen. Literal values mirror src/styles/tokens.css
+      (--background, --hud-glow, --foreground, --spinner-*); tokens are not
+      available yet because the stylesheet ships with the JS bundle.
+    -->
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: hsl(240 17% 1%);
+      }
+      .boot-spinner {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: hsl(240 17% 1%);
+      }
+      .boot-spinner__ring {
+        width: 5rem;
+        height: 5rem;
+        border: 3px solid hsl(73 98% 50% / 20%);
+        border-top-color: hsl(73 98% 50%);
+        border-radius: 50%;
+        animation: boot-spin 1.5s linear infinite;
+      }
+      .boot-spinner__text {
+        margin-top: 24px;
+        font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+        font-size: 0.85rem;
+        letter-spacing: 2px;
+        color: hsl(0 0% 100% / 87%);
+      }
+      @keyframes boot-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .boot-spinner__ring {
+          animation: none;
+        }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="boot-spinner" role="status" aria-label="Loading">
+        <div class="boot-spinner__ring"></div>
+        <div class="boot-spinner__text">INITIALIZING SYSTEM...</div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

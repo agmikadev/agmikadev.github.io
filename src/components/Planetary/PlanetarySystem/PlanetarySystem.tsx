@@ -82,14 +82,17 @@ export const PlanetarySystem: React.FC<PlanetarySystemProps> = ({
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
-    containerWidthRef.current = container.clientWidth;
-    containerHeightRef.current = container.clientHeight;
+    // No synchronous clientWidth/clientHeight read here: on mount it forced a
+    // full layout of the freshly rendered page inside this effect (~250 ms on
+    // a 4x-throttled CPU). The observer reports the initial size right after
+    // the browser's own layout and before the first paint, so positioning the
+    // planets from its callback avoids both the forced reflow and any flash.
     const observer = new ResizeObserver((entries) => {
       for (const entry of entries) {
         containerWidthRef.current = entry.contentRect.width;
         containerHeightRef.current = entry.contentRect.height;
       }
-      if (prefersReducedMotionRef.current && !selectedPlanetRef.current) {
+      if (!selectedPlanetRef.current) {
         positionRef.current?.();
       }
     });
@@ -241,7 +244,6 @@ export const PlanetarySystem: React.FC<PlanetarySystemProps> = ({
               label={t.orbit.salto}
               hint={t.orbit.saltoHint}
               onClick={onOpenSalto}
-              ariaLabel={t.orbit.saltoAria}
               title={t.orbit.saltoTitle}
               icon={
                 <svg

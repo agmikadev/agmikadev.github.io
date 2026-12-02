@@ -26,12 +26,17 @@ export const ScreenAction: React.FC<ScreenActionProps> = ({
       type="button"
       className={cn("screen-action", className)}
       onClick={onClick}
-      aria-label={ariaLabel ?? label}
+      aria-label={ariaLabel}
       title={title ?? ariaLabel ?? label}
     >
       <span className="screen-action__icon">{icon}</span>
       <span className="screen-action__label">{label}</span>
-      {hint && <span className="screen-action__hint">{hint}</span>}
+      {hint && (
+        <>
+          <span className="sr-only">, </span>
+          <span className="screen-action__hint">{hint}</span>
+        </>
+      )}
     </button>
   );
 };
