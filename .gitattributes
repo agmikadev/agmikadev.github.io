@@ -1,0 +1,16 @@
+# Store and check out text files with LF on every OS. Prettier (endOfLine: lf)
+# and CI expect LF; without this, core.autocrlf=true on Windows rewrites files
+# to CRLF on checkout/stash and makes the local format check fail.
+* text=auto eol=lf
+
+# Binary assets: never touch their bytes.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.sqlite binary
