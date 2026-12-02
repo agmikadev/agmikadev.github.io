@@ -61,6 +61,23 @@ export async function openPlanet(page: Page, area: string): Promise<void> {
   await expect(page.locator(".planet-hud")).toBeVisible();
 }
 
+/**
+ * The CV preview is a lazy chunk. On a cold dev server its first open also
+ * compiles that chunk (more slowly while the planet HUD's 3D is compiling),
+ * so the dialog gets a longer timeout than the default 5 s.
+ */
+export const CV_OPEN_TIMEOUT = 15_000;
+
+export async function openCv(
+  page: Page,
+  { button = "Baixar CV", dialog = /Currículo de/ }: { button?: string; dialog?: RegExp } = {},
+): Promise<Locator> {
+  await page.getByRole("button", { name: button }).click();
+  const cvDialog = page.getByRole("dialog", { name: dialog });
+  await expect(cvDialog).toBeVisible({ timeout: CV_OPEN_TIMEOUT });
+  return cvDialog;
+}
+
 export interface Box {
   width: number;
   height: number;

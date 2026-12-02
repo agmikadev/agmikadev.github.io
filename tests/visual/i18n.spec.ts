@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { API_PATTERN, horizontalOverflow, measureBox, openPlanet } from "./helpers";
+import { API_PATTERN, horizontalOverflow, measureBox, openPlanet, openCv } from "./helpers";
 
 test.use({ locale: "en-US" });
 
@@ -59,10 +59,7 @@ test.describe("English locale", () => {
   test("prints an English CV with translated experience", async ({ page }) => {
     await bootstrapEnglish(page);
 
-    await page.getByRole("button", { name: "Download CV" }).click();
-
-    const dialog = page.getByRole("dialog", { name: /Resume of/ });
-    await expect(dialog).toBeVisible();
+    const dialog = await openCv(page, { button: "Download CV", dialog: /Resume of/ });
     await expect(dialog).toContainText("Full Stack Developer");
     await expect(dialog).toContainText("Present");
     await expect(dialog).toContainText("Experience");

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { bootstrap } from "./helpers";
+import { bootstrap, CV_OPEN_TIMEOUT } from "./helpers";
 
 test.describe("CV printable", () => {
   test("opens the print-ready CV with live project selection and prints", async ({ page }) => {
@@ -17,7 +17,7 @@ test.describe("CV printable", () => {
     await trigger.click();
 
     const dialog = page.getByRole("dialog", { name: /Currículo de/ });
-    await expect(dialog).toBeVisible();
+    await expect(dialog).toBeVisible({ timeout: CV_OPEN_TIMEOUT });
 
     await expect(page.locator(".cv-page")).toHaveCount(2);
     await expect(page.locator(".cv-project")).toHaveCount(4);

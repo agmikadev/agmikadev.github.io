@@ -3,8 +3,10 @@ import { loadMissions } from "@/lib/portfolio-api";
 import { MISSION_ARCHIVE, type MissionType } from "../Planetary/data/MissionData";
 import { useLocale } from "@/i18n/use-locale";
 
+const loadCvPreview = () => import("./CvPreview");
+
 const CvPreview = React.lazy(() =>
-  import("./CvPreview").then((module) => ({ default: module.CvPreview })),
+  loadCvPreview().then((module) => ({ default: module.CvPreview })),
 );
 
 /**
@@ -23,8 +25,10 @@ export const CvDownloadButton: React.FC = () => {
 
     setIsLoading(true);
     try {
-      // Force a fresh D1 read so the CV reflects the latest projects.
-      const remote = await loadMissions({ force: true });
+      // Force a fresh D1 read so the CV reflects the latest projects, and fetch
+      // the lazy preview chunk in parallel: the button keeps its loading state
+      // until both are ready, so there is no idle gap before the dialog opens.
+      const [remote] = await Promise.all([loadMissions({ force: true }), loadCvPreview()]);
       setMissions(remote && remote.length > 0 ? remote : MISSION_ARCHIVE);
       setIsOpen(true);
     } finally {

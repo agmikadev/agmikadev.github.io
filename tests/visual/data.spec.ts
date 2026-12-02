@@ -1,5 +1,5 @@
 import { expect, test, type Page, type Request, type Route } from "@playwright/test";
-import { API_PATTERN, openPlanet, openSalto } from "./helpers";
+import { API_PATTERN, openPlanet, openSalto, openCv } from "./helpers";
 
 const CORS = {
   "access-control-allow-origin": "*",
@@ -111,9 +111,7 @@ test.describe("D1 content API", () => {
     await openSalto(page);
     await expect(page.getByText("SmartKitchen", { exact: false }).first()).toBeVisible();
 
-    await page.getByRole("button", { name: "Baixar CV" }).click();
-    const dialog = page.getByRole("dialog", { name: /Currículo de/ });
-    await expect(dialog).toBeVisible();
+    const dialog = await openCv(page);
     await page.keyboard.press("Escape");
     await expect(dialog).toHaveCount(0);
 
@@ -177,9 +175,7 @@ test.describe("D1 content API", () => {
     await openSalto(page);
     await expect(page.getByText("Good Remote")).toBeVisible();
 
-    await page.getByRole("button", { name: "Baixar CV" }).click();
-    const dialog = page.getByRole("dialog", { name: /Currículo de/ });
-    await expect(dialog).toBeVisible();
+    const dialog = await openCv(page);
     await page.keyboard.press("Escape");
     await expect(dialog).toHaveCount(0);
 

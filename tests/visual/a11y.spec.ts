@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { API_PATTERN, bootstrap, openPlanet, openSalto } from "./helpers";
+import { API_PATTERN, bootstrap, openPlanet, openSalto, openCv } from "./helpers";
 
 test.use({ reducedMotion: "no-preference" });
 
@@ -73,9 +73,7 @@ test.describe("keyboard navigation", () => {
     await page.locator(".project-card__expand").first().click();
     await expect(page.locator(".project-case")).toBeVisible();
 
-    await page.getByRole("button", { name: "Baixar CV" }).click();
-    const dialog = page.getByRole("dialog", { name: /Currículo de/ });
-    await expect(dialog).toBeVisible();
+    const dialog = await openCv(page);
 
     await page.keyboard.press("Escape");
     await expect(dialog).toHaveCount(0);
@@ -90,9 +88,7 @@ test.describe("keyboard navigation", () => {
     await bootstrap(page);
     await openPlanet(page, "FRONT-END");
 
-    await page.getByRole("button", { name: "Baixar CV" }).click();
-    const dialog = page.getByRole("dialog", { name: /Currículo de/ });
-    await expect(dialog).toBeVisible();
+    const dialog = await openCv(page);
 
     await page.keyboard.press("Escape");
     await expect(dialog).toHaveCount(0);
